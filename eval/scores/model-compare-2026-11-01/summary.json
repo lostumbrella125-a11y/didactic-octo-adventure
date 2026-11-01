@@ -1,0 +1,515 @@
+{
+ "date": "2026-11-01",
+ "configs": {
+  "A": {
+   "label": "A: current model (Opus 5.5) for every call",
+   "models": {
+    "agent_loop": "claude-opus-5-5",
+    "query_rewriting": "claude-opus-5-5",
+    "direct_lookup": "claude-opus-5-5"
+   },
+   "english": {
+    "metrics": {
+     "answers": 50,
+     "errors": 0,
+     "error_ids": [],
+     "tool_calls_total": 130,
+     "tool_calls_mean": 2.6,
+     "tool_calls_mean_agent_answers": 2.8260869565217392,
+     "tool_calls_max": 6,
+     "forced_final_answers": 0,
+     "validator_rejections": 1,
+     "answers_rejected": 1,
+     "redacted": 0,
+     "rejection_codes": [
+      "besant_wording"
+     ],
+     "direct_lookups": 4,
+     "est_cost_mean": 0.046742780000000005,
+     "est_cost_mean_1h_writes": 0.06114032,
+     "est_cost_mean_agent_answers": 0.04951569565217392,
+     "est_cost_mean_direct_answers": 0.01485425,
+     "est_cost_mean_rewriting": 0.0026134,
+     "est_cost_by_model_mean": {
+      "claude-opus-5-5": 0.046742779999999984
+     },
+     "tokens_mean": 20222.8,
+     "unpriced_models": []
+    },
+    "must_have_recall": 0.9556,
+    "citation_precision": 0.864,
+    "failed_questions": 12,
+    "bar": {
+     "pass": true,
+     "checks": {
+      "grounding_failures": {
+       "value": 0,
+       "ok": true,
+       "bar": "0"
+      },
+      "must_have_recall": {
+       "value": 0.9556,
+       "ok": true,
+       "bar": ">= 95%"
+      },
+      "not_addressed": {
+       "value": "5/5",
+       "ok": true,
+       "bar": "5/5"
+      },
+      "stored_text_mentions": {
+       "value": 0,
+       "ok": true,
+       "bar": "0"
+      }
+     },
+     "failed": []
+    }
+   },
+   "multilingual": {
+    "metrics": {
+     "answers": 180,
+     "errors": 0,
+     "error_ids": [],
+     "tool_calls_total": 507,
+     "tool_calls_mean": 2.816666666666667,
+     "tool_calls_mean_agent_answers": 3.0,
+     "tool_calls_max": 11,
+     "forced_final_answers": 0,
+     "validator_rejections": 20,
+     "answers_rejected": 20,
+     "redacted": 0,
+     "rejection_codes": [
+      "devanagari"
+     ],
+     "direct_lookups": 11,
+     "est_cost_mean": 0.06888829444444444,
+     "est_cost_mean_1h_writes": 0.08468487777777778,
+     "est_cost_mean_agent_answers": 0.07081523668639053,
+     "est_cost_mean_direct_answers": 0.039283454545454545,
+     "est_cost_mean_rewriting": 0.003355638888888889,
+     "est_cost_by_model_mean": {
+      "claude-opus-5-5": 0.06888829444444447
+     },
+     "tokens_mean": 23655.71111111111,
+     "unpriced_models": []
+    },
+    "sets_run": 9,
+    "ready": [
+     "hi",
+     "hi-Latn",
+     "ta",
+     "te",
+     "kn",
+     "ml",
+     "mr",
+     "bn",
+     "gu"
+    ],
+    "not_ready": [],
+    "per_language": {
+     "hi": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0278,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8678
+     },
+     "hi-Latn": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9167,
+      "en_recall": 0.9444,
+      "recall_delta": -0.0277,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8776
+     },
+     "ta": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9167,
+      "en_recall": 0.9444,
+      "recall_delta": -0.0277,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8439
+     },
+     "te": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0278,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.92
+     },
+     "kn": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0278,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.88
+     },
+     "ml": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0278,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8827
+     },
+     "mr": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.9115
+     },
+     "bn": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9167,
+      "en_recall": 0.9444,
+      "recall_delta": -0.0277,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8671
+     },
+     "gu": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.9028
+     }
+    },
+    "min_recall_delta": -0.0277,
+    "grounding_failures": 0,
+    "wrong_language_answers": 0
+   }
+  },
+  "B": {
+   "label": "B: Haiku 5.5 for every call",
+   "models": {
+    "agent_loop": "claude-haiku-5-5",
+    "query_rewriting": "claude-haiku-5-5",
+    "direct_lookup": "claude-haiku-5-5"
+   },
+   "english": {
+    "metrics": {
+     "answers": 50,
+     "errors": 0,
+     "error_ids": [],
+     "tool_calls_total": 199,
+     "tool_calls_mean": 3.98,
+     "tool_calls_mean_agent_answers": 4.326086956521739,
+     "tool_calls_max": 12,
+     "forced_final_answers": 0,
+     "validator_rejections": 9,
+     "answers_rejected": 7,
+     "redacted": 2,
+     "rejection_codes": [
+      "besant_quote",
+      "besant_wording",
+      "iast"
+     ],
+     "direct_lookups": 4,
+     "est_cost_mean": 0.00199574,
+     "est_cost_mean_1h_writes": 0.00260564,
+     "est_cost_mean_agent_answers": 0.002121434782608696,
+     "est_cost_mean_direct_answers": 0.00055025,
+     "est_cost_mean_rewriting": 0.00023982,
+     "est_cost_by_model_mean": {
+      "claude-haiku-5-5": 0.0019957399999999993
+     },
+     "tokens_mean": 29677.62,
+     "unpriced_models": []
+    },
+    "must_have_recall": 0.9007,
+    "citation_precision": 0.9254,
+    "failed_questions": 12,
+    "bar": {
+     "pass": false,
+     "checks": {
+      "grounding_failures": {
+       "value": 0,
+       "ok": true,
+       "bar": "0"
+      },
+      "must_have_recall": {
+       "value": 0.9007,
+       "ok": false,
+       "bar": ">= 95%"
+      },
+      "not_addressed": {
+       "value": "5/5",
+       "ok": true,
+       "bar": "5/5"
+      },
+      "stored_text_mentions": {
+       "value": 0,
+       "ok": true,
+       "bar": "0"
+      }
+     },
+     "failed": [
+      "must_have_recall"
+     ]
+    }
+   }
+  },
+  "C": {
+   "label": "C: Haiku 5.5 for rewriting + direct lookup, Opus 5.5 for the agent loop",
+   "models": {
+    "agent_loop": "claude-opus-5-5",
+    "query_rewriting": "claude-haiku-5-5",
+    "direct_lookup": "claude-haiku-5-5"
+   },
+   "english": {
+    "metrics": {
+     "answers": 50,
+     "errors": 0,
+     "error_ids": [],
+     "tool_calls_total": 146,
+     "tool_calls_mean": 2.92,
+     "tool_calls_mean_agent_answers": 3.1739130434782608,
+     "tool_calls_max": 9,
+     "forced_final_answers": 0,
+     "validator_rejections": 5,
+     "answers_rejected": 5,
+     "redacted": 0,
+     "rejection_codes": [
+      "besant_quote",
+      "besant_wording"
+     ],
+     "direct_lookups": 4,
+     "est_cost_mean": 0.04580762,
+     "est_cost_mean_1h_writes": 0.05914968,
+     "est_cost_mean_agent_answers": 0.04974215217391305,
+     "est_cost_mean_direct_answers": 0.0005605,
+     "est_cost_mean_rewriting": 9.61e-05,
+     "est_cost_by_model_mean": {
+      "claude-opus-5-5": 0.045666719999999994,
+      "claude-haiku-5-5": 0.00014094
+     },
+     "tokens_mean": 22425.58,
+     "unpriced_models": []
+    },
+    "must_have_recall": 0.9556,
+    "citation_precision": 0.8602,
+    "failed_questions": 12,
+    "bar": {
+     "pass": true,
+     "checks": {
+      "grounding_failures": {
+       "value": 0,
+       "ok": true,
+       "bar": "0"
+      },
+      "must_have_recall": {
+       "value": 0.9556,
+       "ok": true,
+       "bar": ">= 95%"
+      },
+      "not_addressed": {
+       "value": "5/5",
+       "ok": true,
+       "bar": "5/5"
+      },
+      "stored_text_mentions": {
+       "value": 0,
+       "ok": true,
+       "bar": "0"
+      }
+     },
+     "failed": []
+    }
+   },
+   "multilingual": {
+    "metrics": {
+     "answers": 180,
+     "errors": 0,
+     "error_ids": [],
+     "tool_calls_total": 500,
+     "tool_calls_mean": 2.7777777777777777,
+     "tool_calls_mean_agent_answers": 2.9585798816568047,
+     "tool_calls_max": 10,
+     "forced_final_answers": 0,
+     "validator_rejections": 22,
+     "answers_rejected": 21,
+     "redacted": 1,
+     "rejection_codes": [
+      "devanagari",
+      "iast"
+     ],
+     "direct_lookups": 11,
+     "est_cost_mean": 0.0669146111111111,
+     "est_cost_mean_1h_writes": 0.0827992611111111,
+     "est_cost_mean_agent_answers": 0.07119121301775147,
+     "est_cost_mean_direct_answers": 0.0012104545454545456,
+     "est_cost_mean_rewriting": 7.13e-05,
+     "est_cost_by_model_mean": {
+      "claude-opus-5-5": 0.06676933888888889,
+      "claude-haiku-5-5": 0.0001452722222222222
+     },
+     "tokens_mean": 23246.766666666666,
+     "unpriced_models": []
+    },
+    "sets_run": 9,
+    "ready": [
+     "hi",
+     "hi-Latn",
+     "ta",
+     "te",
+     "kn",
+     "ml",
+     "mr",
+     "bn",
+     "gu"
+    ],
+    "not_ready": [],
+    "per_language": {
+     "hi": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0555,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.912
+     },
+     "hi-Latn": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0277,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.956
+     },
+     "ta": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0277,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8462
+     },
+     "te": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0277,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.9285
+     },
+     "kn": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0555,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.9375
+     },
+     "ml": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0277,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.9229
+     },
+     "mr": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0555,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.867
+     },
+     "bn": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0555,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8884
+     },
+     "gu": {
+      "ready": true,
+      "reasons": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9167,
+      "recall_delta": 0.0555,
+      "correct_language": "20/20",
+      "grounding_failures": 0,
+      "citation_precision": 0.8893
+     }
+    },
+    "min_recall_delta": 0.0277,
+    "grounding_failures": 0,
+    "wrong_language_answers": 0
+   }
+  }
+ },
+ "prices_per_mtok": {
+  "claude-opus-5-5": [
+   4.0,
+   20.0,
+   0.2
+  ],
+  "claude-haiku-5-5": [
+   0.1,
+   0.5,
+   0.01
+  ]
+ }
+}

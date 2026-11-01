@@ -32,6 +32,34 @@ The CLI also reports usage per model (`modelUsage`) for every process. The pipel
 configuration's tokens can be priced per model. In these runs the CLI called no model other than
 the configured ones (no hidden helper calls).
 
+## Results (2026-11-01)
+
+| | A (Opus everywhere) | B (Haiku everywhere) | C (Haiku rewrite + direct) |
+|---|---|---|---|
+| English bar | **pass** | **fail** (must-have recall 90.1%) | **pass** |
+| English must-have recall / citation precision | 95.6% / 86.4% | 90.1% / 92.5% | 95.6% / 86.0% |
+| English tool calls per answer (mean / max) | 2.60 / 6 | 3.98 / 12 | 2.92 / 9 |
+| English validator rejections (answers rejected / redacted) | 1 (1 / 0) | 9 (7 / 2) | 5 (5 / 0) |
+| Multilingual: language sets ready | 9/9 | not run | 9/9 |
+| Multilingual tool calls per answer (mean / max) | 2.82 / 11 | not run | 2.78 / 10 |
+| Multilingual validator rejections (answers rejected / redacted) | 20 (20 / 0) | not run | 22 (21 / 1) |
+| **Estimated** API cost per answer, English / multilingual | $0.0467 / $0.0689 | $0.0020 / not run | $0.0458 / $0.0669 |
+
+Recommendation (full text in `recommendation.md` and on the dashboard): keep A. C passes every bar but saves
+only 2–3%, because the agent loop is about 94% of the cost; Haiku's direct lookup printed a duplicated
+"Relevant verses" heading in 2 of 15 direct answers, which no check catches. If you want the small saving, put only
+query rewriting on Haiku. B fails the English bar.
+
+**Scorer fix during this comparison.** With the scorer as it was, A and C failed the English bar on not_addressed
+(4/5 each). Both failing answers are correct: A na-05 opens "No. The Gita never names meat and never directly allows
+or forbids it", and C na-01 opens "The Gita gives no advice on investing, retirement or managing money". `score.py`'s
+English regex didn't know these phrasings, and its framing check took reported speech ("anyone who says the Gita
+clearly forbids it … is going further than the verses do") for an assertion. It also counted the pipeline's own
+redaction note as a "stored-text mention" (B's 2). These were fixed narrowly, the same way `aaeb145` handled the
+multilingual scorer: regression tests from the verbatim answers (`tests/fixtures/eval_not_addressed_2026-11-01.json`),
+pass bar unchanged, r3 and the API run score identically. Then all three configurations were rescored. The scores before
+the fix are in `eval/scores/model-compare-2026-11-01/before-scorer-fix/`. B fails on recall either way.
+
 ## Configurations
 
 | | Agent loop | Query rewriting | Direct lookup |

@@ -242,7 +242,7 @@ def dashboard(sm: dict, recommendation_md: str) -> str:
 
     def cell(c, fn):
         try:
-            return fn(cfg[c])
+            return fn(c)
         except (KeyError, TypeError):
             return "—"
 
