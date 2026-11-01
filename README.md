@@ -18,7 +18,7 @@ bash scripts/setup-web-tools.sh
 
 Running it again only installs what's missing. Then start `claude` in this folder and approve the project MCP servers (`/mcp` shows their status).
 
-**Firecrawl key:** add your key to `~/.config/vani-web-tools/firecrawl.env`:
+**Firecrawl key:** best set `FIRECRAWL_API_KEY` as an environment variable in the cloud environment settings (survives new VMs). Or put it in `~/.config/vani-web-tools/firecrawl.env` (this VM only):
 
 ```
 FIRECRAWL_API_KEY=fc-...
