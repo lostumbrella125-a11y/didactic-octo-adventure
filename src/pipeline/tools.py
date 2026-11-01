@@ -180,5 +180,18 @@ class ToolExecutor:
         return ToolOutcome(json.dumps({"error": f"unknown tool {name!r}"}), is_error=True)
 
 
+def status_for(name: str, args: Any) -> tuple[str | None, str | None]:
+    """The UI status for a tool call, known before it runs: (stage, detail)."""
+    a = args if isinstance(args, dict) else {}
+    if name in SEARCH_TOOLS:
+        return "searching", None
+    if name == "get_verse":
+        return "reading", str(a.get("id", "")) or None
+    if name == "get_range":
+        ch, start, end = a.get("chapter"), a.get("start"), a.get("end")
+        return "reading", f"{ch}.{start}" if start == end else f"{ch}.{start}-{ch}.{end}"
+    return None, None
+
+
 def _dump(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))

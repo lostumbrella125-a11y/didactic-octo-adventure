@@ -51,6 +51,8 @@ class GitaPipeline:
         self.validator = Validator(store)
         self.renderer = Renderer(store)
         self.builder = AnswerBuilder(self.renderer)
+        # build the multi-script Sanskrit index (a few seconds) before the first answer needs it
+        threading.Thread(target=lambda: self.validator.sanskrit, name="gita-sanskrit-index", daemon=True).start()
 
     # ------------------------------------------------------------------ public
 

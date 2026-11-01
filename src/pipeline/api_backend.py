@@ -27,7 +27,7 @@ from .backend import Cancelled, RequestContext
 from .errors import AgentFailure
 from .interface import Status
 from .prompts import CORE_PROMPT, FINAL_ANSWER_PROMPT, MAX_TOOL_ROUNDS, RETRY_PROMPT, history_messages
-from .tools import ToolExecutor, cached_tools
+from .tools import ToolExecutor, cached_tools, status_for
 
 log = logging.getLogger("gita.pipeline.api")
 
@@ -179,10 +179,12 @@ class ApiSession:
                 for u in uses:
                     self._check()
                     name = _attr(u, "name")
+                    args = _attr(u, "input") or {}
                     ctx.tool_calls.append(name)
-                    out = self.tools.run(name, _attr(u, "input") or {})
-                    if out.stage:
-                        self._emit(out.stage, out.detail)
+                    stage, detail = status_for(name, args)
+                    if stage:
+                        self._emit(stage, detail)
+                    out = self.tools.run(name, args)
                     block: dict[str, Any] = {"type": "tool_result", "tool_use_id": _attr(u, "id"),
                                              "content": out.content}
                     if out.is_error:
