@@ -33,6 +33,13 @@ SOURCES = [
         None,
     ),
     (
+        # OCR of the Besant 1922 scan: only used to see where the print breaks lines (validate.py)
+        "besant_scan_ocr",
+        "https://archive.org/download/bhagavadgitaorlo00besa/bhagavadgitaorlo00besa_djvu.txt",
+        "ia/bhagavadgitaorlo00besa_djvu.txt",
+        None,
+    ),
+    (
         "gita_gita_verse_json",
         "https://raw.githubusercontent.com/gita/gita/main/data/verse.json",
         "gita-gita/verse.json",

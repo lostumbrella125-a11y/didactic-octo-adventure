@@ -127,10 +127,12 @@ def test_whitespace_and_leading_zero_ids_are_not_guesses():
 
 
 def test_stored_text_is_not_corrected():
-    # 18.66's stored transliteration has "tvā" and "mokṣyayiṣyāmi"; it must render as stored.
+    # The renderer prints the stored fields exactly as they are, whatever they contain.
+    from render import default_store
+    rec = default_store().get_id("18.66")
     out = render("{{verse:18.66}}").text
-    assert "ahaṃ tvā sarvapāpebhyo mokṣyayiṣyāmi mā śucaḥ" in out
-    assert "mokṣayiṣyāmi" not in out
+    for line in rec.transliteration.splitlines():
+        assert line.rstrip() in out
 
 
 def test_every_verse_renders():

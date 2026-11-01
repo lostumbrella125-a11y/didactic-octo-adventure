@@ -137,7 +137,7 @@
   "chapter": 1,
   "verse": 8,
   "sanskrit": "भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः ।\nअश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च ॥",
-  "transliteration": "bhavān bhīṣmaś ca karṇaś ca kṛpaś ca samitiṃjayaḥ |\naśvatthāmā vikarṇaś ca saumadattir jayadrathaḥ ||",
+  "transliteration": "bhavān bhīṣmaś ca karṇaś ca kṛpaś ca samitiṃjayaḥ |\naśvatthāmā vikarṇaś ca saumadattis tathaiva ca ||",
   "translation": "Thou, Lord, and Bhîshma, and Karna and Kripa, conquering in battle; Ashvatthâmâ, Vikarna, and Saumadatti also;",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Sanjaya",
@@ -147,7 +147,7 @@
   "speaker_basis": "continues from speaker line 'सञ्जय उवाच' before 1.2 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9204505), printed as 1.8",
-   "transliteration": "GRETIL BhG 1.8",
+   "transliteration": "GRETIL BhG 1.8 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9204505), printed as 1.8"
   }
  },
@@ -518,7 +518,7 @@
   "chapter": 1,
   "verse": 28,
   "sanskrit": "कृपया परयाऽऽविष्टो विषीदन्निदमब्रवीत् ।\nअर्जुन उवाच ।\nदृष्ट्वेमं स्वजनं कृष्ण युयुत्सुं समुपस्थितम् ॥",
-  "transliteration": "kṛpayā parayāviṣṭo viṣīdann idam abravīt |\ndṛṣṭvemān svajanān kṛṣṇa yuyutsuṃ samupasthitam ||",
+  "transliteration": "kṛpayā parayāviṣṭo viṣīdann idam abravīt |\ndṛṣṭvemaṃ svajanaṃ kṛṣṇa yuyutsuṃ samupasthitam ||",
   "translation": "Deeply moved to pity, thus uttered in sadness: Arjuna said: Seeing these my kinsmen, O Krishna, arrayed, eager to fight,",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Sanjaya",
@@ -936,7 +936,7 @@
   "id": "2.3",
   "chapter": 2,
   "verse": 3,
-  "sanskrit": "क्लैव्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते ।\nक्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ट परन्तप ॥",
+  "sanskrit": "क्लैव्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते ।\nक्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप ॥",
   "transliteration": "klaibyaṃ mā sma gamaḥ pārtha naitat tvayy upapadyate |\nkṣudraṃ hṛdaya-daurbalyaṃ tyaktvottiṣṭha paraṃtapa ||",
   "translation": "Yield not to impotence, O Partha! it doth not befit thee. Shake off this paltry faint-heartedness! Stand up, Parantapa!",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -946,7 +946,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 2.2 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9206900), printed as 2.3",
+   "sanskrit": "Besant 1922 (Wikisource rev 9206900), printed as 2.3 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 2.3",
    "translation": "Besant 1922 (Wikisource rev 9206900), printed as 2.3"
   }
@@ -1374,7 +1374,7 @@
   "chapter": 2,
   "verse": 26,
   "sanskrit": "अथ चैनं नित्यजातं नित्यं वा मन्यसे मृतम् ।\nतथापि त्वं महाबाहो नैनं शोचितुमर्हसि ॥",
-  "transliteration": "atha cainaṃ nityajātaṃ nityaṃ vā manyase mṛtam |\ntathāpi tvaṃ mahābāho naivaṃ śocitum arhasi ||",
+  "transliteration": "atha cainaṃ nityajātaṃ nityaṃ vā manyase mṛtam |\ntathāpi tvaṃ mahābāho nainaṃ śocitum arhasi ||",
   "translation": "Or if thou thinkest of him as being constantly born and constantly dying, even then, O mighty-armed, thou shouldst not grieve.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -1384,7 +1384,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 2.11 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9206900), printed as 2.26",
-   "transliteration": "GRETIL BhG 2.26",
+   "transliteration": "GRETIL BhG 2.26 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9206900), printed as 2.26"
   }
  },
@@ -1658,7 +1658,7 @@
   "id": "2.41",
   "chapter": 2,
   "verse": 41,
-  "sanskrit": "व्ययसायात्मिका बुद्धिरेकेह कुरुनन्दन ।\nबहुशाखा ह्यनन्ताश्च बुद्धयोऽव्यवसायिनाम् ॥",
+  "sanskrit": "व्यवसायात्मिका बुद्धिरेकेह कुरुनन्दन ।\nबहुशाखा ह्यनन्ताश्च बुद्धयोऽव्यवसायिनाम् ॥",
   "transliteration": "vyavasāyātmikā buddhir ekeha kuru-nandana |\nbahu-śākhā hy anantāś ca buddhayo 'vyavasāyinām ||",
   "translation": "The determinate Reason is but one-pointed, O joy of the Kurus; many-branched and endless are the thoughts of the irresolute.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -1668,7 +1668,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 2.11 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9206900), printed as 2.41",
+   "sanskrit": "Besant 1922 (Wikisource rev 9206900), printed as 2.41 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 2.41",
    "translation": "Besant 1922 (Wikisource rev 9206900), printed as 2.41"
   }
@@ -2095,7 +2095,7 @@
   "id": "2.64",
   "chapter": 2,
   "verse": 64,
-  "sanskrit": "रागद्वेषवियुक्तैस्तुं विषयानिन्द्रियैश्चरन् ।\nआत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति ॥",
+  "sanskrit": "रागद्वेषवियुक्तैस्तु विषयानिन्द्रियैश्चरन् ।\nआत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति ॥",
   "transliteration": "rāga-dveṣa-viyuktais tu viṣayān indriyaiś caran |\nātma-vaśyair vidheyātmā prasādam adhigacchati ||",
   "translation": "But the disciplined self, moving among sense-objects with senses free from attraction and repulsion, mastered by the Self, goeth to peace.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -2105,7 +2105,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 2.55 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9206900), printed as 2.64",
+   "sanskrit": "Besant 1922 (Wikisource rev 9206900), printed as 2.64 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 2.64",
    "translation": "Besant 1922 (Wikisource rev 9206900), printed as 2.64"
   }
@@ -2286,7 +2286,7 @@
   "chapter": 3,
   "verse": 2,
   "sanskrit": "व्यामिश्रेणेव वाक्येन बुद्धिं मोहयसीव मे ।\nतदेकं वद निश्चित्य येन श्रेयोऽहमाप्नुयाम् ॥",
-  "transliteration": "vyāmiśreṇaiva vākyena buddhiṃ mohayasīva me |\ntad ekaṃ vada niścitya yena śreyo 'ham āpnuyām ||",
+  "transliteration": "vyāmiśreṇeva vākyena buddhiṃ mohayasīva me |\ntad ekaṃ vada niścitya yena śreyo 'ham āpnuyām ||",
   "translation": "With these perplexing words Thou only confusest my understanding; therefore tell me with certainty the one way by which I may reach bliss.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Arjuna",
@@ -2296,7 +2296,7 @@
   "speaker_basis": "continues from speaker line 'अर्जुन उवाच' before 3.1 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9212044), printed as 3.2",
-   "transliteration": "GRETIL BhG 3.2",
+   "transliteration": "GRETIL BhG 3.2 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9212044), printed as 3.2"
   }
  },
@@ -3064,7 +3064,7 @@
   "id": "3.43",
   "chapter": 3,
   "verse": 43,
-  "sanskrit": "एवं बुद्धेः परं बुध्वा संस्तभ्यात्मानमात्मना ।\nजहि शत्रुं महाबाहो कामरूपं दुरासदम् ॥",
+  "sanskrit": "एवं बुद्धेः परं बुद्ध्वा संस्तभ्यात्मानमात्मना ।\nजहि शत्रुं महाबाहो कामरूपं दुरासदम् ॥",
   "transliteration": "evaṃ buddheḥ paraṃ buddhvā saṃstabhyātmānam ātmanā |\njahi śatruṃ mahā-bāho kāma-rūpaṃ durāsadam ||",
   "translation": "Thus understanding Him as greater than the Reason, restraining the self by the Self, slay thou, O mighty-armed, the enemy in the form of desire, difficult to overcome.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -3074,7 +3074,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 3.37 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9212044), printed as 3.43",
+   "sanskrit": "Besant 1922 (Wikisource rev 9212044), printed as 3.43 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 3.43",
    "translation": "Besant 1922 (Wikisource rev 9212044), printed as 3.43"
   }
@@ -3178,7 +3178,7 @@
   "id": "4.6",
   "chapter": 4,
   "verse": 6,
-  "sanskrit": "अजोऽपि सन्नव्ययात्मा भूतानामीश्वरोऽपि सन् ।\nप्रकृतिं स्वामधिष्टाय सम्भवाम्यात्ममायया ॥",
+  "sanskrit": "अजोऽपि सन्नव्ययात्मा भूतानामीश्वरोऽपि सन् ।\nप्रकृतिं स्वामधिष्ठाय सम्भवाम्यात्ममायया ॥",
   "transliteration": "ajo 'pi sann avyayātmā bhūtānām īśvaro 'pi san |\nprakṛtiṃ svām adhiṣṭhāya saṃbhavāmy ātma-māyayā ||",
   "translation": "Though unborn, the imperishable Self, and also the Lord of all beings, brooding over nature which is Mine own, yet I am born through My own Power.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -3188,7 +3188,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 4.5 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9212274), printed as 4.6",
+   "sanskrit": "Besant 1922 (Wikisource rev 9212274), printed as 4.6 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 4.6",
    "translation": "Besant 1922 (Wikisource rev 9212274), printed as 4.6"
   }
@@ -3615,7 +3615,7 @@
   "id": "4.29",
   "chapter": 4,
   "verse": 29,
-  "sanskrit": "अपाने जुह्वति प्राणं प्राणेऽपानं तथाऽपरे ।\nप्राणापानगती रुध्वा प्राणायामपरायणाः ॥",
+  "sanskrit": "अपाने जुह्वति प्राणं प्राणेऽपानं तथाऽपरे ।\nप्राणापानगती रुद्ध्वा प्राणायामपरायणाः ॥",
   "transliteration": "apāne juhvati prāṇaṃ prāṇe 'pānaṃ tathāpare |\nprāṇāpāna-gatī ruddhvā prāṇāyāma-parāyaṇāḥ ||",
   "translation": "Yet others pour as sacrifice the outgoing breath in the incoming, and the incoming in the outgoing, restraining the flow of the outgoing and incoming breaths, solely absorbed in the control of breathing.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -3625,7 +3625,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 4.5 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9212274), printed as 4.29",
+   "sanskrit": "Besant 1922 (Wikisource rev 9212274), printed as 4.29 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 4.29",
    "translation": "Besant 1922 (Wikisource rev 9212274), printed as 4.29"
   }
@@ -4014,7 +4014,7 @@
   "id": "5.8",
   "chapter": 5,
   "verse": 8,
-  "sanskrit": "नैव किञ्चित्करोमीति युक्तो मन्येत तत्त्ववित् ।\nपश्यन्शृण्वन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्श्वसन्स्वपन् ॥",
+  "sanskrit": "नैव किञ्चित्करोमीति युक्तो मन्येत तत्त्ववित् ।\nपश्यन्शृण्वन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्स्वपन्श्वसन् ॥",
   "transliteration": "naiva kiṃ cit karomīti yukto manyeta tattva-vit |\npaśyañ śṛṇvan spṛśañ jighrann aśnan gacchan svapañ śvasan ||",
   "translation": "\"I do not anything,\" should think the harmonised one, who knoweth the essence of things; seeing, hearing, touching, smelling, eating, moving, sleeping, breathing.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -4024,7 +4024,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 5.2 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9233254), printed as 5.8",
+   "sanskrit": "Besant 1922 (Wikisource rev 9233254), printed as 5.8 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 5.8",
    "translation": "Besant 1922 (Wikisource rev 9233254), printed as 5.8"
   }
@@ -4622,7 +4622,7 @@
   "id": "6.11",
   "chapter": 6,
   "verse": 11,
-  "sanskrit": "शुचौ देशे प्रतिष्ठाप्य स्थिरमासनमात्मनः ।\nनात्युच्छ्रितं नातिनीचं चेलाजिनकुशोत्तरम् ॥",
+  "sanskrit": "शुचौ देशे प्रतिष्ठाप्य स्थिरमासनमात्मनः ।\nनात्युच्छ्रितं नातिनीचं चैलाजिनकुशोत्तरम् ॥",
   "transliteration": "śucau deśe pratiṣṭhāpya sthiram āsanam ātmanaḥ |\nnātyucchritaṃ nātinīcaṃ cailājinakuśottaram ||",
   "translation": "In a pure place, established on a fixed seat of his own, neither very much raised nor very low, made of a cloth, a black antelope skin, and kusha grass, one over the other;",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -4632,7 +4632,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 6.1 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9444867), printed as 6.11",
+   "sanskrit": "Besant 1922 (Wikisource rev 9444867), printed as 6.11 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 6.11",
    "translation": "Besant 1922 (Wikisource rev 9444867), printed as 6.11"
   }
@@ -4869,7 +4869,7 @@
   "id": "6.24",
   "chapter": 6,
   "verse": 24,
-  "sanskrit": "सङ्कल्पप्रभावान्कामांस्त्यक्त्वा सर्वानशेषतः ।\nमनसैवेन्द्रियग्रामं विनियम्य समन्ततः ॥",
+  "sanskrit": "सङ्कल्पप्रभवान्कामांस्त्यक्त्वा सर्वानशेषतः ।\nमनसैवेन्द्रियग्रामं विनियम्य समन्ततः ॥",
   "transliteration": "saṃkalpa-prabhavān kāmāṃs tyaktvā sarvān aśeṣataḥ |\nmanasaivendriya-grāmaṃ viniyamya samantataḥ ||",
   "translation": "Abandoning without reserve all desires born of the imagination, by the mind curbing in the aggregate of the senses on every side,",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -4879,7 +4879,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 6.1 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9444867), printed as 6.24",
+   "sanskrit": "Besant 1922 (Wikisource rev 9444867), printed as 6.24 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 6.24",
    "translation": "Besant 1922 (Wikisource rev 9444867), printed as 6.24"
   }
@@ -5516,7 +5516,7 @@
   "chapter": 7,
   "verse": 11,
   "sanskrit": "बलं बलवतामस्मि कामरागविवर्जितम् ।\nधर्माविरुद्धो भूतेषु कामोऽस्मि भरतर्षभ ॥",
-  "transliteration": "balaṃ balavatāṃ cāhaṃ kāma-rāga-vivarjitam |\ndharmāviruddho bhūteṣu kāmo 'smi bharatarṣabha ||",
+  "transliteration": "balaṃ balavatām asmi kāma-rāga-vivarjitam |\ndharmāviruddho bhūteṣu kāmo 'smi bharatarṣabha ||",
   "translation": "And I the strength of the strong, devoid of desire and passion. In beings I am desire not contrary to duty, O Lord of the Bharatas.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -5526,7 +5526,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 7.1 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9475755), printed as 7.11",
-   "transliteration": "GRETIL BhG 7.11",
+   "transliteration": "GRETIL BhG 7.11 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9475755), printed as 7.11"
   }
  },
@@ -6010,7 +6010,7 @@
   "chapter": 8,
   "verse": 7,
   "sanskrit": "तस्मात्सर्वेषु कालेषु मामनुस्मर युध्य च ।\nमय्यर्पितमनोबुद्धिर्मामेवैष्यस्यसंशयम् ॥",
-  "transliteration": "tasmāt sarveṣu kāleṣu mām anusmara yudhya ca |\nmayy arpitamanobuddhir mām evaiṣyasy asaṃśayaḥ ||",
+  "transliteration": "tasmāt sarveṣu kāleṣu mām anusmara yudhya ca |\nmayy arpitamanobuddhir mām evaiṣyasy asaṃśayam ||",
   "translation": "Therefore at all times think upon Me only and fight. With mind and Reason set on Me, without doubt thou shalt come to Me.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -6020,7 +6020,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 8.3 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9514547), printed as 8.7",
-   "transliteration": "GRETIL BhG 8.7",
+   "transliteration": "GRETIL BhG 8.7 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9514547), printed as 8.7"
   }
  },
@@ -8157,7 +8157,7 @@
   "chapter": 11,
   "verse": 16,
   "sanskrit": "अनेकबाहूदरवक्त्रनेत्रम्\nपश्यामि त्वां सर्वतोऽनन्तरूपम् ।\nनान्तं न मध्यं न पुनस्तवादिम्\nपश्यामि विश्वेश्वर विश्वरूप ॥",
-  "transliteration": "aneka-bāhūdara-vaktra-netraṃ\npaśyāmi tvā sarvato 'nanta-rūpam |\nnāntaṃ na madhyaṃ na punas tavādiṃ\npaśyāmi viśveśvara viśvarūpa ||",
+  "transliteration": "aneka-bāhūdara-vaktra-netraṃ\npaśyāmi tvāṃ sarvato 'nanta-rūpam |\nnāntaṃ na madhyaṃ na punas tavādiṃ\npaśyāmi viśveśvara viśvarūpa ||",
   "translation": "With mouths, eyes, arms, breasts multitudinous, I see Thee everywhere, unbounded Form. Beginning, middle, end, nor source of Thee, Infinite Lord, infinite Form, I find;",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Arjuna",
@@ -8167,7 +8167,7 @@
   "speaker_basis": "continues from speaker line 'अर्जुन उवाच' before 11.15 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9822557), printed as 11.16",
-   "transliteration": "GRETIL BhG 11.16",
+   "transliteration": "GRETIL BhG 11.16 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9822557), printed as 11.16"
   }
  },
@@ -8233,7 +8233,7 @@
   "chapter": 11,
   "verse": 20,
   "sanskrit": "द्यावापृथिव्योरिदमन्तरं हि\nव्याप्तं त्वयैकेन दिशश्च सर्वाः ।\nदृष्ट्वाऽद्भुतं रूपमुग्रं तवेदम्\nलोकत्रयं प्रव्यथितं महात्मन् ॥",
-  "transliteration": "dyāv-āpṛthivyor idam antaraṃ hi\nvyāptaṃ tvayaikena diśaś ca sarvāḥ |\ndṛṣṭvādbhutaṃ rūpam idaṃ tavograṃ\nloka-trayaṃ pravyathitaṃ mahātman ||",
+  "transliteration": "dyāv-āpṛthivyor idam antaraṃ hi\nvyāptaṃ tvayaikena diśaś ca sarvāḥ |\ndṛṣṭvādbhutaṃ rūpam ugraṃ tavedam\nloka-trayaṃ pravyathitaṃ mahātman ||",
   "translation": "By Thee alone are filled the earth, the heavens, And all the regions that are stretched between; The triple worlds sink down, O mighty One, Before Thine awful manifested Form.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Arjuna",
@@ -8243,7 +8243,7 @@
   "speaker_basis": "continues from speaker line 'अर्जुन उवाच' before 11.15 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9822557), printed as 11.20",
-   "transliteration": "GRETIL BhG 11.20",
+   "transliteration": "GRETIL BhG 11.20 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9822557), printed as 11.20"
   }
  },
@@ -8252,7 +8252,7 @@
   "chapter": 11,
   "verse": 21,
   "sanskrit": "अमी हि त्वां सुरसङ्घा विशन्ति\nकेचिद्भीताः प्राञ्जलयो गृणन्ति ।\nस्वस्तीत्युक्त्वा महर्षिसिद्धसङ्घाः\nस्तुवन्ति त्वां स्तुतिभिः पुष्कलाभिः ॥",
-  "transliteration": "amī hi tvā sura-saṃghā viśanti\nkecid bhītāḥ prāñjalayo gṛṇanti |\nsvastīty uktvā maharṣi-siddha-saṃghāḥ\nstuvanti tvāṃ stutibhiḥ puṣkalābhiḥ ||",
+  "transliteration": "amī hi tvāṃ sura-saṃghā viśanti\nkecid bhītāḥ prāñjalayo gṛṇanti |\nsvastīty uktvā maharṣi-siddha-saṃghāḥ\nstuvanti tvāṃ stutibhiḥ puṣkalābhiḥ ||",
   "translation": "To Thee the troops of Suras enter in, Some with joined palms in awe invoking Thee; Banded Maharshis, Siddhas, cry: \"All hail\"! Chanting Thy praises with resounding songs.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Arjuna",
@@ -8262,7 +8262,7 @@
   "speaker_basis": "continues from speaker line 'अर्जुन उवाच' before 11.15 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9822557), printed as 11.21",
-   "transliteration": "GRETIL BhG 11.21",
+   "transliteration": "GRETIL BhG 11.21 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9822557), printed as 11.21"
   }
  },
@@ -8289,7 +8289,7 @@
   "id": "11.23",
   "chapter": 11,
   "verse": 23,
-  "sanskrit": "रूपं महत्ते बहुवक्त्रनेत्रम्\nमहाबाहो बहुबाहूरुपादम् ।\nबहूदरं बहुदंष्ट्राकरालम्\nदृष्ट्वा लोका प्रव्यथितास्तथाऽहम् ॥",
+  "sanskrit": "रूपं महत्ते बहुवक्त्रनेत्रम्\nमहाबाहो बहुबाहूरुपादम् ।\nबहूदरं बहुदंष्ट्राकरालम्\nदृष्ट्वा लोकाः प्रव्यथितास्तथाऽहम् ॥",
   "transliteration": "rūpaṃ mahat te bahu-vaktra-netraṃ\nmahābāho bahu-bāhūru-pādam |\nbahūdaraṃ bahu-daṃṣṭrā-karālaṃ\ndṛṣṭvā lokāḥ pravyathitās tathāham ||",
   "translation": "Thy mighty Form, with many mouths and eyes, Long armed, with thighs and feet innumerate, Vast-bosomed, set with many fearful teeth, The worlds see terror-struck, as also I.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -8299,7 +8299,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'अर्जुन उवाच' before 11.15 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9822557), printed as 11.23",
+   "sanskrit": "Besant 1922 (Wikisource rev 9822557), printed as 11.23 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 11.23",
    "translation": "Besant 1922 (Wikisource rev 9822557), printed as 11.23"
   }
@@ -8461,7 +8461,7 @@
   "chapter": 11,
   "verse": 32,
   "sanskrit": "कालोऽस्मि लोकक्षयकृत्प्रवृद्धो लोकान्समाहर्तुमिह प्रवृत्तः ।\nऋतेऽपि त्वां न भविष्यन्ति सर्वे येऽवस्थिताः प्रत्यनीकेषु योधाः ॥",
-  "transliteration": "kālo 'smi loka-kṣaya-kṛt pravṛddho\nlokān samāhartum iha pravṛttaḥ |\nṛte 'pi tvā na bhaviṣyanti sarve\nye 'vasthitāḥ pratyanīkeṣu yodhāḥ ||",
+  "transliteration": "kālo 'smi loka-kṣaya-kṛt pravṛddho\nlokān samāhartum iha pravṛttaḥ |\nṛte 'pi tvāṃ na bhaviṣyanti sarve\nye 'vasthitāḥ pratyanīkeṣu yodhāḥ ||",
   "translation": "Time am I, laying desolate the world, Made manifest on earth to slay mankind! Not one of all these warriors ranged for strife Escapeth death; thou shalt alone survive.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -8471,7 +8471,7 @@
   "speaker_basis": "speaker line 'श्रीभगवानुवाच' before 11.32 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9822557), printed as 11.32",
-   "transliteration": "GRETIL BhG 11.32",
+   "transliteration": "GRETIL BhG 11.32 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9822557), printed as 11.32"
   }
  },
@@ -8670,7 +8670,7 @@
   "chapter": 11,
   "verse": 43,
   "sanskrit": "पिताऽसि लोकस्य चराचरस्य\nत्वमस्य पूज्यश्च गुरुर्गरीयान् ।\nन त्वत्समोऽस्त्यभ्यधिकः कुतोऽन्यो\nलोकत्रयेऽप्यप्रतिमप्रभावः ॥",
-  "transliteration": "pitāsi lokasya carācarasya\ntvam asya pūjyaś ca gurur garīyān |\nna tvat-samo 'sty abhyadhikaḥ kuto 'nyo\nloka-traye 'py apratima-prabhāva ||",
+  "transliteration": "pitāsi lokasya carācarasya\ntvam asya pūjyaś ca gurur garīyān |\nna tvat-samo 'sty abhyadhikaḥ kuto 'nyo\nloka-traye 'py apratima-prabhāvaḥ ||",
   "translation": "Father of worlds, of all that moves and stands, Worthier of reverence than the Guru's self, There is none like to Thee. Who passeth Thee? Pre-eminent Thy power in all the worlds.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Arjuna",
@@ -8680,7 +8680,7 @@
   "speaker_basis": "continues from speaker line 'अर्जुन उवाच' before 11.36 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9822557), printed as 11.43",
-   "transliteration": "GRETIL BhG 11.43",
+   "transliteration": "GRETIL BhG 11.43 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9822557), printed as 11.43"
   }
  },
@@ -9164,8 +9164,8 @@
   "chapter": 12,
   "verse": 14,
   "sanskrit": "सन्तुष्टः सततं योगी यतात्मा दृढनिश्चयः ।\nमय्यर्पितमनोबुद्धिर्यो मे भक्तः स मे प्रियः ॥",
-  "transliteration": "saṃtuṣṭaḥ satataṃ yogī yatātmā dṛḍha-niścayaḥ |\nmayy arpita-mano-buddhir yo mad-bhaktaḥ sa me priyaḥ ||",
-  "translation": "Ever content, harmonious, with the self-controlled, resolute, with mind and Reason dedicated to Me, he, My devotee, is dear to Me.",
+  "transliteration": "saṃtuṣṭaḥ satataṃ yogī yatātmā dṛḍha-niścayaḥ |\nmayy arpita-mano-buddhir yo me bhaktaḥ sa me priyaḥ ||",
+  "translation": "Ever content, harmonious, with the self controlled, resolute, with mind and Reason dedicated to Me, he, My devotee, is dear to Me.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
   "addressee": "Arjuna",
@@ -9174,8 +9174,8 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 12.2 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9815155), printed as 12.14",
-   "transliteration": "GRETIL BhG 12.14",
-   "translation": "Besant 1922 (Wikisource rev 9815155), printed as 12.14"
+   "transliteration": "GRETIL BhG 12.14 (corrected, see data/FIXES.md)",
+   "translation": "Besant 1922 (Wikisource rev 9815155), printed as 12.14 (corrected, see data/FIXES.md)"
   }
  },
  {
@@ -9239,7 +9239,7 @@
   "id": "12.18",
   "chapter": 12,
   "verse": 18,
-  "sanskrit": "समः शत्रौ च मित्रे च तथा मानपमानयोः ।\nशीतोष्णसुखदुःखेषु समः सङ्गविवर्जितः ॥",
+  "sanskrit": "समः शत्रौ च मित्रे च तथा मानापमानयोः ।\nशीतोष्णसुखदुःखेषु समः सङ्गविवर्जितः ॥",
   "transliteration": "samaḥ śatrau ca mitre ca tathā mānāpamānayoḥ |\nśītoṣṇa-sukha-duḥkheṣu samaḥ saṅga-vivarjitaḥ ||",
   "translation": "Alike to foe and friend, and also in fame and ignominy, alike in cold and heat, pleasures and pains, destitute of attachment,",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -9249,7 +9249,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 12.2 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9815155), printed as 12.18",
+   "sanskrit": "Besant 1922 (Wikisource rev 9815155), printed as 12.18 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 12.18",
    "translation": "Besant 1922 (Wikisource rev 9815155), printed as 12.18"
   }
@@ -9601,7 +9601,7 @@
   "chapter": 13,
   "verse": 17,
   "sanskrit": "ज्योतिषामपि तज्ज्योतिस्तमसः परमुच्यते ।\nज्ञानं ज्ञेयं ज्ञानगम्यं हृदि सर्वस्य धिष्ठितम् ॥",
-  "transliteration": "jyotiṣām api taj jyotis tamasaḥ param ucyate |\njñānaṃ jñeyaṃ jñāna-gamyaṃ hṛdi sarvasya viṣṭhitam ||",
+  "transliteration": "jyotiṣām api taj jyotis tamasaḥ param ucyate |\njñānaṃ jñeyaṃ jñāna-gamyaṃ hṛdi sarvasya dhiṣṭhitam ||",
   "translation": "That, the Light of all lights, is said to be beyond darkness; Wisdom, the Object of Wisdom, by Wisdom to be reached, seated in the hearts of all.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -9611,7 +9611,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 13.1 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9818683), printed as 13.18",
-   "transliteration": "GRETIL BhG 13.17",
+   "transliteration": "GRETIL BhG 13.17 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9818683), printed as 13.18"
   }
  },
@@ -9885,7 +9885,7 @@
   "id": "13.32",
   "chapter": 13,
   "verse": 32,
-  "sanskrit": "यथा सर्वगतं सौक्ष्म्यादाकाशं नोपलिप्यते ।\nसर्वत्रावस्थितो देहे तथाऽऽमा नोपलिप्यते ॥",
+  "sanskrit": "यथा सर्वगतं सौक्ष्म्यादाकाशं नोपलिप्यते ।\nसर्वत्रावस्थितो देहे तथाऽऽत्मा नोपलिप्यते ॥",
   "transliteration": "yathā sarva-gataṃ saukṣmyād ākāśaṃ nopalipyate |\nsarvatrāvasthito dehe tathātmā nopalipyate ||",
   "translation": "As the omnipresent ether is not affected, by reason of its subtlety, so seated everywhere in the body the Self is not affected.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -9895,7 +9895,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 13.1 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9818683), printed as 13.33",
+   "sanskrit": "Besant 1922 (Wikisource rev 9818683), printed as 13.33 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 13.32",
    "translation": "Besant 1922 (Wikisource rev 9818683), printed as 13.33"
   }
@@ -10266,7 +10266,7 @@
   "chapter": 14,
   "verse": 18,
   "sanskrit": "ऊर्ध्वं गच्छन्ति सत्त्वस्था मध्ये तिष्ठन्ति राजसाः ।\nजघन्यगुणवृत्तिस्था अधो गच्छन्ति तामसाः ॥",
-  "transliteration": "ūrdhvaṃ gacchanti sattvasthā madhye tiṣṭhanti rājasāḥ |\njaghanya-guṇa-vṛttasthā adho gacchanti tāmasāḥ ||",
+  "transliteration": "ūrdhvaṃ gacchanti sattvasthā madhye tiṣṭhanti rājasāḥ |\njaghanya-guṇa-vṛttisthā adho gacchanti tāmasāḥ ||",
   "translation": "They rise upwards who are settled in Harmony; the Active dwell in the mid-most place: the Inert go downwards, enveloped in the vilest",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -10276,7 +10276,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 14.1 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9816245), printed as 14.18",
-   "transliteration": "GRETIL BhG 14.18",
+   "transliteration": "GRETIL BhG 14.18 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9816245), printed as 14.18"
   }
  },
@@ -10816,7 +10816,7 @@
   "id": "15.20",
   "chapter": 15,
   "verse": 20,
-  "sanskrit": "इति गुह्यतमं शास्त्रमिदमुक्तं मयाऽनघ ।\nएतद्बुध्वा बुद्धिमान् स्यात्कृतकृत्यश्च भारत ॥",
+  "sanskrit": "इति गुह्यतमं शास्त्रमिदमुक्तं मयाऽनघ ।\nएतद्बुद्ध्वा बुद्धिमान् स्यात्कृतकृत्यश्च भारत ॥",
   "transliteration": "iti guhyatamaṃ śāstram idam uktaṃ mayānagha |\netad buddhvā buddhimān syāt kṛta-kṛtyaś ca bhārata ||",
   "translation": "Thus by Me this most secret teaching hath been told O sinless one. This known, he hath become illuminated and hath finished his work, O Bhârata.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -10893,7 +10893,7 @@
   "chapter": 16,
   "verse": 4,
   "sanskrit": "दम्भो दर्पोऽभिमानश्च क्रोधः पारुष्यमेव च ।\nअज्ञानं चाभिजातस्य पार्थ सम्पदमासुरीम् ॥",
-  "transliteration": "dambho darpo 'timānaś ca krodhaḥ pāruṣyam eva ca |\najñānaṃ cābhijātasya pārtha saṃpadam āsurīm ||",
+  "transliteration": "dambho darpo 'bhimānaś ca krodhaḥ pāruṣyam eva ca |\najñānaṃ cābhijātasya pārtha saṃpadam āsurīm ||",
   "translation": "Hypocrisy, arrogance and conceit, wrath and also harshness and unwisdom are his who is born, O Pârtha, with demoniacal properties.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -10903,7 +10903,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 16.1 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 11729226), printed as 16.4",
-   "transliteration": "GRETIL BhG 16.4",
+   "transliteration": "GRETIL BhG 16.4 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 11729226), printed as 16.4"
   }
  },
@@ -10987,7 +10987,7 @@
   "id": "16.9",
   "chapter": 16,
   "verse": 9,
-  "sanskrit": "एतव दृष्टिमवष्टभ्य नष्टात्मानोऽल्पबुद्धयः ।\nप्रभवन्त्युग्रकर्माणः क्षयाय जगतोऽहिताः ॥",
+  "sanskrit": "एतां दृष्टिमवष्टभ्य नष्टात्मानोऽल्पबुद्धयः ।\nप्रभवन्त्युग्रकर्माणः क्षयाय जगतोऽहिताः ॥",
   "transliteration": "etāṃ dṛṣṭim avaṣṭabhya naṣṭātmāno 'lpa-buddhayaḥ |\nprabhavanty ugra-karmāṇaḥ kṣayāya jagato 'hitāḥ ||",
   "translation": "Holding this view, these ruined selves of small understanding, of fierce deeds, come forth as enemies for the destruction of the world.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -10997,7 +10997,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 16.1 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 11729226), printed as 16.9",
+   "sanskrit": "Besant 1922 (Wikisource rev 11729226), printed as 16.9 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 16.9",
    "translation": "Besant 1922 (Wikisource rev 11729226), printed as 16.9"
   }
@@ -11064,7 +11064,7 @@
   "chapter": 16,
   "verse": 13,
   "sanskrit": "इदमद्य मया लब्धमिमं प्राप्स्ये मनोरथम् ।\nइदमस्तीदमपि मे भविष्यति पुनर्धनम् ॥",
-  "transliteration": "idam adya mayā labdham idaṃ prāpsye manoratham |\nidam astīdam api me bhaviṣyati punar dhanam ||",
+  "transliteration": "idam adya mayā labdham imaṃ prāpsye manoratham |\nidam astīdam api me bhaviṣyati punar dhanam ||",
   "translation": "\"This to-day by me hath been won, that purpose I shall gain; this wealth is mine already, and also this shall be mine in future.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -11074,7 +11074,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 16.1 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 11729226), printed as 16.13",
-   "transliteration": "GRETIL BhG 16.13",
+   "transliteration": "GRETIL BhG 16.13 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 11729226), printed as 16.13"
   }
  },
@@ -12773,7 +12773,7 @@
   "id": "18.51",
   "chapter": 18,
   "verse": 51,
-  "sanskrit": "बुद्ध्या विशुद्धया युक्तो धृत्याऽऽत्मानं नियस्य च ।\nशब्दादीन्विषयांस्त्यक्त्वा रागद्वेषौ व्युदस्य च ॥",
+  "sanskrit": "बुद्ध्या विशुद्धया युक्तो धृत्याऽऽत्मानं नियम्य च ।\nशब्दादीन्विषयांस्त्यक्त्वा रागद्वेषौ व्युदस्य च ॥",
   "transliteration": "buddhyā viśuddhayā yukto dhṛtyātmānaṃ niyamya ca |\nśabdādīn viṣayāṃs tyaktvā rāgadveṣau vyudasya ca ||",
   "translation": "United to this Reason, purified, controlling the self by firmness, having abandoned sound and the other objects of the senses, having laid aside passion and malice,",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -12783,7 +12783,7 @@
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 18.2 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9823331), printed as 18.51",
+   "sanskrit": "Besant 1922 (Wikisource rev 9823331), printed as 18.51 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 18.51",
    "translation": "Besant 1922 (Wikisource rev 9823331), printed as 18.51"
   }
@@ -13097,7 +13097,7 @@
   "chapter": 18,
   "verse": 68,
   "sanskrit": "य इदं परमं गुह्यं मद्भक्तेष्वभिधास्यति ।\nभक्तिं मयि परां कृत्वा मामेवैष्यत्यसंशयम् ॥",
-  "transliteration": "ya idaṃ paramaṃ guhyaṃ madbhakteṣv abhidhāsyati |\nbhaktiṃ mayi parāṃ kṛtvā mām evaiṣyaty asaṃśayaḥ ||",
+  "transliteration": "ya idaṃ paramaṃ guhyaṃ madbhakteṣv abhidhāsyati |\nbhaktiṃ mayi parāṃ kṛtvā mām evaiṣyaty asaṃśayam ||",
   "translation": "He who shall declare this supreme secret among My devotees, having shown the highest devotion for Me, without doubt he shall come to Me.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
@@ -13107,7 +13107,7 @@
   "speaker_basis": "continues from speaker line 'श्रीभगवानुवाच' before 18.2 (Besant)",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9823331), printed as 18.68",
-   "transliteration": "GRETIL BhG 18.68",
+   "transliteration": "GRETIL BhG 18.68 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9823331), printed as 18.68"
   }
  },
@@ -13191,7 +13191,7 @@
   "id": "18.73",
   "chapter": 18,
   "verse": 73,
-  "sanskrit": "नष्टो मोहः स्मूतिर्लब्धा त्वत्प्रसादान्मयाऽच्युत ।\nस्थितोऽस्मि गतसन्देहः करिष्ये वचनं तव ॥",
+  "sanskrit": "नष्टो मोहः स्मृतिर्लब्धा त्वत्प्रसादान्मयाऽच्युत ।\nस्थितोऽस्मि गतसन्देहः करिष्ये वचनं तव ॥",
   "transliteration": "naṣṭo mohaḥ smṛtir labdhā tvatprasādān mayācyuta |\nsthito 'smi gatasaṃdehaḥ kariṣye vacanaṃ tava ||",
   "translation": "Destroyed is my delusion. I have gained knowledge through Thy grace, O Immutable one. I am firm, my doubts have fled away. I will do according to Thy word.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
@@ -13201,7 +13201,7 @@
   "context_generated": true,
   "speaker_basis": "speaker line 'अर्जुन उवाच' before 18.73 (Besant)",
   "sources": {
-   "sanskrit": "Besant 1922 (Wikisource rev 9823331), printed as 18.73",
+   "sanskrit": "Besant 1922 (Wikisource rev 9823331), printed as 18.73 (corrected, see data/FIXES.md)",
    "transliteration": "GRETIL BhG 18.73 (corrected, see data/FIXES.md)",
    "translation": "Besant 1922 (Wikisource rev 9823331), printed as 18.73"
   }

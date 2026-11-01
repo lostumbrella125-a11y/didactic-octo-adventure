@@ -940,5 +940,209 @@
   "type": "danda_layout",
   "id": "1.36",
   "detail": "transliteration: 'nihatya dhārtarāṣṭrān naḥ kā prītiḥ syāj janārdana ||\\npāpam evāśrayed asmān hatvaitān ātatāyinaḥ |' -> 'nihatya dhārtarāṣṭrān naḥ kā prītiḥ syāj janārdana |\\npāpam evāśrayed asmān hatvaitān ātatāyinaḥ ||'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "2.3",
+  "detail": "sanskrit: 'त्यक्त्वोत्तिष्ट' -> 'त्यक्त्वोत्तिष्ठ'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "2.41",
+  "detail": "sanskrit: 'व्ययसायात्मिका' -> 'व्यवसायात्मिका'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "2.64",
+  "detail": "sanskrit: 'रागद्वेषवियुक्तैस्तुं' -> 'रागद्वेषवियुक्तैस्तु'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "3.43",
+  "detail": "sanskrit: 'बुध्वा' -> 'बुद्ध्वा'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "4.6",
+  "detail": "sanskrit: 'स्वामधिष्टाय' -> 'स्वामधिष्ठाय'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "4.29",
+  "detail": "sanskrit: 'रुध्वा' -> 'रुद्ध्वा'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "5.8",
+  "detail": "sanskrit: 'गच्छन्श्वसन्स्वपन्' -> 'गच्छन्स्वपन्श्वसन्'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "6.11",
+  "detail": "sanskrit: 'चेलाजिन' -> 'चैलाजिन'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "12.18",
+  "detail": "sanskrit: 'मानपमानयोः' -> 'मानापमानयोः'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "13.32",
+  "detail": "sanskrit: 'तथाऽऽमा' -> 'तथाऽऽत्मा'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "18.51",
+  "detail": "sanskrit: 'नियस्य' -> 'नियम्य'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "18.73",
+  "detail": "sanskrit: 'स्मूतिर्लब्धा' -> 'स्मृतिर्लब्धा'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_gretil",
+  "id": "16.9",
+  "detail": "sanskrit: 'एतव' -> 'एतां'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_gretil",
+  "id": "6.24",
+  "detail": "sanskrit: 'सङ्कल्पप्रभावान्' -> 'सङ्कल्पप्रभवान्'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_gretil",
+  "id": "11.23",
+  "detail": "sanskrit: 'लोका प्रव्यथितास्' -> 'लोकाः प्रव्यथितास्'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_gretil",
+  "id": "15.20",
+  "detail": "sanskrit: 'बुध्वा' -> 'बुद्ध्वा'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "1.8",
+  "detail": "transliteration: 'saumadattir jayadrathaḥ' -> 'saumadattis tathaiva ca'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "1.28",
+  "detail": "transliteration: 'dṛṣṭvemān svajanān' -> 'dṛṣṭvemaṃ svajanaṃ'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "2.26",
+  "detail": "transliteration: 'naivaṃ' -> 'nainaṃ'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "3.2",
+  "detail": "transliteration: 'vyāmiśreṇaiva' -> 'vyāmiśreṇeva'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "7.11",
+  "detail": "transliteration: 'balavatāṃ cāhaṃ' -> 'balavatām asmi'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "8.7",
+  "detail": "transliteration: 'asaṃśayaḥ' -> 'asaṃśayam'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "11.16",
+  "detail": "transliteration: 'tvā sarvato' -> 'tvāṃ sarvato'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "11.20",
+  "detail": "transliteration: 'rūpam idaṃ tavograṃ' -> 'rūpam ugraṃ tavedam'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "11.21",
+  "detail": "transliteration: 'tvā sura-saṃghā' -> 'tvāṃ sura-saṃghā'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "11.32",
+  "detail": "transliteration: 'tvā na' -> 'tvāṃ na'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "11.43",
+  "detail": "transliteration: 'apratima-prabhāva' -> 'apratima-prabhāvaḥ'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "12.14",
+  "detail": "transliteration: 'yo mad-bhaktaḥ' -> 'yo me bhaktaḥ'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "13.17",
+  "detail": "transliteration: 'viṣṭhitam' -> 'dhiṣṭhitam'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "14.18",
+  "detail": "transliteration: 'vṛttasthā' -> 'vṛttisthā'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "16.4",
+  "detail": "transliteration: \"'timānaś\" -> \"'bhimānaś\""
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "16.13",
+  "detail": "transliteration: 'labdham idaṃ' -> 'labdham imaṃ'"
+ },
+ {
+  "source": "correction",
+  "type": "edition_variant_transliteration",
+  "id": "18.68",
+  "detail": "transliteration: 'asaṃśayaḥ' -> 'asaṃśayam'"
+ },
+ {
+  "source": "correction",
+  "type": "line_break_hyphen",
+  "id": "12.14",
+  "detail": "translation: 'with the self-controlled,' -> 'with the self controlled,'"
  }
 ]

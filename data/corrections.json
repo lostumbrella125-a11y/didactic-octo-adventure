@@ -431,15 +431,281 @@
    "after": "nihatya dhārtarāṣṭrān naḥ kā prītiḥ syāj janārdana |\npāpam evāśrayed asmān hatvaitān ātatāyinaḥ ||",
    "kind": "danda_layout",
    "source": "Build artefact: GRETIL's chapter 1 has 46 verses and its verse boundaries are half a verse off from Besant's here, so build.py re-grouped GRETIL's lines (logged as align/resegmented in data/build_log.json) and carried GRETIL's verse-final '||' into the middle of the verse. Besant 1922 Devanagari for this verse (this record's `sanskrit` field) has '।' after the first half and '॥' at the end; the dandas are set the same way. No letters changed."
+  },
+  {
+   "id": "2.3",
+   "field": "sanskrit",
+   "before": "त्यक्त्वोत्तिष्ट",
+   "after": "त्यक्त्वोत्तिष्ठ",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'त्यक्त्वोत्तिष्ठ' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 2.3, sources/raw/gretil line 1154: 'tyaktvottiṣṭha'). Printed misprint corrected."
+  },
+  {
+   "id": "2.41",
+   "field": "sanskrit",
+   "before": "व्ययसायात्मिका",
+   "after": "व्यवसायात्मिका",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'व्यवसायात्मिका' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 2.41: 'vyavasāyātmikā'). Printed misprint corrected."
+  },
+  {
+   "id": "2.64",
+   "field": "sanskrit",
+   "before": "रागद्वेषवियुक्तैस्तुं",
+   "after": "रागद्वेषवियुक्तैस्तु",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'रागद्वेषवियुक्तैस्तु' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 2.64, line 2943: 'rāga-dveṣa-viyuktais tu'). Printed misprint corrected."
+  },
+  {
+   "id": "3.43",
+   "field": "sanskrit",
+   "before": "बुध्वा",
+   "after": "बुद्ध्वा",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'बुद्ध्वा' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 3.43: 'buddhvā'). Printed misprint corrected."
+  },
+  {
+   "id": "4.6",
+   "field": "sanskrit",
+   "before": "स्वामधिष्टाय",
+   "after": "स्वामधिष्ठाय",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'स्वामधिष्ठाय' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 4.6, line 4554: 'svām adhiṣṭhāya'). Printed misprint corrected."
+  },
+  {
+   "id": "4.29",
+   "field": "sanskrit",
+   "before": "रुध्वा",
+   "after": "रुद्ध्वा",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'रुद्ध्वा' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 4.29: 'ruddhvā'). Printed misprint corrected."
+  },
+  {
+   "id": "5.8",
+   "field": "sanskrit",
+   "before": "गच्छन्श्वसन्स्वपन्",
+   "after": "गच्छन्स्वपन्श्वसन्",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'गच्छन्स्वपन्श्वसन्' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 5.8: 'gacchan svapañ śvasan'). Printed misprint corrected."
+  },
+  {
+   "id": "6.11",
+   "field": "sanskrit",
+   "before": "चेलाजिन",
+   "after": "चैलाजिन",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'चैलाजिन' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 6.11: 'cailājinakuśottaram'). Printed misprint corrected."
+  },
+  {
+   "id": "12.18",
+   "field": "sanskrit",
+   "before": "मानपमानयोः",
+   "after": "मानापमानयोः",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'मानापमानयोः' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 12.18: 'mānāpamānayoḥ'). Printed misprint corrected."
+  },
+  {
+   "id": "13.32",
+   "field": "sanskrit",
+   "before": "तथाऽऽमा",
+   "after": "तथाऽऽत्मा",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'तथाऽऽत्मा' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 13.32: 'tathātmā'). Printed misprint corrected."
+  },
+  {
+   "id": "18.51",
+   "field": "sanskrit",
+   "before": "नियस्य",
+   "after": "नियम्य",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'नियम्य' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 18.51: 'niyamya'). Printed misprint corrected."
+  },
+  {
+   "id": "18.73",
+   "field": "sanskrit",
+   "before": "स्मूतिर्लब्धा",
+   "after": "स्मृतिर्लब्धा",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed reading as [sic] and give 'स्मृतिर्लब्धा' as the intended reading (tooltip in sources/raw/besant snapshot); GRETIL root text agrees (GRETIL BhG 18.73: 'smṛtir labdhā'). Printed misprint corrected."
+  },
+  {
+   "id": "16.9",
+   "field": "sanskrit",
+   "before": "एतव",
+   "after": "एतां",
+   "kind": "print_misprint_gretil",
+   "source": "No [sic] note on Wikisource. The printed letters are a misprint of the word GRETIL gives (GRETIL BhG 16.9: 'etāṃ dṛṣṭim avaṣṭabhya'); Besant 1922 scan (Wikisource file 'Bhagavad Gita - Annie Besant 4th edition.djvu' = archive.org bhagavadgitaorlo00besa), page 220 of the print (djvu page 230): the type is damaged at this word — 'एतव' followed by a stray raised sort — so the print does not give a readable word; Besant's own translation renders it 'Holding this view' (etāṃ dṛṣṭim = this view). Wikisource transcribes 'एतव' without comment. Corrected to GRETIL's reading, written in Devanagari."
+  },
+  {
+   "id": "6.24",
+   "field": "sanskrit",
+   "before": "सङ्कल्पप्रभावान्",
+   "after": "सङ्कल्पप्रभवान्",
+   "kind": "print_misprint_gretil",
+   "source": "No [sic] note on Wikisource. The printed letters are a misprint of the word GRETIL gives (GRETIL BhG 6.24: 'saṃkalpa-prabhavān'); the print (checked on the scan) has 'प्रभावान्', an extra ा in a compound meaning 'born of imagination'. Corrected to GRETIL's reading, written in Devanagari."
+  },
+  {
+   "id": "11.23",
+   "field": "sanskrit",
+   "before": "लोका प्रव्यथितास्",
+   "after": "लोकाः प्रव्यथितास्",
+   "kind": "print_misprint_gretil",
+   "source": "No [sic] note on Wikisource. The printed letters are a misprint of the word GRETIL gives (GRETIL BhG 11.23: 'lokāḥ pravyathitās'); the print (checked on the scan) drops the visarga. Corrected to GRETIL's reading, written in Devanagari."
+  },
+  {
+   "id": "15.20",
+   "field": "sanskrit",
+   "before": "बुध्वा",
+   "after": "बुद्ध्वा",
+   "kind": "print_misprint_gretil",
+   "source": "No [sic] note on Wikisource. The printed letters are a misprint of the word GRETIL gives (GRETIL BhG 15.20: 'buddhvā'); same misprint as 3.43, where Wikisource marks 'बुध्वा' [sic] and gives 'बुद्ध्वा'. Corrected to GRETIL's reading, written in Devanagari."
+  },
+  {
+   "id": "1.8",
+   "field": "transliteration",
+   "before": "saumadattir jayadrathaḥ",
+   "after": "saumadattis tathaiva ca",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'saumadattir jayadrathaḥ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'सौमदत्तिस्तथैव च' (checked on the scan; translation: 'and Saumadatti also'). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree. Jayadratha is not named in Besant's text of this verse."
+  },
+  {
+   "id": "1.28",
+   "field": "transliteration",
+   "before": "dṛṣṭvemān svajanān",
+   "after": "dṛṣṭvemaṃ svajanaṃ",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'dṛṣṭvemān svajanān' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'दृष्ट्वेमं स्वजनं'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "2.26",
+   "field": "transliteration",
+   "before": "naivaṃ",
+   "after": "nainaṃ",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'naivaṃ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'नैनं'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "3.2",
+   "field": "transliteration",
+   "before": "vyāmiśreṇaiva",
+   "after": "vyāmiśreṇeva",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'vyāmiśreṇaiva' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'व्यामिश्रेणेव' (checked on the scan). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "7.11",
+   "field": "transliteration",
+   "before": "balavatāṃ cāhaṃ",
+   "after": "balavatām asmi",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'balavatāṃ cāhaṃ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'बलवतामस्मि'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "8.7",
+   "field": "transliteration",
+   "before": "asaṃśayaḥ",
+   "after": "asaṃśayam",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'asaṃśayaḥ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'असंशयम्'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "11.16",
+   "field": "transliteration",
+   "before": "tvā sarvato",
+   "after": "tvāṃ sarvato",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'tvā sarvato' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'त्वां' (checked on the scan). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "11.20",
+   "field": "transliteration",
+   "before": "rūpam idaṃ tavograṃ",
+   "after": "rūpam ugraṃ tavedam",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'rūpam idaṃ tavograṃ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'रूपमुग्रं तवेदम्' (word order). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "11.21",
+   "field": "transliteration",
+   "before": "tvā sura-saṃghā",
+   "after": "tvāṃ sura-saṃghā",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'tvā sura-saṃghā' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'त्वां' (checked on the scan). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "11.32",
+   "field": "transliteration",
+   "before": "tvā na",
+   "after": "tvāṃ na",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'tvā na' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'ऋतेऽपि त्वां' (checked on the scan; GRETIL's commentary glosses its 'tvā' as 'tvām'). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "11.43",
+   "field": "transliteration",
+   "before": "apratima-prabhāva",
+   "after": "apratima-prabhāvaḥ",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'apratima-prabhāva' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'अप्रतिमप्रभावः' (nominative; GRETIL has the vocative). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "12.14",
+   "field": "transliteration",
+   "before": "yo mad-bhaktaḥ",
+   "after": "yo me bhaktaḥ",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'yo mad-bhaktaḥ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'यो मे भक्तः' (checked on the scan, print page 182). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "13.17",
+   "field": "transliteration",
+   "before": "viṣṭhitam",
+   "after": "dhiṣṭhitam",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'viṣṭhitam' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'धिष्ठितम्' (GRETIL's commentary mentions this reading: 'dhiṣṭhitam iti pāṭhe'). The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "14.18",
+   "field": "transliteration",
+   "before": "vṛttasthā",
+   "after": "vṛttisthā",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'vṛttasthā' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'वृत्तिस्था'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "16.4",
+   "field": "transliteration",
+   "before": "'timānaś",
+   "after": "'bhimānaś",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads ''timānaś' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'दर्पोऽभिमानश्च'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "16.13",
+   "field": "transliteration",
+   "before": "labdham idaṃ",
+   "after": "labdham imaṃ",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'labdham idaṃ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'लब्धमिमं'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "18.68",
+   "field": "transliteration",
+   "before": "asaṃśayaḥ",
+   "after": "asaṃśayam",
+   "kind": "edition_variant_transliteration",
+   "source": "GRETIL's edition reads 'asaṃśayaḥ' here; Besant's Devanagari for this verse (the `sanskrit` field, which Besant's translation follows) reads 'असंशयम्'. The transliteration is changed to transliterate Besant's printed reading, so the displayed Sanskrit, transliteration and translation agree."
+  },
+  {
+   "id": "12.14",
+   "field": "translation",
+   "before": "with the self-controlled,",
+   "after": "with the self controlled,",
+   "kind": "line_break_hyphen",
+   "source": "Besant 1922 scan (Wikisource file 'Bhagavad Gita - Annie Besant 4th edition.djvu' = archive.org bhagavadgitaorlo00besa), print page 182 (djvu page 192): 'self-' ends a printed line and 'controlled' starts the next, so the hyphen is the printer's line-break hyphen (OCR: sources/raw/ia/bhagavadgitaorlo00besa_djvu.txt). The same book prints the same phrase without a hyphen mid-line three verses earlier, 12.11: 'with the self controlled'. The Wikisource transcription kept the hyphen when it joined the lines."
   }
  ],
  "accepted_mismatches": [
-  {
-   "id": "1.8",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant सौमदत्तिस्तथैव च (checked on the scan (archive.org bhagavadgitaorlo00besa, page 13)); GRETIL 'saumadattir jayadrathaḥ'. Two known readings.",
-   "fingerprint": "906c6e09834b"
-  },
   {
    "id": "1.21",
    "category": "structure",
@@ -448,15 +714,15 @@
   },
   {
    "id": "1.28",
-   "category": "edition_variant",
-   "note": "Besant prints 'अर्जुन उवाच' inside the verse (structure). Also a reading difference: Besant दृष्ट्वेमं स्वजनं, GRETIL 'dṛṣṭvemān svajanān'. Both readings are attested; left as each source has it.",
-   "fingerprint": "b05be3e2ae58"
+   "category": "structure",
+   "note": "Besant prints 'अर्जुन उवाच' inside the verse (structure); GRETIL does not. The words of the verse now agree: the transliteration's 'dṛṣṭvemān svajanān' (GRETIL) was changed to Besant's 'dṛṣṭvemaṃ svajanaṃ' (see data/FIXES.md).",
+   "fingerprint": "075f9f738028"
   },
   {
    "id": "2.3",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (त्यक्त्वोत्तिष्ट for -त्तिष्ठ); also क्लैव्यं (Besant) vs klaibyaṃ (GRETIL), a v/b spelling difference. Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "377e31eb6cbe"
+   "category": "spelling_convention",
+   "note": "Spelling convention only: Besant क्लैव्यं (v) vs GRETIL klaibyaṃ (b), the same word. The misprint त्यक्त्वोत्तिष्ट was corrected to त्यक्त्वोत्तिष्ठ from Wikisource's [sic] note (see data/FIXES.md).",
+   "fingerprint": "54110813fa31"
   },
   {
    "id": "2.6",
@@ -471,82 +737,10 @@
    "fingerprint": "5fa8cec3b7c8"
   },
   {
-   "id": "2.26",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant नैनं, GRETIL 'naivaṃ'.",
-   "fingerprint": "fd575ca4e2d6"
-  },
-  {
-   "id": "2.41",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (व्ययसायात्मिका for व्यवसायात्मिका); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 42). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "877801529515"
-  },
-  {
-   "id": "2.64",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (स्तुं with a stray anusvara); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 51). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "015d08e03574"
-  },
-  {
-   "id": "3.2",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant व्यामिश्रेणेव (checked on the scan (archive.org bhagavadgitaorlo00besa, page 56)), GRETIL 'vyāmiśreṇaiva'.",
-   "fingerprint": "05c021aaef00"
-  },
-  {
-   "id": "3.43",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (बुध्वा for बुद्ध्वा); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 70). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "d025d124ea57"
-  },
-  {
-   "id": "4.6",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (अधिष्टाय for अधिष्ठाय). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "b437d3fa0e1f"
-  },
-  {
    "id": "4.14",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (बद्ध्यते); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 75). Not changed: no source gives a corrected Besant text.",
+   "category": "spelling_convention",
+   "note": "Spelling convention only: Besant बद्ध्यते (doubled consonant before य, as in युद्ध्यस्व 11.34) vs GRETIL badhyate, the same word. Not a misprint: in 4.22 Wikisource's proofreaders mark Besant's ungeminated निबध्यते as [sic] and give निबद्ध्यते, so this print's convention is the geminated form.",
    "fingerprint": "9d75e4665a1e"
-  },
-  {
-   "id": "4.29",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (रुध्वा for रुद्ध्वा); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 80). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "59cefcbab1e4"
-  },
-  {
-   "id": "5.8",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (word order श्वसन्स्वपन्; Wikisource's suggested reading has GRETIL's order ...स्वपन्श्वसन्). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "5123d1ca032e"
-  },
-  {
-   "id": "6.11",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (चेलाजिन for चैलाजिन). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "c72b6065d23d"
-  },
-  {
-   "id": "6.24",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. The print reads सङ्कल्पप्रभावान् (checked on the scan (archive.org bhagavadgitaorlo00besa, page 105)); GRETIL saṃkalpa-prabhavān. Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "cc5555553278"
-  },
-  {
-   "id": "7.11",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant बलवतामस्मि, GRETIL 'balavatāṃ cāhaṃ'.",
-   "fingerprint": "9e68204de238"
-  },
-  {
-   "id": "8.7",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant असंशयम्, GRETIL 'asaṃśayaḥ' (its commentary, line 8815: 'asaṃśayaḥ saṃśayo 'tra nāsti').",
-   "fingerprint": "2b11dd9d0b2c"
   },
   {
    "id": "9.20",
@@ -561,34 +755,10 @@
    "fingerprint": "546e0d62430c"
   },
   {
-   "id": "11.16",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant त्वां (checked on the scan (archive.org bhagavadgitaorlo00besa, page 168)), GRETIL 'tvā' (enclitic form; GRETIL's commentaries gloss 'tvā tvām').",
-   "fingerprint": "cd9501467e95"
-  },
-  {
-   "id": "11.20",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant रूपमुग्रं तवेदम्, GRETIL 'rūpam idaṃ tavograṃ' (word order).",
-   "fingerprint": "85490a3f7ec3"
-  },
-  {
-   "id": "11.21",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant त्वां (checked on the scan (archive.org bhagavadgitaorlo00besa, page 170)), GRETIL 'tvā'.",
-   "fingerprint": "8ecfe83c6135"
-  },
-  {
    "id": "11.22",
    "category": "sandhi_convention",
    "note": "Sandhi at a pāda (half-line) boundary: Besant keeps the pausal form (e.g. visarga) at the end of a printed line, GRETIL applies sandhi across it (or the reverse, e.g. 2.22 'jīrṇāni / anyāni'). Same words; not an error.",
    "fingerprint": "126a01324b94"
-  },
-  {
-   "id": "11.23",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. The print reads लोका without visarga (checked on the scan (archive.org bhagavadgitaorlo00besa, page 171)); GRETIL lokāḥ. Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "5420d7209c21"
   },
   {
    "id": "11.28",
@@ -603,52 +773,10 @@
    "fingerprint": "2cb029cd051a"
   },
   {
-   "id": "11.32",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant त्वां (checked on the scan (archive.org bhagavadgitaorlo00besa, page 176)), GRETIL 'tvā' (its commentary: 'ṛte 'pi tvā tvām arjunaṃ').",
-   "fingerprint": "67484251091b"
-  },
-  {
    "id": "11.34",
    "category": "sandhi_convention",
    "note": "Pāda-boundary sandhi (व्यथिष्ठाः / vyathiṣṭhā) plus spelling convention युद्ध्यस्व (Besant, gemination) vs yudhyasva (GRETIL). Same words.",
    "fingerprint": "34af13f3cde4"
-  },
-  {
-   "id": "11.43",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant अप्रतिमप्रभावः (nominative), GRETIL 'apratima-prabhāva' (vocative; its commentary reads 'he apratima-prabhāva').",
-   "fingerprint": "7ec6ff04945d"
-  },
-  {
-   "id": "12.14",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant यो मे भक्तः, GRETIL 'yo mad-bhaktaḥ'.",
-   "fingerprint": "66489a744d5d"
-  },
-  {
-   "id": "12.18",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (मानपमानयोः for मानापमानयोः); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 193). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "c547b01dfe34"
-  },
-  {
-   "id": "13.17",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant धिष्ठितम्, GRETIL 'viṣṭhitam' (its commentary mentions both: 'dhiṣṭhitam iti pāṭhe').",
-   "fingerprint": "9d09bdee315d"
-  },
-  {
-   "id": "13.32",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (तथाऽऽमा for तथाऽऽत्मा); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 206). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "6c13bf1300c0"
-  },
-  {
-   "id": "14.18",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant वृत्तिस्था, GRETIL 'vṛttasthā' (its commentary: 'jaghanya-guṇa-vṛttasthā').",
-   "fingerprint": "fdfe5472fe50"
   },
   {
    "id": "15.2",
@@ -661,48 +789,21 @@
    "category": "sandhi_convention",
    "note": "Sandhi at a pāda (half-line) boundary: Besant keeps the pausal form (e.g. visarga) at the end of a printed line, GRETIL applies sandhi across it (or the reverse, e.g. 2.22 'jīrṇāni / anyāni'). Same words; not an error.",
    "fingerprint": "38287684571c"
-  },
-  {
-   "id": "15.20",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. The print reads बुध्वा (checked on the scan (archive.org bhagavadgitaorlo00besa, page 226)); GRETIL buddhvā. Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "3b2ff616e378"
-  },
-  {
-   "id": "16.4",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant अभिमानश्च, GRETIL \"'timānaś\" (atimāna; discussed in its commentary).",
-   "fingerprint": "1d378d60cd03"
-  },
-  {
-   "id": "16.9",
-   "category": "unresolved",
-   "note": "The print is damaged here (checked on the scan (archive.org bhagavadgitaorlo00besa, page 230)): it shows एतव followed by a stray raised ा/ं sort, so the intended Besant reading (probably एतां) cannot be read off the page. Wikisource transcribes एतव without a [sic]. GRETIL reads 'etāṃ'. Not changed; needs a second copy of the 1922 edition.",
-   "fingerprint": "0820c631f6fb"
-  },
-  {
-   "id": "16.13",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant इमं, GRETIL 'idaṃ'.",
-   "fingerprint": "7b361ef1bdf0"
-  },
-  {
-   "id": "18.51",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (नियस्य for नियम्य); also checked on the scan (archive.org bhagavadgitaorlo00besa, page 265). Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "b631d14fb1d2"
-  },
-  {
-   "id": "18.68",
-   "category": "edition_variant",
-   "note": "Different reading in the two editions; each field reproduces its source. Besant असंशयम्, GRETIL 'asaṃśayaḥ' (same pair as 8.7).",
-   "fingerprint": "a2d2ab141e61"
-  },
-  {
-   "id": "18.73",
-   "category": "print_misprint",
-   "note": "Besant 1922 misprint, reproduced faithfully in `sanskrit`; the transliteration (GRETIL) has the standard form. Wikisource proofreaders mark this printed reading [sic] (logged in data/build_log.json), i.e. the 1922 print has it (स्मूति for स्मृति). (The avagraha in this verse's transliteration was corrected; see FIXES.md.) Not changed: no source gives a corrected Besant text.",
-   "fingerprint": "8ac0d72dce3b"
   }
- ]
+ ],
+ "sic_not_applied": [
+  {
+   "id": "3.8",
+   "printed": "प्रसिध्येदकर्मणः",
+   "suggested": "प्रसिद्ध्येदकर्मणः",
+   "reason": "Wikisource's suggestion only adds the doubled consonant before य (a spelling convention of this print, cf. युद्ध्यस्व 11.34); GRETIL reads 'prasidhyed', the printed form. Same word, so the printed text is kept."
+  },
+  {
+   "id": "4.22",
+   "printed": "निबध्यते",
+   "suggested": "निबद्ध्यते",
+   "reason": "Same as 3.8: the suggestion only doubles the consonant before य; GRETIL reads 'nibadhyate', the printed form. Same word, printed text kept."
+  }
+ ],
+ "reviewed_hyphens": []
 }

@@ -18,10 +18,20 @@ Text checks (see data/FIXES.md):
   * the Devanagari, converted to IAST with indic_transliteration (or scripts/gita/translit.py when
     that package is not installed), matches the stored transliteration letter for letter after
     folding spacing, punctuation and nasal spellings; every remaining difference must be listed in
-    data/corrections.json "accepted_mismatches" with an unchanged fingerprint
+    data/corrections.json "accepted_mismatches" with an unchanged fingerprint. Only differences
+    that keep the same words are accepted (categories sandhi_convention, spelling_convention,
+    structure); an edition variant or a misprint is an error, because a reader sees Devanagari and a
+    transliteration that say different things (this is what let 1.8, 11.32 and 12.14 through)
+  * no printed reading that Wikisource's proofreaders mark [sic] in the Besant snapshot is still in
+    `sanskrit` (catches 2.3, 2.64, 4.6), unless data/corrections.json "sic_not_applied" explains why
   * every translation is non-empty, carries no verse marker or footnote debris, equals the English
     printed for that verse in the Besant source snapshot, and shares no passage of 15+ words with the
-    neighbouring verses; quotation marks are balanced within each chapter
+    neighbouring verses; quotation marks are balanced within each chapter. Translation
+    corrections in data/corrections.json are applied to the snapshot text before comparing
+  * line-break hyphens: a hyphenated word in a translation that the 1922 print splits across two
+    lines (OCR in sources/raw/ia/) is ambiguous; if the same book prints the same phrase without the
+    hyphen elsewhere, the stored hyphen is flagged (catches 12.14 "with the self-controlled", printed
+    "self-/controlled", vs 12.11 "with the self controlled") unless listed in "reviewed_hyphens"
 """
 import hashlib
 import json
@@ -72,6 +82,80 @@ def fold(s):
 
 def fingerprint(r):
     return hashlib.sha1((r["sanskrit"] + "\n\n" + r["transliteration"]).encode("utf-8")).hexdigest()[:12]
+
+
+SAME_WORDS = {"sandhi_convention", "spelling_convention", "structure"}
+DEVA_NUM = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def sic_readings(besant_dir):
+    """[(chapter, printed verse number, printed text, suggested text)] for every Devanagari reading
+    that Wikisource's proofreaders mark [sic] (a tooltip) in the Besant snapshot."""
+    import glob
+    import html as htmllib
+    out = []
+    for path in sorted(glob.glob(os.path.join(besant_dir, "discourse_*.json"))):
+        ch = int(re.search(r"(\d+)\.json$", path).group(1))
+        with open(path, encoding="utf-8") as f:
+            page = json.load(f)["parse"]["text"]
+        for m in re.finditer(r'<span class="wst-tooltip[^"]*" title="([^"]*)">([^<]*)</span>', page):
+            title, printed = htmllib.unescape(m.group(1)), htmllib.unescape(m.group(2))
+            if "[sic]" not in title or not DEVA.search(printed):
+                continue
+            tail = re.sub(r"<[^>]+>", "", page[m.end():m.end() + 3000])
+            num = re.search(r"॥\s*([०-९]+)\s*॥", tail)
+            sug = re.sub(r"^\[sic\]\s*", "", title).strip().strip("'")
+            out.append((ch, int(num.group(1).translate(DEVA_NUM)) if num else None, printed, sug))
+    return out
+
+
+def sic_errors(recs, besant_dir, not_applied):
+    by_id = {r["id"]: r for r in recs}
+    skip = {(n["id"], n["printed"]) for n in not_applied}
+    errs = []
+    for ch, num, printed, sug in sic_readings(besant_dir):
+        if num is None:
+            continue
+        vid = f"{ch}.{num - 1 if ch == 13 else num}"  # Besant numbers ch. 13 from her extra 13.1
+        r = by_id.get(vid)
+        if r is None or (vid, printed) in skip:
+            continue
+        text = r["sanskrit"]
+        # occurrences of the printed reading not explained by the suggested reading containing it
+        if text.count(printed) > (text.count(sug) if printed in sug else 0):
+            errs.append(f"{vid}: sanskrit keeps the printed reading {printed!r}, which Wikisource marks [sic] "
+                        f"(suggested {sug!r}); correct it in data/corrections.json or explain it in sic_not_applied")
+    return errs
+
+
+def hyphen_errors(recs, reviewed):
+    """Hyphens the print puts at a line end are ambiguous (compound or word break). Flag a stored
+    hyphen when the OCR shows it at a line end and the same book prints the same phrase (previous
+    word + both halves) without the hyphen elsewhere."""
+    ocr_path = os.path.join(ROOT, "sources", "raw", "ia", "bhagavadgitaorlo00besa_djvu.txt")
+    if not os.path.exists(ocr_path):
+        return [f"{ocr_path} missing: line-break hyphen check skipped"]
+    with open(ocr_path, encoding="utf-8") as f:
+        ocr = f.read().lower()
+    ok = {(h["id"], h["text"]) for h in reviewed}
+    open_phrases = set()
+    for r in recs:
+        w = re.findall(r"[a-z]+(?:-[a-z]+)*", r["translation"].lower())
+        open_phrases |= {(x, y, z) for x, y, z in zip(w, w[1:], w[2:])}
+    errs = []
+    for r in recs:
+        for m in re.finditer(r"([A-Za-z]+) ([A-Za-z]+)-([A-Za-z]+)\b", r["translation"]):
+            prev, a, b = (g.lower() for g in m.groups())
+            if (prev, a, b) not in open_phrases or (r["id"], m.group(0)) in ok:
+                continue
+            # find this occurrence in the OCR by the words before it; is the hyphen at a line end?
+            before = re.findall(r"[a-z]+", r["translation"][:m.start(2)].lower())[-4:]
+            pat = r"\W+".join(map(re.escape, before + [a])) + r"-[ \t]*\n[ \t]*" + re.escape(b)
+            if re.search(pat, ocr):
+                errs.append(f"{r['id']}: {m.group(0)!r}: the print breaks '{a}-' / '{b}' across a line here, and "
+                            f"prints '{prev} {a} {b}' without the hyphen elsewhere; the hyphen is probably the "
+                            "printer's line break. Check the scan, then correct it or list it in reviewed_hyphens")
+    return errs
 
 
 def ngrams(text, n=15):
@@ -167,7 +251,12 @@ def main():
 
     # Devanagari -> IAST diff against the stored transliteration
     with open(os.path.join(ROOT, "data", "corrections.json"), encoding="utf-8") as f:
-        accepted = {a["id"]: a for a in json.load(f)["accepted_mismatches"]}
+        corr = json.load(f)
+    accepted = {a["id"]: a for a in corr["accepted_mismatches"]}
+    for a in accepted.values():
+        if a.get("category") not in SAME_WORDS:
+            err(f"{a['id']}: accepted mismatch of category {a.get('category')!r}; only differences that keep "
+                f"the same words ({', '.join(sorted(SAME_WORDS))}) may be accepted. Fix the field from the source")
     engine = None
     mismatched = set()
     for r in recs:
@@ -186,14 +275,26 @@ def main():
 
     # translations: same as the source snapshot, no text from the neighbouring verse
     besant_dir = os.path.join(ROOT, "sources", "raw", "besant")
+    tr_fix = {}
+    for c in corr["corrections"]:
+        if c["field"] == "translation":
+            tr_fix.setdefault(c["id"], []).append(c)
     if os.path.isdir(besant_dir):
         import parse_besant
         parsed, _ = parse_besant.parse(besant_dir)
         for r in recs:
             ch, v = r["chapter"], r["verse"]
             src = parsed.get((ch, v + 1 if ch == 13 else v), {}).get("english")  # Besant numbers ch. 13 from her extra 13.1
-            if src is None or src.strip() != r["translation"]:
+            if src is not None:
+                src = src.strip()
+                for c in tr_fix.get(r["id"], []):
+                    src = src.replace(c["before"], c["after"])
+            if src is None or src != r["translation"]:
                 err(f"{r['id']}: translation differs from the English printed for this verse in sources/raw/besant")
+        for e in sic_errors(recs, besant_dir, corr.get("sic_not_applied", [])):
+            err(e)
+    for e in hyphen_errors(recs, corr.get("reviewed_hyphens", [])):
+        err(e)
     for prev, cur in zip(recs, recs[1:]):
         if prev["chapter"] == cur["chapter"] and ngrams(prev["translation"]) & ngrams(cur["translation"]):
             err(f"{prev['id']}/{cur['id']}: translations share a passage of 15+ words")

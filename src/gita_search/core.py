@@ -47,7 +47,7 @@ STOPWORDS = frozenset(
 _VERSE_COLS = (
     "id, chapter, verse, sanskrit, transliteration, translation, translator, speaker, addressee, "
     "context, context_generated, speaker_basis, source_sanskrit, source_transliteration, "
-    "source_translation"
+    "source_translation, speaker_secondary"
 )
 
 
@@ -93,8 +93,8 @@ def embedding_rows(con: sqlite3.Connection):
 
 def row_to_record(row: tuple) -> dict:
     (vid, chapter, verse, sanskrit, translit, translation, translator, speaker, addressee,
-     context, context_generated, speaker_basis, src_sa, src_tr, src_en) = row
-    return {
+     context, context_generated, speaker_basis, src_sa, src_tr, src_en, speaker2) = row
+    rec = {
         "id": vid,
         "chapter": chapter,
         "verse": verse,
@@ -109,6 +109,9 @@ def row_to_record(row: tuple) -> dict:
         "speaker_basis": speaker_basis,
         "sources": {"sanskrit": src_sa, "transliteration": src_tr, "translation": src_en},
     }
+    if speaker2:  # 1.21 and 1.28: the speaker changes mid-verse
+        rec["speaker_secondary"] = speaker2
+    return rec
 
 
 def _env_flag(name: str) -> bool:
