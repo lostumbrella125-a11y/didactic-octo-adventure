@@ -13,7 +13,7 @@ Machine-readable versions:
 - `src/pipeline/interface.py`: the Python boundary between the server shell and the answer
   pipeline (section 9).
 
-Versions: contract `1.0`. API prefix `/v1`.
+Versions: contract `1.1` (1.1: clarifications from the slices, no breaking changes; see the changelog at the end). API prefix `/v1`.
 
 ---
 
@@ -67,7 +67,8 @@ Any other code is rejected with `400 invalid_request`.
 ## 3. Conventions
 
 - JSON bodies are UTF-8, `Content-Type: application/json`. Timestamps are RFC 3339 UTC strings
-  (`2026-11-01T18:30:00Z`). Ids are strings (opaque to the app; the server uses UUIDv4 or
+  (`2026-11-01T18:30:00Z`; fractional seconds such as `…00.123456Z` are allowed and clients
+  must accept both forms). Ids are strings (opaque to the app; the server uses UUIDv4 or
   prefixed ids, e.g. `c_…`, `m_…`).
 - **Auth header:** `Authorization: Bearer <jwt>` on every `/v1` endpoint except
   `POST /v1/auth/signup`, `POST /v1/auth/login` and `GET /v1/languages`. `GET /health` is public.
@@ -91,6 +92,7 @@ Every non-2xx response has this body (schema `Error`):
 | 401 | `unauthorized` | Missing, malformed, expired or invalid token |
 | 401 | `invalid_credentials` | Wrong email or password at login |
 | 404 | `not_found` | Conversation/message doesn't exist or isn't the caller's |
+| 405 | `invalid_request` | Method not allowed on an existing path (`Allow` header set) |
 | 409 | `email_taken` | Signup with an email that exists |
 | 413 | `invalid_request` | Body larger than 64 KB |
 | 429 | `rate_limited` | Daily question limit reached. `details.limit`, `details.resets_at`. Also `Retry-After` header (seconds) |
@@ -232,8 +234,9 @@ messages.)
 - question: 1–1000 chars after trimming. `conversation_id`: null starts a new conversation;
   otherwise must be the caller's (`404` if not).
 - The language is the caller's `profile.language` at request time.
-- Checks before the stream opens, answered as plain JSON errors: auth (`401`), validation
-  (`400`), conversation (`404`), daily limit (`429 rate_limited`). The question counts against
+- Checks before the stream opens, in this order, answered as plain JSON errors: auth (`401`),
+  validation (`400`), conversation (`404`), pipeline not configured/unavailable
+  (`503 service_unavailable`, not counted against the limit), daily limit (`429 rate_limited`). The question counts against
   the limit once these checks pass (also if the answer later fails).
 - Success: `200`, `Content-Type: text/event-stream; charset=utf-8`, `Cache-Control: no-cache`,
   `X-Accel-Buffering: no`. The body is an SSE stream (section 5).
@@ -332,6 +335,7 @@ deterministic transliteration of a stored field; nothing is generated or transla
   by the validator like any other model text. `null` when the model gave none. The app always
   labels it as explanation, e.g. "Explanation (not scripture)" in the user's language, and
   never styles it like verse text.
+- For a range placeholder `{{verse:A-B}}` the meaning line goes on the last card of the range.
 - `meaning_language`: the language code of `meaning` (null when `meaning` is null).
 - The renderer keeps showing the full verse for `{{verse:…}}`; `{{quote:ID|text}}` stays inline
   inside text blocks as `“text” (ID)`, with the English Besant text.
@@ -372,12 +376,17 @@ Never translate verse text with a model, and never fix scripture text from memor
 | `JWT_SECRET` | — | required; server refuses to start without it (≥ 32 chars) |
 | `JWT_TTL_DAYS` | `30` | token lifetime |
 | `USERS_DB_PATH` | `var/users.sqlite` | users/profiles/conversations/messages/feedback/answer logs |
-| `GITA_DB_PATH` | `data/gita.sqlite` | verse database (read-only) |
+| `GITA_DB_PATH` | `data/gita.sqlite` | verse database (read-only). The search module also reads `GITA_DB`; deployment sets both |
+| `GITA_ISSUES_PATH` | `data/issues.jsonl` | where `report_data_issue` appends (must be writable; `/data/issues.jsonl` in Docker) |
 | `RATE_LIMIT_PER_DAY` | `30` | questions per user per UTC day |
 | `PIPELINE_TIMEOUT_S` | `120` | max seconds per answer |
 | `HISTORY_TURNS` | `10` | prior turns passed to the pipeline |
-| `GITA_AGENT_BACKEND` | `api` | `api` (Anthropic SDK) or `cli` (Claude Code CLI; local dev/eval only) |
+| `GITA_AGENT_BACKEND` | `api` | `api` (Anthropic SDK), `cli` (Claude Code CLI; local dev/eval only) or `fake` (FakePipeline; UI tests) |
 | `GITA_AGENT_MODEL` | `claude-opus-5-5` | agent model |
+| `GITA_AGENT_EFFORT` / `GITA_DIRECT_EFFORT` | `medium` / `low` | effort for the agent / the direct-lookup call |
+| `GITA_REWRITE` | `1` | LLM query rewriting in hybrid_search |
+| `PIPELINE_RETRIES` | `1` | agent retries after a failed validation |
+| `GITA_AGENT_MAX_TOKENS` | `16000` | max output tokens per model call |
 | `LOG_LEVEL` | `INFO` | |
 | `CORS_ORIGINS` | empty | comma-separated; empty = no CORS headers |
 | `PORT` | `8000` | uvicorn port inside the container |
@@ -439,9 +448,19 @@ for ev in pipe.stream(AnswerRequest(question=..., profile=Profile(language="ta",
 ## 10. Android app config
 
 - Backend URL in exactly one file: `android/app/src/main/assets/config.json` →
-  `{"api_base_url": "https://gita.example.com"}` (debug builds may point at
-  `http://10.0.2.2:8000`).
+  `{"api_base_url": "https://gita.example.com"}`. Debug builds may point at the emulator's host:
+  `http://10.0.2.2` (port 80) for the local Docker stack (the backend port is not published), or
+  `http://10.0.2.2:8000` for uvicorn run directly. Cleartext is allowed only in debug builds.
 - The app sends `Accept: text/event-stream` on `/v1/ask` and `Accept-Language: <profile language>`
   (informational only).
 - Error handling per section 3.1 / 5 codes, plus client-side: no internet, timeout, mic
   permission denied, TTS voice missing.
+
+---
+
+## Changelog
+
+- 1.1: 405 row in 3.1; fractional seconds allowed in timestamps; 503 position in the `/v1/ask`
+  check order; request schemas accept unknown properties (section 3 already said they are
+  ignored); env vars `GITA_ISSUES_PATH`, `GITA_DB`, effort/retry/max-token settings and backend
+  `fake`; meaning line of a range goes on its last card; emulator URL for the Docker stack.

@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://gita.local/contract.schema.json",
- "title": "Gita chatbot API contract 1.0 (see docs/CONTRACT.md)",
+ "title": "Gita chatbot API contract 1.1 (see docs/CONTRACT.md)",
  "$defs": {
   "LanguageCode": {
    "type": "string",
@@ -181,7 +181,7 @@
     "email",
     "password"
    ],
-   "additionalProperties": false
+   "additionalProperties": true
   },
   "LoginRequest": {
    "type": "object",
@@ -197,7 +197,7 @@
     "email",
     "password"
    ],
-   "additionalProperties": false
+   "additionalProperties": true
   },
   "Profile": {
    "type": "object",
@@ -336,7 +336,7 @@
     }
    },
    "required": [],
-   "additionalProperties": false
+   "additionalProperties": true
   },
   "Usage": {
    "type": "object",
@@ -811,7 +811,7 @@
    "required": [
     "question"
    ],
-   "additionalProperties": false
+   "additionalProperties": true
   },
   "FeedbackRequest": {
    "type": "object",
@@ -833,7 +833,7 @@
    "required": [
     "rating"
    ],
-   "additionalProperties": false
+   "additionalProperties": true
   },
   "FeedbackResponse": {
    "type": "object",

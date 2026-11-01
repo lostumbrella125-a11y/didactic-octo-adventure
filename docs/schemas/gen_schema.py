@@ -34,6 +34,7 @@ D["Language"] = obj({"code": ref("LanguageCode"), "english_name": {"type": "stri
                      "locale": {"type": "string", "pattern": "^[a-z]{2}-[A-Z]{2}$"}})
 D["LanguagesResponse"] = obj({"languages": {"type": "array", "items": ref("Language"),
                                             "minItems": 9, "maxItems": 9}})
+REQUESTS = ["SignupRequest", "LoginRequest", "ProfileUpdate", "AskRequest", "FeedbackRequest"]
 D["SignupRequest"] = obj({"email": {"type": "string", "maxLength": 254},
                           "password": {"type": "string", "minLength": 8, "maxLength": 128},
                           "language": ref("LanguageCode")}, required=["email", "password"])
@@ -117,8 +118,11 @@ D["SseDone"] = obj({"message_id": {"type": "string"}, "answer": ref("Answer"),
 D["SseError"] = obj({"code": {"enum": ["pipeline_failed", "service_unavailable", "timeout"]},
                      "message": {"type": "string", "minLength": 1}})
 
+for _n in REQUESTS:  # CONTRACT section 3: unknown request fields are ignored
+    D[_n]["additionalProperties"] = True
+
 schema = {"$schema": "https://json-schema.org/draft/2020-12/schema",
           "$id": "https://gita.local/contract.schema.json",
-          "title": "Gita chatbot API contract 1.0 (see docs/CONTRACT.md)", "$defs": D}
+          "title": "Gita chatbot API contract 1.1 (see docs/CONTRACT.md)", "$defs": D}
 Path(__file__).with_name("contract.schema.json").write_text(json.dumps(schema, indent=1, ensure_ascii=False) + "\n")
 print("wrote", len(D), "defs")
