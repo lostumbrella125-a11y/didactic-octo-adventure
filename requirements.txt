@@ -1,0 +1,5 @@
+# Search layer (src/gita_search). The data build scripts need only the standard library.
+mcp>=2.3,<3
+fastembed>=0.9,<1
+numpy>=1.26
+pytest>=8

@@ -1,0 +1,24 @@
+[project]
+name = "gita-search"
+version = "0.1.0"
+description = "Keyword, semantic and hybrid search tools (and an MCP server) over data/gita.sqlite"
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.3,<3", "fastembed>=0.9,<1", "numpy>=1.26"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+gita-mcp = "gita_search.server:main"
+gita-index = "gita_search.index:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
