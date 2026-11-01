@@ -1,0 +1,47 @@
+# Caddy reverse proxy in front of the backend (see DEPLOY.md).
+#
+# Environment (set by docker-compose.yml from .env):
+#   DOMAIN       the site address, e.g. gita.example.com (production) or localhost (local)
+#   CADDY_MODE   production | local  -> which file in modes/ defines the sites
+#   ACME_EMAIL   Let's Encrypt account email (production only)
+{
+	# Inside a container there is no system trust store to install the local CA into.
+	skip_install_trust
+
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 30s
+			idle 5m
+			# No write timeout: an answer streams for up to PIPELINE_TIMEOUT_S (120 s) and more.
+		}
+	}
+}
+
+(backend) {
+	# Answers can take a while; don't compress (it would batch SSE events).
+	reverse_proxy backend:8000 {
+		# Send every SSE event to the client as soon as the backend writes it.
+		flush_interval -1
+
+		# While the backend restarts (update, crash), hold new requests for up to 30 s
+		# instead of answering 502 right away.
+		lb_try_duration 30s
+		lb_try_interval 500ms
+
+		transport http {
+			dial_timeout 3s
+			# Shorter than uvicorn's --timeout-keep-alive 75, so Caddy closes idle
+			# connections first.
+			keepalive 30s
+			# No read/response timeouts: long answers must not be cut.
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
+
+import modes/{$CADDY_MODE:production}.caddy

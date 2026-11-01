@@ -1,0 +1,15 @@
+# Local development: never use on a public server (plain HTTP carries passwords and tokens).
+#
+# - https://{$DOMAIN} (normally https://localhost) with a certificate from Caddy's own local CA.
+#   Trust it by importing the root certificate (DEPLOY.md, "Local mode").
+# - Plain http on port 80 for any other host name, e.g. the Android emulator at http://10.0.2.2
+#   (the emulator's alias for the host's 127.0.0.1) or a phone on the LAN at http://<pc-ip>.
+
+{$DOMAIN} {
+	tls internal
+	import backend
+}
+
+http:// {
+	import backend
+}

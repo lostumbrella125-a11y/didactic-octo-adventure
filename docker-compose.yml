@@ -1,0 +1,97 @@
+# Gita chatbot stack: backend (FastAPI) + Caddy (HTTPS reverse proxy) + daily users-DB backup.
+#
+#   cp .env.example .env    # then edit it (JWT_SECRET is required), see DEPLOY.md
+#   docker compose up -d --build
+#
+# Local one-command start: ./deploy/local-up.sh
+# Only Caddy publishes ports (80, 443). Secrets come from .env only.
+
+name: gita
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+x-backend-build: &backend-build
+  context: .
+  dockerfile: Dockerfile
+
+services:
+  backend:
+    build: *backend-build
+    image: ${BACKEND_IMAGE:-gita-backend:latest}
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is not set. Put a random value of at least 32 characters in .env (openssl rand -hex 32)}
+      JWT_TTL_DAYS: ${JWT_TTL_DAYS:-30}
+      USERS_DB_PATH: /data/users.sqlite
+      GITA_DB_PATH: /app/data/gita.sqlite
+      GITA_DB: /app/data/gita.sqlite
+      GITA_ISSUES_PATH: /data/issues.jsonl
+      RATE_LIMIT_PER_DAY: ${RATE_LIMIT_PER_DAY:-30}
+      PIPELINE_TIMEOUT_S: ${PIPELINE_TIMEOUT_S:-120}
+      HISTORY_TURNS: ${HISTORY_TURNS:-10}
+      GITA_AGENT_BACKEND: ${GITA_AGENT_BACKEND:-api}
+      GITA_AGENT_MODEL: ${GITA_AGENT_MODEL:-claude-opus-5-5}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      PORT: "8000"
+    volumes:
+      - users_data:/data
+    healthcheck:
+      test: ["CMD", "python", "/app/deploy/healthcheck.py"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
+    stop_grace_period: 30s
+    logging: *logging
+
+  caddy:
+    image: caddy:2.11-alpine
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN is not set in .env (e.g. gita.example.com, or localhost for local mode)}
+      CADDY_MODE: ${CADDY_MODE:-production}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./deploy/caddy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging: *logging
+
+  backup:
+    build: *backend-build
+    image: ${BACKEND_IMAGE:-gita-backend:latest}
+    restart: unless-stopped
+    command: ["python", "/app/deploy/backup.py", "--loop"]
+    healthcheck:
+      disable: true
+    environment:
+      USERS_DB_PATH: /data/users.sqlite
+      BACKUP_DIR: /backups
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      BACKUP_TIME: ${BACKUP_TIME:-03:30}
+    volumes:
+      - users_data:/data
+      - backups:/backups
+    logging: *logging
+
+volumes:
+  users_data:
+  backups:
+  caddy_data:
+  caddy_config:

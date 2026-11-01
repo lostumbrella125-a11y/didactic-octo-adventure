@@ -1,0 +1,13 @@
+# Test override: build the backend image with the stub server (deploy/test/stub_server)
+# instead of server/. Used by deploy/test/verify.sh --stub; never in production.
+services:
+  backend:
+    build:
+      args:
+        SERVER_SRC: deploy/test/stub_server
+    environment:
+      STUB_SSE_SECONDS: "4"
+  backup:
+    build:
+      args:
+        SERVER_SRC: deploy/test/stub_server
