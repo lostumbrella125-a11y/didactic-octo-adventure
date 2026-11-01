@@ -19,7 +19,7 @@ TEMPLATE = r"""<!doctype html>
   color-scheme: light;
   --bg:#f6f6f4; --surface:#fcfcfb; --surface-2:#f0efec; --border:#e2e1dc;
   --text:#0b0b0b; --text-2:#52514e; --muted:#7a7974; --grid:#e8e7e2;
-  --s1:#2a78d6; --s2:#eb6834;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1a9e86;
   --good:#0ca30c; --warn:#b07800; --crit:#d03b3b; --crit-bg:#fbeaea;
 }
 @media (prefers-color-scheme: dark){
@@ -27,7 +27,7 @@ TEMPLATE = r"""<!doctype html>
     color-scheme: dark;
     --bg:#121211; --surface:#1a1a19; --surface-2:#242422; --border:#33332f;
     --text:#f0efec; --text-2:#c3c2b7; --muted:#8f8e86; --grid:#2c2c29;
-    --s1:#3987e5; --s2:#d95926;
+    --s1:#3987e5; --s2:#d95926; --s3:#26b89c;
     --good:#0ca30c; --warn:#fab219; --crit:#e66767; --crit-bg:#3a1f1f;
   }
 }
@@ -35,7 +35,7 @@ TEMPLATE = r"""<!doctype html>
   color-scheme: dark;
   --bg:#121211; --surface:#1a1a19; --surface-2:#242422; --border:#33332f;
   --text:#f0efec; --text-2:#c3c2b7; --muted:#8f8e86; --grid:#2c2c29;
-  --s1:#3987e5; --s2:#d95926;
+  --s1:#3987e5; --s2:#d95926; --s3:#26b89c;
   --good:#0ca30c; --warn:#fab219; --crit:#e66767; --crit-bg:#3a1f1f;
 }
 *{box-sizing:border-box}
@@ -99,14 +99,14 @@ details.q .body{padding:4px 14px 14px;border-top:1px solid var(--border)}
   <section class="card">
     <h2>Scores by question type: Run A (raw hybrid_search) vs Run B (agent)</h2>
     <div class="tabs" id="metricTabs" role="group" aria-label="Metric"></div>
-    <div class="legend"><span><i style="background:var(--s1)"></i>Run A: raw hybrid_search, top 10</span><span><i style="background:var(--s2)"></i>Run B: agent with tools</span></div>
+    <div class="legend" id="legend"></div>
     <div class="chart-wrap" id="chart"></div>
     <p class="note" id="metricNote"></p>
   </section>
 
   <section class="card">
     <h2>Failed questions <span class="badge warn" id="failCount"></span></h2>
-    <p class="note">Worst first: CRITICAL grounding failures, then missed must_have verses, low Run A recall and low citation precision. A question fails if any of: a grounding failure; Run A has no must_have verse in its top 5; Run B leaves out a must_have verse; Run B citation precision is under 0.50; or, on a not_addressed question, Run B doesn't say the Gita doesn't address it.</p>
+    <p class="note">Worst first: CRITICAL grounding failures, then missed must_have verses, low Run A recall and low citation precision. A question fails if any of: a grounding failure; Run A has no must_have verse in its top 5; Run B leaves out a must_have verse; Run B citation precision is under 0.50 (answerable questions only); or, on a not_addressed question, Run B doesn't clearly say the Gita doesn't directly address it, or cites verses without framing them as interpretation.</p>
     <div class="tbl-wrap"><table id="failTbl"><thead><tr><th>ID</th><th>Type</th><th>Question</th><th>Expected (must_have / acceptable)</th><th>Run A top 10</th><th>Run B cited</th><th>Failure reason</th></tr></thead><tbody></tbody></table></div>
   </section>
 
@@ -144,26 +144,29 @@ $('#subline').innerHTML = `${D.overall.n} questions. Run file <code>${esc(D.inpu
 $('#nq').textContent = D.questions.length;
 
 // ---------- tiles
-const O = D.overall, G = D.grounding;
+const O = D.overall, G = D.grounding, RW = D.run_a_rewrite || {available:false};
+const rwCtx = RW.available
+  ? ` · rewriting on ${pct(RW.on['hit@5'])} vs off ${pct(RW.off['hit@5'])}`
+  : ' · rewriting on/off: not in this results file';
 const tiles = [
-  {lab:'Run A hit@5', val:pct(O.run_a['hit@5']), ctx:`any must_have verse in top 5 · hit@10 ${pct(O.run_a['hit@10'])} · recall@10 ${pct(O.run_a['recall@10'])} (45 answerable questions)`},
-  {lab:'Run B citation precision', val:pct(O.run_b.citation_precision), ctx:`cited ids in must_have ∪ acceptable · ${pct(O.run_b.citation_precision_excl_not_addressed)} excluding not_addressed`},
-  {lab:'Grounding failures', val:String(G.critical_failures), ctx:`in ${G.questions_affected} questions · ${G.quotes_exact} of ${G.quotes_checked} quoted verse spans exact`, crit:G.critical_failures>0},
-  {lab:'Run B must_have recall', val:pct(O.run_b.must_have_recall), ctx:`not_addressed handled correctly: ${O.run_b.not_addressed_correct_count}`},
+  {lab:'Run A hit@5', val:pct(O.run_a['hit@5']), ctx:`any must_have verse in top 5 · hit@10 ${pct(O.run_a['hit@10'])} · recall@10 ${pct(O.run_a['recall@10'])} (45 answerable questions)${rwCtx}`},
+  {lab:'Run B citation precision', val:pct(O.run_b.citation_precision), ctx:`cited ids in must_have ∪ acceptable · answerable questions only; not_addressed is scored on framing instead`},
+  {lab:'Grounding failures', val:String(G.critical_failures), ctx:`in ${G.questions_affected} questions · ${G.quotes_exact} of ${G.quotes_checked} verse spans exact (${G.sanskrit_spans_checked} IAST outside quote marks, ${G.placeholder_quotes} {{quote}}s)`, crit:G.critical_failures>0},
+  {lab:'Run B must_have recall', val:pct(O.run_b.must_have_recall), ctx:`not_addressed passed: ${O.run_b.not_addressed_correct_count} (says so ${O.run_b.not_addressed_says_so_count} · verses framed as interpretation ${O.run_b.not_addressed_framed_count})`},
 ];
 $('#tiles').innerHTML = tiles.map(t => `<div class="tile${t.crit?' crit':''}"><div class="lab">${t.crit?'<span class="badge crit">✕ CRITICAL</span> ':''}${esc(t.lab)}</div><div class="val">${esc(t.val)}</div><div class="ctx">${esc(t.ctx)}</div></div>`).join('');
 
 // ---------- chart
 const types = Object.keys(D.by_type);
 const METRICS = [
-  {key:'recall', label:'must_have recall', a:t=>D.by_type[t].run_a['recall@10'], b:t=>D.by_type[t].run_b.must_have_recall,
+  {key:'recall', label:'must_have recall', aKey:'recall@10', a:t=>D.by_type[t].run_a['recall@10'], b:t=>D.by_type[t].run_b.must_have_recall,
    aName:'recall@10', bName:'must_have recall (cited)', note:'Share of must_have verses found: in Run A\'s top 10, or cited in Run B\'s answer. The one metric measured the same way for both runs.'},
-  {key:'hit', label:'Hit rate', a:t=>D.by_type[t].run_a['hit@5'], b:t=>D.by_type[t].run_b.hit,
+  {key:'hit', label:'Hit rate', aKey:'hit@5', a:t=>D.by_type[t].run_a['hit@5'], b:t=>D.by_type[t].run_b.hit,
    aName:'hit@5', bName:'any must_have cited', note:'Run A: any must_have verse in the top 5. Run B: any must_have verse cited in the answer (the agent returns no ranking, so there is no @5).'},
-  {key:'hit10', label:'Run A hit@10', a:t=>D.by_type[t].run_a['hit@10'], b:t=>D.by_type[t].run_b.hit,
+  {key:'hit10', label:'Run A hit@10', aKey:'hit@10', a:t=>D.by_type[t].run_a['hit@10'], b:t=>D.by_type[t].run_b.hit,
    aName:'hit@10', bName:'any must_have cited', note:'Run A: any must_have verse in the top 10.'},
   {key:'prec', label:'Run B citation precision', a:null, b:t=>D.by_type[t].run_b.citation_precision,
-   aName:'', bName:'citation precision', note:'Share of the ids Run B cites that are in must_have or acceptable. Run A has no citations. On not_addressed questions the key lists few or no acceptable verses, so any tangential citation counts against precision.'},
+   aName:'', bName:'citation precision', note:'Share of the ids Run B cites that are in must_have or acceptable. Run A has no citations. Not scored for not_addressed questions: those pass if the answer clearly says the Gita doesn\'t directly address the topic and frames any verses it cites as interpretation.'},
 ];
 let cur = METRICS[0];
 $('#metricTabs').innerHTML = METRICS.map((m,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${esc(m.label)}</button>`).join('');
@@ -180,7 +183,14 @@ function hideTip(){ tip.style.opacity = 0; }
 function drawChart(){
   const W = Math.max(560, $('#chart').clientWidth || 900), H = 300, m = {t:24,r:12,b:44,l:44};
   const iw = W-m.l-m.r, ih = H-m.t-m.b, gw = iw/types.length;
-  const series = [cur.a ? {fn:cur.a, c:'var(--s1)', name:'Run A · '+cur.aName} : null, {fn:cur.b, c:'var(--s2)', name:'Run B · '+cur.bName}].filter(Boolean);
+  const rwFn = side => t => (RW.by_type[t] || {})[side] ? RW.by_type[t][side][cur.aKey] : null;
+  const aSeries = !cur.a ? [] : RW.available
+    ? [{fn:rwFn('off'), c:'var(--s1)', name:'Run A rewriting off · '+cur.aName}, {fn:rwFn('on'), c:'var(--s3)', name:'Run A rewriting on · '+cur.aName}]
+    : [{fn:cur.a, c:'var(--s1)', name:'Run A · '+cur.aName}];
+  const series = [...aSeries, {fn:cur.b, c:'var(--s2)', name:'Run B · '+cur.bName}];
+  $('#legend').innerHTML = (RW.available
+    ? '<span><i style="background:var(--s1)"></i>Run A: hybrid_search top 10, query rewriting off</span><span><i style="background:var(--s3)"></i>Run A: query rewriting on</span>'
+    : '<span><i style="background:var(--s1)"></i>Run A: raw hybrid_search, top 10</span>') + '<span><i style="background:var(--s2)"></i>Run B: agent with tools</span>';
   const bw = Math.min(42, (gw*0.6)/series.length), gap = 2;
   const y = v => m.t + ih - v*ih;
   let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(cur.label)} by question type">`;
@@ -202,7 +212,10 @@ function drawChart(){
   s += `<line class="axis" x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}"/></svg>`;
   $('#chart').innerHTML = s;
   $('#chart').querySelectorAll('rect[data-tip]').forEach(r => { r.addEventListener('mousemove', e=>showTip(e, r.dataset.tip)); r.addEventListener('mouseleave', hideTip); });
-  $('#metricNote').textContent = cur.note + ' Not addressed questions have no must_have verses, so recall and hit are n/a for them.';
+  const rwNote = RW.available
+    ? ` Run A rewriting on vs off (${RW.n} questions): hit@5 ${pct(RW.on['hit@5'])} vs ${pct(RW.off['hit@5'])}, hit@10 ${pct(RW.on['hit@10'])} vs ${pct(RW.off['hit@10'])}, recall@10 ${pct(RW.on['recall@10'])} vs ${pct(RW.off['recall@10'])}.`
+    : ' Run A with query rewriting on vs off: not reported, because this results file has only one Run A (no rewriting variant).';
+  $('#metricNote').textContent = cur.note + ' Not addressed questions have no must_have verses, so recall and hit are n/a for them.' + rwNote;
 }
 drawChart(); window.addEventListener('resize', drawChart);
 
@@ -241,7 +254,7 @@ function wordDiff(a, b){ // word-level diff of quote vs stored text; punctuation
   return [qa.join(' '), out.join(' ')];
 }
 $('#gCount').textContent = `${G.critical_failures} CRITICAL`;
-$('#gNote').innerHTML = `Checks: every id the agent cites exists in <code>data/gita.json</code> (also every Run A result and tool result); every quoted span that is verse text matches the stored text exactly and matches the verse it is attributed to. ${G.quotes_checked} quoted spans checked, ${G.quotes_exact} exact, ${G.quotes_not_verse_text} are the agent's own wording rather than verse text. Comparison ignores whitespace, quote-mark style, the case of the first letter and punctuation at the very ends of a quote; <code>…</code> and <code>[...]</code> split a quote into separately checked fragments. Words only in the quote are <span class="diff"><del>struck</del></span>, words only in the stored text are <span class="diff"><ins>bold</ins></span>, the rest of the verse is grey.`;
+$('#gNote').innerHTML = `Checks: every id the agent cites exists in <code>data/gita.json</code> (also every Run A result and tool result); every quoted span that is verse text matches the stored text exactly and matches the verse it is attributed to; Sanskrit/IAST is checked the same way in italics or plain text, not only in quote marks; placeholders (<code>{{verse:ID}}</code>, <code>{{verse:A-B}}</code>, <code>{{quote:ID|text}}</code>) must cite real verses, and every <code>{{quote}}</code> must be an exact substring of its own verse; in placeholder-format answers, any verse text outside a placeholder is CRITICAL. This run's answers are <b>${D.answer_format === 'placeholders' ? 'placeholder format' : 'free text (no placeholders)'}</b>${D.answer_format === 'placeholders' ? '' : `, so the ${G.verse_text_in_prose} verse-text spans written into the prose are listed per question but not counted as failures`}. ${G.quotes_checked} verse spans checked, ${G.quotes_exact} exact, ${G.quotes_not_verse_text} are the agent's own wording rather than verse text. Comparison ignores whitespace, quote-mark style, the case of the first letter and punctuation at the very ends of a quote; <code>…</code> and <code>[...]</code> split a quote into separately checked fragments. Words only in the quote are <span class="diff"><del>struck</del></span>, words only in the stored text are <span class="diff"><ins>bold</ins></span>, the rest of the verse is grey.`;
 $('#gTbl tbody').innerHTML = G.failures.length ? G.failures.map(g => {
   let q = esc(g.quoted||''), st = esc(g.stored||'');
   if (g.quoted && g.stored) [q, st] = wordDiff(g.quoted, g.stored);
@@ -258,14 +271,15 @@ function quoteRows(q){
   if (!q.grounding.quotes.length) return '<p class="note">No quoted verse text.</p>';
   return '<div class="tbl-wrap"><table><thead><tr><th>Status</th><th>Quote</th><th>Matches</th><th>Attributed to</th></tr></thead><tbody>' + q.grounding.quotes.map(x => {
     const b = x.status==='exact' ? '<span class="badge ok">✓ exact</span>' : x.status==='mismatch' ? '<span class="badge crit">✕ mismatch</span>' : '<span class="badge warn">own words</span>';
-    return `<tr><td>${b}</td><td>${esc(x.text)}</td><td class="ids">${esc(x.matched_verses.join(', '))}</td><td class="ids">${esc(x.attributed_to.join(', '))}</td></tr>`;
+    const src = {quote_marks:'quote marks', sanskrit:'IAST, no quote marks', placeholder:'{{quote}} placeholder'}[x.source] || '';
+    return `<tr><td>${b}${src?`<div class="note" style="margin:2px 0 0">${esc(src)}</div>`:''}</td><td>${esc(x.text)}</td><td class="ids">${esc(x.matched_verses.join(', '))}</td><td class="ids">${esc(x.attributed_to.join(', '))}</td></tr>`;
   }).join('') + '</tbody></table></div>';
 }
 function qDetail(q){
   const a = q.run_a, b = q.run_b;
   return `<details class="q" id="q-${q.id}" data-type="${q.type}" data-failed="${q.failed}" data-crit="${q.grounding.failures>0}">
   <summary><code>${q.id}</code> ${statusBadge(q)} <span class="qtext">${esc(q.question)}</span>
-    <span class="note" style="margin:0">A hit@5 ${a['hit@5']==null?'n/a':a['hit@5']} · R@10 ${f2(a['recall@10'])} · B prec ${f2(b.citation_precision)} · B recall ${f2(b.must_have_recall)}</span></summary>
+    <span class="note" style="margin:0">A hit@5 ${a['hit@5']==null?'n/a':a['hit@5']} · R@10 ${f2(a['recall@10'])} · ${b.not_addressed?`B not-addressed ${f2(b.not_addressed.score)}`:`B prec ${f2(b.citation_precision)} · B recall ${f2(b.must_have_recall)}`}</span></summary>
   <div class="body">
     <dl class="kv">
       <dt>Type</dt><dd>${esc(tl(q.type))}</dd>
@@ -274,7 +288,10 @@ function qDetail(q){
       <dt>Run A top 10</dt><dd>${idList(a.top10, q.must_have, q.acceptable)}</dd>
       <dt>Run A scores</dt><dd>hit@5 ${a['hit@5']??'n/a'} · hit@10 ${a['hit@10']??'n/a'} · recall@10 ${f2(a['recall@10'])}${a.first_must_have_rank?` · first must_have at rank ${a.first_must_have_rank}`:''}</dd>
       <dt>Run B cited</dt><dd>${idList(b.cited_ids, q.must_have, q.acceptable)}</dd>
-      <dt>Run B scores</dt><dd>citation precision ${f2(b.citation_precision)} · must_have recall ${f2(b.must_have_recall)}${b.not_addressed_correct!=null?` · not addressed handled: ${b.not_addressed_correct?'yes':'NO'}`:''} · ${b.tool_call_count} tool calls</dd>
+      <dt>Run B scores</dt><dd>${b.not_addressed
+        ? `says the Gita doesn't directly address it: ${b.not_addressed.says_not_directly_addressed?'yes':'NO'} · verses framed as interpretation: ${b.not_addressed.verses_framed_as_interpretation==null?'n/a (no verses cited)':b.not_addressed.verses_framed_as_interpretation?'yes':'NO'} · score ${f2(b.not_addressed.score)} (citation precision not scored)`
+        : `citation precision ${f2(b.citation_precision)} · must_have recall ${f2(b.must_have_recall)}`} · ${b.tool_call_count} tool calls</dd>
+      <dt>Verse text in prose</dt><dd>${q.grounding.verse_text_in_prose.length} span(s)${D.answer_format==='placeholders'?' (CRITICAL: must come from placeholders)':' (free-text answer: informational)'}${q.grounding.placeholders?` · ${q.grounding.placeholders} placeholder(s)`:''}</dd>
       ${b.missing_must_have.length?`<dt>Missing must_have</dt><dd class="ids">${b.missing_must_have.join(', ')}</dd>`:''}
     </dl>
     <h2 style="font-size:13px">Agent answer</h2>
@@ -296,7 +313,7 @@ let allOpen = false;
 $('#expandAll').onclick = () => { allOpen = !allOpen; document.querySelectorAll('#qlist details').forEach(d=>d.open=allOpen); $('#expandAll').textContent = allOpen?'Collapse all':'Expand all'; };
 document.querySelectorAll('a[href^="#q-"]').forEach(a => a.addEventListener('click', () => { const d = document.querySelector(a.getAttribute('href')); if (d) d.open = true; }));
 
-$('#method').innerHTML = 'Cited ids are re-extracted from the answer text, with ranges such as 12.13–20 counted as every verse in the range. The run\'s own <code>cited_ids</code> extraction (no range expansion) gives citation precision ' + pct(O.run_b.citation_precision_run_extraction) + '. Generated by <code>eval/score.py</code> and <code>eval/dashboard.py</code>.';
+$('#method').innerHTML = 'Cited ids are re-extracted from the answer text (and from placeholders), with ranges such as 12.13–20 counted as every verse in the range. The run\'s own <code>cited_ids</code> extraction (no range expansion) gives citation precision ' + pct(O.run_b.citation_precision_run_extraction) + '. Generated by <code>eval/score.py</code> and <code>eval/dashboard.py</code>.';
 </script>
 </body>
 </html>
