@@ -33,3 +33,4 @@ local.properties
 # Server runtime data (users DB, backups)
 var/
 backups/
+data/issues.jsonl

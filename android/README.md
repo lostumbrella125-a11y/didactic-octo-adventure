@@ -1,7 +1,7 @@
 # Gita Chat: Android app
 
 Native Android app (Kotlin, Jetpack Compose) for the Gita chatbot. It talks to the backend
-described in [`docs/CONTRACT.md`](../docs/CONTRACT.md) (REST + SSE, contract 1.0). Verse text is
+described in [`docs/CONTRACT.md`](../docs/CONTRACT.md) (REST + SSE, contract 1.1). Verse text is
 always shown exactly as the server sends it: the app never generates or translates scripture.
 
 - minSdk 26, targetSdk 35, one module (`:app`), package `app.gita.chat` (debug: `app.gita.chat.debug`).

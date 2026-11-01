@@ -34,7 +34,7 @@ from urllib.parse import parse_qs, urlparse
 
 HERE = Path(__file__).resolve().parent
 FIX = json.loads((HERE / "fixtures.json").read_text(encoding="utf-8"))
-LANG_CODES = [l["code"] for l in FIX["languages"]]
+LANG_CODES = [lang["code"] for lang in FIX["languages"]]
 SECRET = secrets.token_bytes(32)
 AGE = ["under_18", "18_24", "25_34", "35_44", "45_54", "55_64", "65_plus"]
 LIFE = ["student", "working", "homemaker", "parent", "retired", "other"]
@@ -194,7 +194,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             data = json.loads(raw)
         except ValueError:
-            raise ApiError(400, "invalid_request", "Body is not valid JSON.")
+            raise ApiError(400, "invalid_request", "Body is not valid JSON.") from None
         if not isinstance(data, dict):
             raise ApiError(400, "invalid_request", "Body must be a JSON object.")
         return data
@@ -367,7 +367,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             limit = max(1, min(100, int(query.get("limit", ["50"])[0])))
         except ValueError:
-            raise ApiError(400, "invalid_request", "limit must be an integer.", {"fields": {"limit": "integer"}})
+            raise ApiError(400, "invalid_request", "limit must be an integer.", {"fields": {"limit": "integer"}}) from None
         before = query.get("before", [None])[0]
         items = sorted((c for c in self.store.convs.values() if c["owner"] == uid),
                        key=lambda c: (c["updated_at"], c["seq"]), reverse=True)

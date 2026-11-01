@@ -71,3 +71,19 @@ def test_resets_next_utc_day(make_api: Callable[..., Api]) -> None:
     api.clock.set(datetime(2026, 11, 2, 0, 0, 1, tzinfo=timezone.utc))
     events = api.ask_ok(token)
     assert events[-1][1]["usage"] == {"questions_today": 1, "daily_limit": 3, "resets_at": "2026-11-03T00:00:00Z"}
+
+
+def test_unconfigured_pipeline_is_503_and_not_counted(make_api: Callable[..., Api]) -> None:
+    # A pipeline whose ready() is False (e.g. api backend without ANTHROPIC_API_KEY) must be refused
+    # before the stream opens, and must not use up the user's daily questions (CONTRACT 4.5).
+    api = make_api(rate_limit_per_day=3)
+    token = api.signup()
+    api.pipeline.ready = lambda: False  # type: ignore[attr-defined]
+    for _ in range(5):
+        check_error(api.ask(token), 503, "service_unavailable")
+    me = check_json(api.client.get("/v1/me", headers=api.h(token)), 200, "User")
+    assert me["usage"]["questions_today"] == 0
+    convs = check_json(api.client.get("/v1/conversations", headers=api.h(token)), 200, "ConversationList")
+    assert convs["conversations"] == []
+    api.pipeline.ready = lambda: True  # type: ignore[attr-defined]
+    assert api.ask_ok(token)[-1][0] == "done"

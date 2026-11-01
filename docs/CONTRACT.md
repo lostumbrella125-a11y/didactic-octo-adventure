@@ -438,6 +438,9 @@ for ev in pipe.stream(AnswerRequest(question=..., profile=Profile(language="ta",
   `Done.metrics`: dict with at least `language, seconds, model, tokens {input, output,
   cache_read, cache_creation}, cost_usd, tool_calls (list of tool names), tool_rounds,
   direct_lookup, attempts, redacted`.
+- Optional `ready() -> bool`: a cheap configuration check without network calls (API key set,
+  CLI binary present). When it returns False the server answers `503 service_unavailable`
+  before the stream opens and does not count the question (section 4.5).
 - Thread safety: one `AnswerPipeline` instance serves concurrent requests (each `stream()`
   call is independent).
 - `pipeline.fake.FakePipeline` (pipeline slice; the server slice may write its own in

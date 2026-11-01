@@ -17,6 +17,7 @@ Per request:
 from __future__ import annotations
 
 import logging
+import os
 import threading
 import time
 from typing import Any, Callable
@@ -58,6 +59,12 @@ class ApiBackend:
         self.fallbacks = fallbacks
         self.rewrite = search.rewrite_default if rewrite is None else rewrite
         self._rewriter: Any = rewriter
+
+    def ready(self) -> bool:
+        """Cheap configuration check (no network): a client was injected or credentials are set."""
+        if self._client is not None or self._client_factory is not None:
+            return True
+        return bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
 
     @property
     def client(self) -> Any:

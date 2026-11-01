@@ -97,3 +97,7 @@ class AnswerPipeline(Protocol):
         """Yield Status*, then TextDelta/VerseCardEvent in reading order, then exactly one Done
         or PipelineError as the last event. Must not raise for model/tool/validation problems."""
         ...
+
+# Optional: an implementation may also define `ready() -> bool`, a cheap check without network
+# calls (e.g. API key present). The server answers 503 service_unavailable before opening the
+# stream, without counting the question, when it returns False (CONTRACT section 4.5).

@@ -10,6 +10,7 @@ Standard library only; connects directly (no proxy).
 import argparse
 import http.client
 import json
+import os
 import ssl
 import sys
 import time
@@ -44,6 +45,17 @@ out = {"status": resp.status, "content_type": resp.getheader("Content-Type"), "e
 if resp.status != 200:
     out["body"] = resp.read().decode(errors="replace")[:500]
     print(json.dumps(out))
+    # Real app without ANTHROPIC_API_KEY: CONTRACT 4.5 requires 503 service_unavailable before the
+    # stream opens (not counted against the limit). Accept exactly that, report the timing as skipped.
+    no_key = a.expect == "real" and not os.environ.get("ANTHROPIC_API_KEY")
+    if no_key and resp.status == 503:
+        try:
+            code = json.loads(out["body"])["error"]["code"]
+        except (ValueError, KeyError, TypeError):
+            code = None
+        if code == "service_unavailable":
+            print("SKIPPED timing: no API key; got 503 service_unavailable before the stream, as the contract requires")
+            sys.exit(0)
     sys.exit(f"FAIL: HTTP {resp.status}" if a.expect else 0)
 
 event = None

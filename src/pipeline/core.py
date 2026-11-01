@@ -56,6 +56,11 @@ class GitaPipeline:
 
     # ------------------------------------------------------------------ public
 
+    def ready(self) -> bool:
+        """True when the backend is configured (API key / CLI present). Cheap, no network."""
+        check = getattr(self.backend, "ready", None)
+        return bool(check()) if callable(check) else True
+
     def stream(self, request: AnswerRequest) -> Iterator[PipelineEvent]:
         t0 = time.monotonic()
         deadline = t0 + float(self.config.timeout_s)

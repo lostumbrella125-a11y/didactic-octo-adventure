@@ -240,7 +240,8 @@ def create_app(settings: Settings | None = None, pipeline: AnswerPipeline | None
         if cid is not None and svc.store.conversation_owner(cid) != uid:
             raise ApiError(404, "not_found")
         pipe = await run_in_threadpool(svc.pipelines.get)
-        if pipe is None:
+        ready = getattr(pipe, "ready", None)
+        if pipe is None or (callable(ready) and not ready()):
             raise ApiError(503, "service_unavailable")
         now = svc.now()
         limit = settings.rate_limit_per_day

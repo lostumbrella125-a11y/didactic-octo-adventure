@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -46,6 +47,10 @@ def _failure(e: AgentError) -> AgentFailure:
 
 class CliBackend:
     name = "cli"
+
+    def ready(self) -> bool:
+        """Cheap configuration check: the Claude Code CLI binary can be found."""
+        return shutil.which(self.claude_bin) is not None
 
     def __init__(self, model: str, db_path: str, claude_bin: str = "claude", rewrite: bool | None = None):
         self.model = model

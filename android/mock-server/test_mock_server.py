@@ -80,7 +80,7 @@ def test_public_endpoints(server):
     st, body, _ = call(server, "GET", "/v1/languages")
     assert st == 200
     ce.validate("LanguagesResponse", body)
-    assert [l["code"] for l in body["languages"]] == ["en", "hi", "ta", "te", "kn", "ml", "mr", "bn", "gu"]
+    assert [lang["code"] for lang in body["languages"]] == ["en", "hi", "ta", "te", "kn", "ml", "mr", "bn", "gu"]
 
 
 def test_auth_flow(server):
