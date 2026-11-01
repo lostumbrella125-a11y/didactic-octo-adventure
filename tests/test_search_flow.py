@@ -153,8 +153,16 @@ def test_detected_filters_dropped_when_they_match_nothing(gs, model_ok):
 
 # --------------------------------------------------------------------------- rewriting
 
-def test_rewrite_off_by_default(gs):
+def test_rewrite_off_when_disabled(gs):
     assert gs.plan("I'm angry at my mom", rewriter=Boom())["queries"] == ["I'm angry at my mom"]
+
+
+def test_rewrite_on_by_default(monkeypatch):
+    monkeypatch.delenv("GITA_REWRITE", raising=False)
+    stub = StubRewriter(ANGER_REWRITES)
+    gs_default = GitaSearch(rewriter=stub)
+    assert gs_default.rewrite_default is True
+    assert gs_default.plan("I'm angry at my mom")["queries"] == ["I'm angry at my mom"] + ANGER_REWRITES
 
 
 def test_rewrite_env_flag(monkeypatch):
@@ -162,6 +170,20 @@ def test_rewrite_env_flag(monkeypatch):
     assert GitaSearch().rewrite_default is True
     monkeypatch.setenv("GITA_REWRITE", "0")
     assert GitaSearch().rewrite_default is False
+
+
+class Failing:
+    def __call__(self, query):
+        raise RewriteError("no credentials")
+
+
+def test_default_rewrite_failure_falls_back_to_original_query(monkeypatch):
+    monkeypatch.delenv("GITA_REWRITE", raising=False)
+    g = GitaSearch(rewriter=Failing())
+    p = g.plan("I'm angry at my mom")
+    assert p["queries"] == ["I'm angry at my mom"] and "rewrite_error" in p
+    with pytest.raises(RewriteError):  # an explicit rewrite=True still raises
+        g.plan("I'm angry at my mom", rewrite=True)
 
 
 def test_rewrite_plan_keeps_original_first(gs):

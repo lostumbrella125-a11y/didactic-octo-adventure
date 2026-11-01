@@ -6,6 +6,11 @@ so neither keyword nor embedding search finds those verses well. `ClaudeRewriter
 those phrasings; `GitaSearch.hybrid_search(..., rewrite=True)` searches each one plus the original
 question and fuses the results.
 
+Query rewriting is ON by default (GitaSearch reads GITA_REWRITE; set it to 0 to turn it off).
+`default_rewriter()` picks the backend: `ClaudeRewriter` (Anthropic API) when ANTHROPIC_API_KEY is
+set, otherwise `CLIRewriter` (the same request through an authenticated Claude Code CLI) when
+`claude` is installed. GITA_REWRITER=api|cli forces one.
+
 Any callable `str -> list[str]` can stand in for `ClaudeRewriter` (tests use a stub).
 """
 
@@ -13,6 +18,9 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
+import tempfile
 import threading
 
 from .core import GitaError
@@ -48,6 +56,26 @@ _SCHEMA = {
     "required": ["queries"],
     "additionalProperties": False,
 }
+
+
+USAGE_LOG_ENV = "GITA_USAGE_LOG"
+
+
+def log_usage(kind: str, **fields) -> None:
+    """Append one JSON line to $GITA_USAGE_LOG, if set. The agent sets it so the cost of query
+    rewriting (which runs inside the MCP server process) is counted in each answer's metrics."""
+    path = os.environ.get(USAGE_LOG_ENV)
+    if not path:
+        return
+    line = json.dumps({"kind": kind, **fields}, ensure_ascii=False) + "\n"
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+        try:
+            os.write(fd, line.encode("utf-8"))
+        finally:
+            os.close(fd)
+    except OSError:
+        pass
 
 
 class RewriteError(GitaError, RuntimeError):
@@ -127,6 +155,11 @@ class ClaudeRewriter:
             raise RewriteError(
                 f"query rewriting failed ({e}); set ANTHROPIC_API_KEY, or search with rewrite=False"
             ) from e
+        u = getattr(response, "usage", None)
+        log_usage("rewrite", backend="api", model=self.model, cost_usd=None,
+                  tokens={k: int(getattr(u, k, 0) or 0) for k in
+                          ("input_tokens", "output_tokens", "cache_read_input_tokens",
+                           "cache_creation_input_tokens")})
         if response.stop_reason == "refusal":
             raise RewriteError(f"query rewriting was declined for {query!r}")
         text = "".join(b.text for b in response.content if getattr(b, "type", None) == "text")
@@ -137,3 +170,70 @@ class ClaudeRewriter:
         if not isinstance(queries, list):
             raise RewriteError("query rewriting returned no list of queries")
         return queries
+
+
+class CLIRewriter:
+    """Same request as ClaudeRewriter (model, SYSTEM_PROMPT, "Situation: ..." message, JSON schema,
+    low effort, clean_rewrites), sent through the Claude Code CLI (`claude -p`) with no tools.
+    For machines with an authenticated CLI but no ANTHROPIC_API_KEY. Results are cached per query."""
+
+    def __init__(self, model: str = DEFAULT_MODEL, claude_bin: str = "claude", tries: int = 3,
+                 timeout: int = 300):
+        self.model, self.claude_bin, self.tries, self.timeout = model, claude_bin, tries, timeout
+        self._cache: dict[str, list[str]] = {}
+        self._lock = threading.Lock()
+        self.cost_usd = 0.0  # total spent by this rewriter (from the CLI's reports)
+
+    def __call__(self, query: str) -> list[str]:
+        with self._lock:
+            if query in self._cache:
+                return list(self._cache[query])
+        last = None
+        for _ in range(self.tries):
+            with tempfile.TemporaryDirectory(prefix="gita-rewrite-") as tmp:
+                try:
+                    p = subprocess.run(
+                        [self.claude_bin, "-p", f"Situation: {query}", "--model", self.model,
+                         "--system-prompt", SYSTEM_PROMPT, "--tools", "", "--setting-sources", "",
+                         "--effort", "low", "--json-schema", json.dumps(_SCHEMA),
+                         "--output-format", "json", "--no-session-persistence"],
+                        cwd=tmp, capture_output=True, text=True, timeout=self.timeout,
+                        stdin=subprocess.DEVNULL)
+                except (OSError, subprocess.TimeoutExpired) as e:
+                    last = str(e)
+                    continue
+            try:
+                out = json.loads(p.stdout)
+                cost = float(out.get("total_cost_usd") or 0)
+                self.cost_usd += cost
+                u = out.get("usage") or {}
+                log_usage("rewrite", backend="cli", model=self.model, cost_usd=cost,
+                          seconds=round((out.get("duration_ms") or 0) / 1000, 2),
+                          tokens={k: int(u.get(k) or 0) for k in
+                                  ("input_tokens", "output_tokens", "cache_read_input_tokens",
+                                   "cache_creation_input_tokens")})
+                so = out.get("structured_output")
+                if so is None:
+                    so = json.loads(out["result"])
+                rewrites = clean_rewrites(query, so["queries"])
+            except Exception as e:  # unparseable output: try again
+                last = f"{e}: {p.stdout[-300:]} {p.stderr[-300:]}"
+                continue
+            if rewrites:
+                with self._lock:
+                    self._cache[query] = rewrites
+                return list(rewrites)
+            last = "no usable queries"
+        raise RewriteError(f"query rewriting through the Claude Code CLI failed for {query!r}: {last}")
+
+
+def default_rewriter():
+    """ClaudeRewriter if an API key is set, else CLIRewriter if the `claude` CLI exists."""
+    choice = os.environ.get("GITA_REWRITER", "").strip().lower()
+    if choice == "cli":
+        return CLIRewriter()
+    if choice == "api" or os.environ.get("ANTHROPIC_API_KEY"):
+        return ClaudeRewriter()
+    if shutil.which("claude"):
+        return CLIRewriter()
+    return ClaudeRewriter()

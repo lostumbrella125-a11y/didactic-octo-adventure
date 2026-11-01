@@ -15,6 +15,8 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from .core import MAX_LIMIT, GitaError, GitaSearch
+from .issues import FIELDS as ISSUE_FIELDS
+from .issues import report_data_issue as _report
 
 INSTRUCTIONS = """\
 Search the Bhagavad Gita (700 verses; Sanskrit, IAST transliteration, Annie Besant's 1922 English
@@ -23,7 +25,9 @@ Every tool returns verse records exactly as stored; quote them, do not paraphras
 were the text. Verse ids are 'chapter.verse', e.g. '2.47'. Speakers: Krishna, Arjuna, Sanjaya,
 Dhritarashtra. Use keyword_search for exact words or Sanskrit terms (diacritics optional), semantic_search
 for ideas phrased differently from the 1922 English, hybrid_search when unsure, and get_verse /
-get_range to read cited verses and their surroundings.
+get_range to read cited verses and their surroundings. If a stored field looks wrong (a typo, a
+transliteration that doesn't match the Devanagari), report it with report_data_issue; don't
+mention it in the answer.
 """
 
 READ_ONLY = ToolAnnotations(readOnlyHint=True, idempotentHint=True, openWorldHint=False)
@@ -109,6 +113,20 @@ def hybrid_search(query: Query, speaker: Speaker = None, chapter: Chapter = None
     [{rank, score, keyword_rank, semantic_rank, verse}]; a null rank means that method did not
     retrieve the verse."""
     return search().hybrid_search(query, speaker=speaker, chapter=chapter, limit=limit)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, idempotentHint=False, openWorldHint=False))
+@_tool_errors
+def report_data_issue(
+    verse_id: Annotated[str, Field(description="Verse id 'chapter.verse', e.g. '18.66'.")],
+    field: Annotated[str, Field(description="Which stored field looks wrong: " + ", ".join(ISSUE_FIELDS) + ".")],
+    description: Annotated[str, Field(description="What looks wrong, in one or two sentences.")],
+) -> dict[str, Any]:
+    """Report a suspected problem in the stored verse data (a typo, a transliteration that doesn't
+    match the Devanagari, a wrong speaker...) for a maintainer to check against the sources. Use
+    this instead of mentioning the problem in your answer. Returns the logged report."""
+    entry = _report(search(), verse_id, field, description)
+    return {"logged": True, "verse_id": entry["verse_id"], "field": entry["field"]}
 
 
 def _warm_up() -> None:

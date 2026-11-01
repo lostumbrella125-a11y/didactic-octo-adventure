@@ -8,6 +8,7 @@ never mixes with verse fields.
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import re
 import sqlite3
@@ -16,6 +17,8 @@ import threading
 import numpy as np
 
 from .query import parse_query
+
+log = logging.getLogger("gita.search")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_DB_PATH = os.environ.get("GITA_DB", os.path.join(ROOT, "data", "gita.sqlite"))
@@ -114,17 +117,24 @@ def row_to_record(row: tuple) -> dict:
     return rec
 
 
-def _env_flag(name: str) -> bool:
-    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+def _env_flag(name: str, default: bool = False) -> bool:
+    value = os.environ.get(name, "").strip().lower()
+    if not value:
+        return default
+    return value in ("1", "true", "yes", "on")
 
 
 class GitaSearch:
     def __init__(self, db_path: str = DEFAULT_DB_PATH, *, rewrite: bool | None = None,
                  rewriter=None):
         """`rewrite` sets whether hybrid_search rewrites queries by default (None: read the
-        GITA_REWRITE environment variable; off unless it is 1/true). `rewriter` is any callable
-        str -> list[str]; the default asks Claude (see gita_search.rewrite)."""
-        self.rewrite_default = _env_flag("GITA_REWRITE") if rewrite is None else bool(rewrite)
+        GITA_REWRITE environment variable; ON unless it is 0/false/no/off). `rewriter` is any
+        callable str -> list[str]; the default asks Claude (see gita_search.rewrite).
+
+        When rewriting is on only by default (the caller didn't pass rewrite=True) and the rewriter
+        fails, the search runs on the original query alone and logs a warning; with an explicit
+        rewrite=True the error is raised."""
+        self.rewrite_default = _env_flag("GITA_REWRITE", default=True) if rewrite is None else bool(rewrite)
         self.rewriter = rewriter
         if not os.path.exists(db_path):
             raise GitaError(f"database not found: {db_path}")
@@ -395,11 +405,11 @@ class GitaSearch:
         return bool(rewrite)
 
     def _rewrites(self, query: str, rewriter) -> list[str]:
-        from .rewrite import ClaudeRewriter, clean_rewrites
+        from .rewrite import clean_rewrites, default_rewriter
 
         rewriter = rewriter or self.rewriter
         if rewriter is None:
-            rewriter = self.rewriter = ClaudeRewriter()
+            rewriter = self.rewriter = default_rewriter()
         return clean_rewrites(query, list(rewriter(query)))
 
     def plan(self, query: str, speaker: str | None = None, chapter: int | None = None, *,
@@ -421,10 +431,20 @@ class GitaSearch:
             if chapter is None and parsed.chapter is not None:
                 chapter = detected["chapter"] = parsed.chapter
         queries = [query]
+        rewrite_error = None
         if self._rewrite_enabled(rewrite):
-            queries += self._rewrites(query, rewriter)
-        return {"route": "search", "refs": [], "speaker": speaker, "chapter": chapter,
-                "detected": detected, "queries": queries}
+            try:
+                queries += self._rewrites(query, rewriter)
+            except GitaError as e:  # RewriteError
+                if rewrite is not None:
+                    raise
+                rewrite_error = str(e)
+                log.warning("query rewriting failed, searching the original query only: %s", e)
+        p = {"route": "search", "refs": [], "speaker": speaker, "chapter": chapter,
+             "detected": detected, "queries": queries}
+        if rewrite_error:
+            p["rewrite_error"] = rewrite_error
+        return p
 
     def _reference_results(self, refs: list[str]) -> list[dict]:
         """Every verse the references name, in the order named (no limit below MAX_LIMIT)."""

@@ -161,6 +161,19 @@ def test_rewrite_nested_shape_and_settings_flag():
     assert res["run_a_rewrite"]["available"] and res["run_a_rewrite"]["off"]["hit@10"] == 0.0
 
 
+def test_headline_run_a_is_judged_with_rewriting_on():
+    # run_a.top10 holds the rewrite-off list; the headline must use rewrite_on
+    res, q = run_one("2.47", run_a={"top10": ["1.1"], "rewrite_off": {"top10": ["1.1"]},
+                                    "rewrite_on": {"top10": ["2.47"]}})
+    assert res["run_a_mode"] == "rewrite_on"
+    assert q["run_a"]["top10"] == ["2.47"] and q["run_a"]["hit@5"] == 1
+
+
+def test_headline_run_a_without_variants_uses_top10():
+    res, q = run_one("2.47", run_a={"top10": ["2.47"]})
+    assert q["run_a"]["hit@5"] == 1 and res["run_a_mode"].startswith("unspecified")
+
+
 def test_rewrite_absent():
     res, _ = run_one("2.47")
     assert res["run_a_rewrite"]["available"] is False

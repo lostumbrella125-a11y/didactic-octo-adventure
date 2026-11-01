@@ -11,8 +11,11 @@ this branch; pass it in from a checkout or `git show origin/eval-key:eval/answer
 
 Metrics
   Run A (raw hybrid_search top 10): hit@5, hit@10, recall@10 of must_have.
+    The headline Run A is judged with query rewriting ON (the default
+    setting): the question's rewrite_on top 10 when the results file has one,
+    otherwise run_a.top10 (with a note when the run says rewriting was off).
     If the results file has Run A with query rewriting both on and off, both
-    are scored and reported side by side (run_a_rewrite); otherwise
+    are also reported side by side (run_a_rewrite); otherwise
     run_a_rewrite.available is false.
   Run B (agent):
     citation precision  = |cited ∩ (must_have ∪ acceptable)| / |cited|
@@ -387,6 +390,7 @@ def score(run: dict, key: list[dict], gita: list[dict], answer_format: str = "au
     per_q = []
     grounding_failures = []
     rewrite_rows = []
+    run_a_modes: set[str] = set()
     shingles = build_shingles(gita)
     has_ph = any(PH_RE.search(q["run_b"]["answer"]) for q in run["questions"])
     placeholder_mode = answer_format == "placeholders" or (answer_format == "auto" and has_ph)
@@ -398,8 +402,14 @@ def score(run: dict, key: list[dict], gita: list[dict], answer_format: str = "au
         relevant = set(must) | set(acc)
         is_na = qtype == "not_addressed" or k.get("expected_answer") == "not_addressed"
 
-        # ---------------- Run A
-        top10 = q["run_a"]["top10"]
+        # ---------------- Run A (judged with query rewriting on)
+        variants = run_a_variants(q, run.get("settings") or {})
+        if "on" in variants:
+            top10 = variants["on"]
+            run_a_modes.add("rewrite_on")
+        else:
+            top10 = q["run_a"]["top10"]
+            run_a_modes.add("rewrite_off" if "off" in variants else "unknown")
         ranks = {vid: i + 1 for i, vid in enumerate(top10)}
         if must:
             hit5 = int(any(ranks.get(m, 99) <= 5 for m in must))
@@ -411,7 +421,6 @@ def score(run: dict, key: list[dict], gita: list[dict], answer_format: str = "au
         a_relevant_in_top10 = [v for v in top10 if v in relevant]
 
         # Run A with query rewriting on vs off, when the run has both
-        variants = run_a_variants(q, run.get("settings") or {})
         if {"on", "off"} <= set(variants):
             rewrite_rows.append({"id": qid, "type": qtype,
                                  "on": run_a_metrics(variants["on"], must),
@@ -713,6 +722,10 @@ def score(run: dict, key: list[dict], gita: list[dict], answer_format: str = "au
         "overall": overall,
         "by_type": by_type,
         "run_a_rewrite": rewrite,
+        "run_a_mode": ("rewrite_on" if run_a_modes == {"rewrite_on"} else
+                       "rewrite_off (no rewrite_on results in this run)" if run_a_modes == {"rewrite_off"} else
+                       "unspecified (single Run A without a rewrite flag)" if run_a_modes == {"unknown"} else
+                       "mixed: " + ", ".join(sorted(run_a_modes))),
         "answer_format": "placeholders" if placeholder_mode else "free_text",
         "grounding": {"critical_failures": len(grounding_failures),
                       "questions_affected": len({g["qid"] for g in grounding_failures}),

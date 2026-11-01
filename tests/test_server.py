@@ -11,7 +11,7 @@ from mcp import Client  # noqa: E402
 
 from gita_search.server import mcp  # noqa: E402
 
-TOOLS = {"get_verse", "get_range", "keyword_search", "semantic_search", "hybrid_search"}
+TOOLS = {"get_verse", "get_range", "keyword_search", "semantic_search", "hybrid_search", "report_data_issue"}
 
 
 def _call(name, args):
@@ -60,3 +60,22 @@ def test_keyword_search_speaker_filter_over_mcp():
 def test_get_range_over_mcp():
     res = _call("get_range", {"chapter": 2, "start": 46, "end": 48})
     assert [v["id"] for v in _payload(res)] == ["2.46", "2.47", "2.48"]
+
+
+def test_report_data_issue_over_mcp(tmp_path, monkeypatch):
+    path = tmp_path / "issues.jsonl"
+    monkeypatch.setenv("GITA_ISSUES_PATH", str(path))
+    res = _call("report_data_issue", {"verse_id": "18.66", "field": "transliteration",
+                                      "description": "one word looks misspelt"})
+    assert not res.is_error and _payload(res)["logged"] is True
+    rec = json.loads(path.read_text().splitlines()[-1])
+    assert rec["verse_id"] == "18.66" and rec["field"] == "transliteration" and rec["status"] == "open"
+    assert rec["stored_value"]  # the stored text at report time, for the maintainer
+
+
+def test_report_data_issue_rejects_bad_input(tmp_path, monkeypatch):
+    monkeypatch.setenv("GITA_ISSUES_PATH", str(tmp_path / "issues.jsonl"))
+    assert _call("report_data_issue", {"verse_id": "2.73", "field": "translation", "description": "x"}).is_error
+    assert _call("report_data_issue", {"verse_id": "2.47", "field": "colour", "description": "x"}).is_error
+    assert _call("report_data_issue", {"verse_id": "2.47", "field": "translation", "description": " "}).is_error
+    assert not (tmp_path / "issues.jsonl").exists()

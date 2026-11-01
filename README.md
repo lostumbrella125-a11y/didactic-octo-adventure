@@ -150,8 +150,9 @@ with every verse numbered, and supplies both `sanskrit` and `translation`. See `
 
 ## Search tools (MCP server)
 
-`src/gita_search/` lets a Claude agent query the database. The same five tools are available as a
-plain Python module and as an MCP server named `gita` (registered in `.mcp.json`).
+`src/gita_search/` lets a Claude agent query the database. The five search tools are available as a
+plain Python module and as an MCP server named `gita` (registered in `.mcp.json`). The server has
+a sixth tool, `report_data_issue`, for the agent to log suspected data errors.
 
 | Tool | What it does |
 |---|---|
@@ -159,7 +160,8 @@ plain Python module and as an MCP server named `gita` (registered in `.mcp.json`
 | `get_range(chapter, start, end)` | Consecutive verses, inclusive |
 | `keyword_search(query, speaker?, chapter?, limit=10)` | SQLite FTS5 full-text search with BM25 ranking over translation, context and transliteration |
 | `semantic_search(query, speaker?, chapter?, limit=10)` | Cosine similarity against an embedding of each verse's translation + context |
-| `hybrid_search(query, speaker?, chapter?, limit=10)` | Both of the above, combined by reciprocal rank fusion (k = 60) |
+| `hybrid_search(query, speaker?, chapter?, limit=10)` | Both of the above, combined by reciprocal rank fusion (k = 60), with query rewriting on by default |
+| `report_data_issue(verse_id, field, description)` | Logs a suspected error in a stored field (typo, transliteration that doesn't match the Devanagari, ...) as one JSON line in `data/issues.jsonl` (`GITA_ISSUES_PATH` to change), with the stored value at report time. The only tool that writes anything; it never changes the verse data |
 
 - **Records are returned exactly as stored.** `get_verse` returns the same dict as the matching
   entry in `data/gita.json` (a test checks all 700). `get_range` returns a list of them. Search tools
@@ -262,7 +264,7 @@ loaded.
    "A devotee dear to Krishna" doesn't count. A chapter counts when the question names exactly one
    ("in chapter 3", "the sixth chapter", "the last chapter"). A `speaker` or `chapter` you pass
    yourself always wins. If the detected filters match no verse, the search runs again without them.
-3. **Optional query rewriting** (`rewrite=True`). Claude (`claude-opus-5-5`, low effort, JSON
+3. **Query rewriting** (on by default). Claude (`claude-opus-5-5`, low effort, JSON
    output) turns the question into 3–5 Gita concepts, worded the way Besant's 1922 translation
    words them. For example, "I'm angry at my mom" becomes anger and wrath, speech causing no
    annoyance, one's own duty, and being equal-minded. The original question and each rewrite are
@@ -270,10 +272,13 @@ loaded.
    are fused by reciprocal rank fusion (k = 60), and the top `limit` (default 10) are returned.
    With rewriting on, each result also has `query_ranks`: the rank each query gave the verse.
 
-Rewriting is **off by default**. Turn it on per call with `rewrite=True`, per instance with
-`GitaSearch(rewrite=True)`, or for the process (including the MCP server) with `GITA_REWRITE=1`.
-It needs Anthropic API credentials (`ANTHROPIC_API_KEY`). If the call fails, it raises
-`RewriteError` rather than quietly searching without the rewrites. Set `GITA_REWRITE_MODEL` to use a
+Rewriting is **on by default**. Turn it off per call with `rewrite=False`, per instance with
+`GitaSearch(rewrite=False)`, or for the process (including the MCP server) with `GITA_REWRITE=0`.
+It uses the Anthropic API when `ANTHROPIC_API_KEY` is set, and otherwise the same request through
+an authenticated Claude Code CLI (`CLIRewriter`); `GITA_REWRITER=api|cli` forces one. When
+rewriting is on only by default and the rewriter fails, the search runs on the original question
+alone and logs a warning (the plan records `rewrite_error`); an explicit `rewrite=True` raises
+`RewriteError` instead. Set `GITA_REWRITE_MODEL` to use a
 different model. You can pass any `str -> list[str]` callable as `rewriter=`; the tests use a stub.
 `route=False` and `detect_filters=False` turn steps 1 and 2 off.
 
@@ -310,17 +315,24 @@ in from `data/gita.sqlite`, so all verse text in a final answer is the stored te
 Pipeline (`src/agent/runner.py`): **question → agent → validator → renderer → answer**.
 
 1. **Agent** (`src/agent/`): `claude -p` with only the gita MCP server and the system prompt in
-   `src/agent/prompt.py`. The prompt has three rules: cite only through placeholders, never "correct" stored text
-   (say it looks wrong, keep it as stored), and use the same answer structure every time: one line on
+   `src/agent/prompt.py`. The prompt's rules: cite only through placeholders; never "correct" stored
+   text and never mention typos or stored-text problems in the answer (report them with
+   `report_data_issue` instead); before answering, check that every part of the question has verses
+   and that the neighbouring verses of each cited verse have been read; and use the same answer structure every time: one line on
    whether the Gita directly addresses the question, then the relevant verses, then an application marked
    **Interpretation (not scripture)**.
+   **Tool limit:** at most 8 tool rounds per attempt (a round is one turn of tool calls; parallel calls
+   count once). If the agent still wants tools after 8 rounds, the CLI stops it and the same session
+   is resumed once with all tools disallowed, asking for the final answer from what it has read.
 2. **Validator** (`src/validator/`): checks everything outside placeholders. These are errors:
    Devanagari; IAST words; 3+ words of a stored transliteration typed without diacritics; a quoted span
    mostly made of translation wording (exact or not); a quote in scriptural English
    (thee/thou/-eth) that matches no verse; 6+ consecutive words of a translation, even unquoted; an
-   unclosed placeholder. Bad placeholders and a missing interpretation section are warnings. If an answer
+   unclosed placeholder; any sentence about typos, misprints or problems in the stored text or database
+   (`data_issue`). Bad placeholders and a missing interpretation section are warnings. If an answer
    fails, the agent gets one retry with the list of problems. If the retry also fails, every offending span is
-   replaced with `[removed: unverified verse text]`.
+   replaced with `[removed: unverified verse text]`; a sentence about stored-text problems is removed
+   without a marker.
 3. **Renderer** (`src/render/`): replaces placeholders with stored text. A `{{quote}}` is shown only if
    its text is an exact substring of that verse's stored translation; otherwise the full verse card is shown
    instead. Invalid ids, invalid ranges and malformed placeholders are removed. The renderer never guesses which verse was meant.
@@ -338,7 +350,11 @@ PYTHONPATH=src python3 -m agent -v --log-file answers.jsonl "What is 2.47 about?
 PYTHONPATH=src python3 -m agent --render-only draft.md
 ```
 
-`--log-file` appends one JSON line per question with every attempt, validator issue and render event.
+`--log-file` appends one JSON line per question with every attempt, validator issue and render event,
+plus `metrics`: tool calls, tool rounds, whether the final answer was forced, wall time, tokens and
+estimated cost (summed over attempts; cost is the CLI's `total_cost_usd`, plus query rewriting done by
+the search tools, which the MCP server reports through `GITA_USAGE_LOG`). The same summary is
+logged at INFO on logger `gita.runner` (`-v`).
 `--render-only` validates and renders a file you wrote, with no agent call. The model defaults to
 `claude-opus-5-5` (`--model` or `GITA_AGENT_MODEL` to change it), and it needs the Claude Code CLI.
 

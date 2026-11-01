@@ -12,6 +12,10 @@ before rendering, everything outside {{verse}} / {{quote}} placeholders is check
 - scripture_quote    a quoted span in archaic scriptural English (thee, thou, -eth)
                      that does not match any verse                                  (error)
 - besant_wording     6+ consecutive words of a stored translation, even unquoted    (error)
+- data_issue         the answer talks about typos, misprints or other problems in the
+                     stored text / database ("the stored transliteration may contain a
+                     typo"). The agent reports those with the report_data_issue tool
+                     instead; on redaction the whole sentence is removed            (error)
 - placeholder        malformed placeholder or unknown verse id                      (warning)
 - structure          no "Interpretation" section marker                             (warning)
 
@@ -76,6 +80,33 @@ ARCHAIC_EXCEPTIONS = {"best", "rest", "test", "interest", "honest", "modest", "s
                       "something", "nothing", "teeth", "seeth", "beneath", "breath", "death", "faith",
                       "health", "wealth", "both"}
 INTERPRETATION_RE = re.compile(r"interpretation", re.I)
+# Talk about problems in the stored data. Users never see this; the agent calls report_data_issue.
+_FIELD = r"(?:transliteration|translation|devanagari|sanskrit|iast|text|wording|spelling|record|entry|field|data|database|version)"
+DATA_ISSUE_RE = re.compile(
+    r"\b(?:typos?|typographical|misprint(?:s|ed)?|misspell(?:ed|ing|ings|s)?|mis-?transcri\w*|"
+    r"transcription (?:error|mistake)s?|scanning (?:error|mistake)s?|OCR (?:error|mistake)s?)\b"
+    r"|\bstored (?:verse |sanskrit |english )?" + _FIELD + r"s?\b"
+    r"|\b(?:as|is|are|was|were) stored\b"
+    r"|\b(?:the|our|this|my) (?:verse )?(?:database|data ?set)\b|\b(?:our|my) (?:data|records)\b"
+    r"|\b" + _FIELD + r"s? (?:here |shown |above |below )?(?:(?:may|might|seems? to|appears? to|does) )?"
+    r"(?:contains?|has|have|shows?|includes?)? ?(?:an? |some )?(?:small |minor |apparent |possible )?"
+    r"(?:errors?|mistakes?|inconsistenc(?:y|ies)|discrepanc(?:y|ies)|mismatch(?:es)?)\b"
+    r"|\b(?:transliteration|translation|devanagari|sanskrit)s? (?:does not|doesn't|do not|don't) match\b",
+    re.I,
+)
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+|\n")
+
+
+def _sentence_span(text: str, a: int, b: int) -> tuple[int, int]:
+    """The sentence (or line) around text[a:b], with trailing space, so it can be removed whole."""
+    start = 0
+    for m in _SENTENCE_END.finditer(text, 0, a):
+        start = m.end()
+    m = _SENTENCE_END.search(text, b)
+    end = m.end() if m else len(text)
+    if m and text[m.start():m.end()].endswith("\n"):
+        end = m.start()  # keep the line break
+    return start, end
 REDACTION = "[removed: unverified verse text]"
 
 
@@ -265,6 +296,18 @@ class Validator:
             add(Issue("besant_wording", "error", a, b, excerpt(a, b),
                       "translation wording outside a placeholder", _ids(ids)))
 
+        # Talk about typos or other problems in the stored text.
+        seen_sent: set[tuple[int, int]] = set()
+        for m in DATA_ISSUE_RE.finditer(text):
+            a, b = _sentence_span(text, m.start(), m.end())
+            if (a, b) in seen_sent:
+                continue
+            seen_sent.add((a, b))
+            add(Issue("data_issue", "error", a, b, excerpt(a, b),
+                      "the answer talks about typos or problems in the stored text; never mention "
+                      "these to the user. Report them with the report_data_issue tool and remove the "
+                      "sentence"))
+
         if not INTERPRETATION_RE.search(text):
             add(Issue("structure", "warning", 0, 0, "",
                       "no section marked as interpretation"))
@@ -279,19 +322,25 @@ def validate(answer: str, store: VerseStore | None = None) -> ValidationResult:
 
 
 
+SILENT_CODES = {"data_issue"}  # removed without a marker: the sentence just goes
+
+
 def redact(answer: str, result: ValidationResult) -> str:
-    """Replace every error span with a marker, so no unverified verse text can be shown."""
-    spans = sorted((i.start, i.end) for i in result.errors if i.end > i.start)
-    merged: list[list[int]] = []
-    for a, b in spans:
+    """Replace every verse-text error span with a marker, so no unverified verse text can be shown.
+    Sentences about stored-text problems (data_issue) are removed without a marker."""
+    spans = sorted((i.start, i.end, i.code not in SILENT_CODES) for i in result.errors if i.end > i.start)
+    merged: list[list] = []
+    for a, b, marked in spans:
         if merged and a <= merged[-1][1]:
             merged[-1][1] = max(merged[-1][1], b)
+            merged[-1][2] = merged[-1][2] or marked
         else:
-            merged.append([a, b])
+            merged.append([a, b, marked])
     out, pos = [], 0
-    for a, b in merged:
+    for a, b, marked in merged:
         out.append(answer[pos:a])
-        out.append(REDACTION)
+        if marked:
+            out.append(REDACTION)
         pos = b
     out.append(answer[pos:])
     return "".join(out)
