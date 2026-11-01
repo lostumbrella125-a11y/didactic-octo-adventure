@@ -448,7 +448,8 @@ for ev in pipe.stream(AnswerRequest(question=..., profile=Profile(language="ta",
 ## 10. Android app config
 
 - Backend URL in exactly one file: `android/app/src/main/assets/config.json` →
-  `{"api_base_url": "https://gita.example.com"}`. Debug builds may point at the emulator's host:
+  `{"api_base_url": "https://gita.example.com", "debug_api_base_url": "http://10.0.2.2:8000"}`.
+  Release builds use `api_base_url` (HTTPS only); debug builds use `debug_api_base_url`, which may point at the emulator's host:
   `http://10.0.2.2` (port 80) for the local Docker stack (the backend port is not published), or
   `http://10.0.2.2:8000` for uvicorn run directly. Cleartext is allowed only in debug builds.
 - The app sends `Accept: text/event-stream` on `/v1/ask` and `Accept-Language: <profile language>`
@@ -463,4 +464,5 @@ for ev in pipe.stream(AnswerRequest(question=..., profile=Profile(language="ta",
 - 1.1: 405 row in 3.1; fractional seconds allowed in timestamps; 503 position in the `/v1/ask`
   check order; request schemas accept unknown properties (section 3 already said they are
   ignored); env vars `GITA_ISSUES_PATH`, `GITA_DB`, effort/retry/max-token settings and backend
-  `fake`; meaning line of a range goes on its last card; emulator URL for the Docker stack.
+  `fake`; meaning line of a range goes on its last card; emulator URL for the Docker stack;
+  optional `debug_api_base_url` in the app config; `Error.details` and `Health.checks` are free-form objects.
