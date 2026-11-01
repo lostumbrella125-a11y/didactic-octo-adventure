@@ -16,9 +16,105 @@ public-domain sources by scripts in this repo.
 | `scripts/` | `fetch_sources.py`, `build.py`, `validate.py`; parsers in `scripts/gita/` |
 | `src/gita_search/` | Search tools (Python module + MCP server) over `data/gita.sqlite`, see [Search tools](#search-tools-mcp-server) |
 | `src/agent/`, `src/validator/`, `src/render/` | Answering agent that can't misquote: placeholders, validator, renderer, see [Answering agent](#answering-agent-no-misquotes) |
+| `src/pipeline/`, `server/`, `android/`, `deploy/` | Chatbot MVP: answer pipeline, API server, Android app, deployment, see [Gita chatbot MVP](#gita-chatbot-mvp-android-app--self-hosted-backend) |
 
 **License of the data:** CC BY-NC-SA 4.0, because the IAST transliteration comes from GRETIL under
 that license. Sanskrit and English are public domain. Details are in `SOURCES.md`.
+
+## Gita chatbot MVP: Android app + self-hosted backend
+
+A native Android app (Kotlin + Jetpack Compose) talks to a self-hosted FastAPI backend that runs
+the answering pipeline below (search tools, agent, validator, renderer, `data/gita.sqlite`) through
+the Claude API. The API, the SSE events, the verse card and the server/pipeline boundary are
+specified in [`docs/CONTRACT.md`](docs/CONTRACT.md) (JSON Schema in `docs/schemas/`). Test results,
+eval results and open issues are in [`VERIFICATION.md`](VERIFICATION.md).
+
+| Part | Where | Docs |
+|---|---|---|
+| Server shell: auth (email + bcrypt, JWT), profile, conversations, rate limit, SSE, logging | `server/gita_server/` | this section |
+| Answer pipeline: Anthropic SDK agent with prompt caching, lean tool results, direct lookup, 9 languages, memory, profile | `src/pipeline/` (+ `src/validator`, `src/render`, `src/gita_search`) | `src/pipeline/README.md` |
+| Deployment: Docker Compose, Caddy (automatic HTTPS), daily backups, health check | `Dockerfile`, `docker-compose.yml`, `deploy/` | `DEPLOY.md` |
+| Android app, its mock server and tests | `android/` | `android/README.md` |
+| Multilingual eval and API eval runner | `eval/multilingual/`, `eval/api_run.py` | `eval/multilingual/README.md` |
+| Scripted end-to-end test | `e2e/run_e2e.py` | below |
+
+Languages: English, Hindi (Hinglish questions get Hinglish answers), Tamil, Telugu, Kannada,
+Malayalam, Marathi, Bengali, Gujarati. Verse text is never generated or translated: cards show the
+stored Devanagari, a deterministic transliteration into the user's script (`indic_transliteration`),
+Besant's English, and a one-line explanation in the user's language labelled as explanation.
+
+### Run the whole stack locally (one command)
+
+Needs Docker with the Compose plugin and free ports 80/443.
+
+```bash
+./deploy/local-up.sh
+```
+
+On first run this creates `.env` from `.env.example` with a random `JWT_SECRET`, builds the image
+(includes the embedding model) and starts backend, Caddy and the backup service. Put your
+`ANTHROPIC_API_KEY` in `.env` for real answers, then `docker compose up -d`. Health:
+`curl -k https://localhost/health`. The Android emulator reaches it at `http://10.0.2.2` (port 80).
+Server deployment, updates, backups and restore: `DEPLOY.md`.
+
+Without Docker (development):
+
+```bash
+pip install -r requirements.txt -r server/requirements.txt
+```
+
+```bash
+JWT_SECRET=$(python3 -c 'import secrets;print(secrets.token_urlsafe(48))') PYTHONPATH=src:server uvicorn gita_server.app:app --port 8000
+```
+
+`GITA_AGENT_BACKEND=cli` runs the same pipeline through an authenticated Claude Code CLI instead of
+the API (local development and evals without an API key); `GITA_AGENT_BACKEND=fake` gives a fixed
+answer with no model at all.
+
+### Run the app on an emulator or phone
+
+1. Start a backend: the local stack above, uvicorn on port 8000, or the mock server
+   `python3 android/mock-server/mock_server.py --host 0.0.0.0 --port 8000`.
+2. Set `debug_api_base_url` in `android/app/src/main/assets/config.json` (the only place the
+   backend URL lives): `http://10.0.2.2:8000` for uvicorn/mock on the emulator (default),
+   `http://10.0.2.2` for the Docker stack, `http://localhost:8000` on a USB phone after
+   `adb reverse tcp:8000 tcp:8000`, or your computer's LAN IP on Wi-Fi.
+3. Build and install:
+
+```bash
+cd android && ./gradlew installDebug
+```
+
+Signed release AAB for Google Play internal testing (`./gradlew bundleRelease`) and the debug APK
+(`./gradlew assembleDebug`) are documented in `android/README.md`, including where the upload key
+lives (outside the repo) and the Play Console steps.
+
+### Tests
+
+```bash
+python3 -m pytest -q
+```
+
+```bash
+PYTHONPATH=src:server python3 -m pytest server/tests -q
+```
+
+```bash
+cd android && ./gradlew testDebugUnitTest lintDebug
+```
+
+```bash
+deploy/test/verify.sh --real
+```
+
+End to end through a running server (start it with `RATE_LIMIT_PER_DAY=8`):
+
+```bash
+python3 e2e/run_e2e.py --base-url http://localhost:8000 --users-db var/users.sqlite --rate-limit 8
+```
+
+Live pipeline tests (call the model): `GITA_AGENT_BACKEND=cli python3 -m pytest -m live tests/pipeline/test_live.py`.
+Evals through the API: see `eval/multilingual/README.md`.
 
 ## Repository workflow
 
