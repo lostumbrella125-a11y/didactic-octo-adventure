@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "2.47 માં શું કહ્યું છે?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "અધ્યાય 4 નો શ્લોક 7 શું છે?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "ગીતા 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "મને અધ્યાય 2 ના શ્લોક 62 અને 63 વાંચી સંભળાવો.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "ક્રોધ વિશે કૃષ્ણ શું કહે છે?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "આત્મા શાશ્વત છે એ વિશે ગીતા શું કહે છે?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "કૃષ્ણ અનુસાર ચંચળ મનને કેવી રીતે વશમાં કરી શકાય?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "ત્રણ ગુણો કયા છે અને તે આપણને કેવી રીતે બાંધે છે?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "પોતાના શરણે આવવા વિશે કૃષ્ણ શું કહે છે?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "ગીતા સ્થિતપ્રજ્ઞ વ્યક્તિનું વર્ણન કેવી રીતે કરે છે?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "મને પરીક્ષામાં નાપાસ થવાનો ખૂબ ડર લાગે છે અને પરિણામની ચિંતા કરવાનું બંધ જ નથી થતું.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "ગયા મહિને મારા પપ્પાનું અવસાન થયું અને હું આ દુઃખમાંથી બહાર નથી આવી શકતો.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "એક સહકર્મી બધાની સામે વારંવાર મારું અપમાન કરે છે અને મારે તેનો બદલો લેવો છે.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "હું દરેક કામ ટાળ્યા કરું છું અને આખો વખત આળસ અને સુસ્તી લાગે છે.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "મને ભવિષ્યની ચિંતા થાય છે અને લાગે છે કે કંઈ જ મારા હાથમાં નથી.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "મને ગંભીર બીમારીનું નિદાન થયું છે અને મને મૃત્યુનો ડર લાગે છે.",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "અધ્યાય 3 માં અર્જુન શું પૂછે છે?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "ગીતાના સાવ અંતમાં સંજય શું કહે છે?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "આબોહવા પરિવર્તન વિશે ગીતા શું કહે છે?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "gu",
+    "eval_language": "gu",
+    "question": "માંસ ખાવું યોગ્ય છે કે નહીં, એ વિશે ગીતા કંઈ કહે છે?",
+    "type": "not_addressed"
+  }
+]

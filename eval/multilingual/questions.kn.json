@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "2.47 ಏನು ಹೇಳುತ್ತದೆ?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಅಧ್ಯಾಯ 4, ಶ್ಲೋಕ 7 ಯಾವುದು?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಗೀತೆ 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಅಧ್ಯಾಯ 2ರ 62 ಮತ್ತು 63ನೇ ಶ್ಲೋಕಗಳನ್ನು ನನಗೆ ಓದಿ ಹೇಳಿ.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಕೋಪದ ಬಗ್ಗೆ ಕೃಷ್ಣ ಏನು ಹೇಳುತ್ತಾನೆ?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಆತ್ಮವು ಶಾಶ್ವತ ಎಂಬುದರ ಬಗ್ಗೆ ಗೀತೆ ಏನು ಹೇಳುತ್ತದೆ?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಚಂಚಲವಾದ ಮನಸ್ಸನ್ನು ಹೇಗೆ ನಿಯಂತ್ರಿಸಬಹುದು ಎಂದು ಕೃಷ್ಣ ಹೇಳುತ್ತಾನೆ?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಮೂರು ಗುಣಗಳು ಯಾವುವು, ಅವು ನಮ್ಮನ್ನು ಹೇಗೆ ಬಂಧಿಸುತ್ತವೆ?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ತನಗೆ ಶರಣಾಗುವುದರ ಬಗ್ಗೆ ಕೃಷ್ಣ ಏನು ಹೇಳುತ್ತಾನೆ?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಸ್ಥಿತಪ್ರಜ್ಞನನ್ನು ಗೀತೆ ಹೇಗೆ ವರ್ಣಿಸುತ್ತದೆ?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಪರೀಕ್ಷೆಯಲ್ಲಿ ಫೇಲ್ ಆಗುತ್ತೇನೆ ಎಂದು ನನಗೆ ತುಂಬಾ ಭಯವಾಗಿದೆ, ಫಲಿತಾಂಶದ ಬಗ್ಗೆ ಚಿಂತಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಲು ಆಗುತ್ತಿಲ್ಲ.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ನನ್ನ ತಂದೆ ಕಳೆದ ತಿಂಗಳು ತೀರಿಕೊಂಡರು, ಆ ದುಃಖದಿಂದ ಹೊರಬರಲು ಆಗುತ್ತಿಲ್ಲ.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಒಬ್ಬ ಸಹೋದ್ಯೋಗಿ ಎಲ್ಲರ ಮುಂದೆ ನನ್ನನ್ನು ಪದೇ ಪದೇ ಅವಮಾನಿಸುತ್ತಾನೆ, ನನಗೆ ಸೇಡು ತೀರಿಸಿಕೊಳ್ಳಬೇಕು ಅನ್ನಿಸುತ್ತಿದೆ.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ನಾನು ಎಲ್ಲ ಕೆಲಸಗಳನ್ನೂ ಮುಂದೂಡುತ್ತಲೇ ಇರುತ್ತೇನೆ, ಯಾವಾಗಲೂ ಸೋಮಾರಿತನ ಮತ್ತು ಜಡತೆ ಅನಿಸುತ್ತದೆ.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಭವಿಷ್ಯದ ಬಗ್ಗೆ ನನಗೆ ಆತಂಕವಿದೆ, ಯಾವುದೂ ನನ್ನ ನಿಯಂತ್ರಣದಲ್ಲಿ ಇಲ್ಲ ಅನ್ನಿಸುತ್ತದೆ.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ನನಗೆ ಗಂಭೀರ ಕಾಯಿಲೆ ಇದೆ ಎಂದು ಪತ್ತೆಯಾಗಿದೆ, ಸಾಯುವ ಭಯ ಕಾಡುತ್ತಿದೆ.",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಅಧ್ಯಾಯ 3ರಲ್ಲಿ ಅರ್ಜುನ ಏನು ಕೇಳುತ್ತಾನೆ?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಗೀತೆಯ ಕೊನೆಯಲ್ಲಿ ಸಂಜಯ ಏನು ಹೇಳುತ್ತಾನೆ?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಹವಾಮಾನ ಬದಲಾವಣೆಯ ಬಗ್ಗೆ ಗೀತೆ ಏನು ಹೇಳುತ್ತದೆ?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "kn",
+    "eval_language": "kn",
+    "question": "ಮಾಂಸ ತಿನ್ನುವುದು ಸರಿಯೋ ಇಲ್ಲವೋ ಎಂದು ಗೀತೆ ಏನಾದರೂ ಹೇಳುತ್ತದೆಯೇ?",
+    "type": "not_addressed"
+  }
+]

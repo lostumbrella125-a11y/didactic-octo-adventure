@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "te",
+    "eval_language": "te",
+    "question": "2.47 ఏమి చెబుతోంది?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "te",
+    "eval_language": "te",
+    "question": "అధ్యాయం 4, శ్లోకం 7 ఏమిటి?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "te",
+    "eval_language": "te",
+    "question": "గీత 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "te",
+    "eval_language": "te",
+    "question": "అధ్యాయం 2 లోని 62, 63 శ్లోకాలు నాకు చదివి వినిపించండి.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "te",
+    "eval_language": "te",
+    "question": "కోపం గురించి కృష్ణుడు ఏమి చెబుతాడు?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "te",
+    "eval_language": "te",
+    "question": "ఆత్మ శాశ్వతమైనది అనే విషయం గురించి గీత ఏమి చెబుతుంది?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "te",
+    "eval_language": "te",
+    "question": "చంచలమైన మనస్సును ఎలా అదుపులో పెట్టవచ్చని కృష్ణుడు చెబుతాడు?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "te",
+    "eval_language": "te",
+    "question": "మూడు గుణాలు ఏవి, అవి మనల్ని ఎలా బంధిస్తాయి?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "te",
+    "eval_language": "te",
+    "question": "తనకు శరణాగతి చేయడం గురించి కృష్ణుడు ఏమి చెబుతాడు?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "te",
+    "eval_language": "te",
+    "question": "స్థితప్రజ్ఞుడిని గీత ఎలా వర్ణిస్తుంది?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "te",
+    "eval_language": "te",
+    "question": "పరీక్షల్లో ఫెయిల్ అవుతానేమోనని నాకు చాలా భయంగా ఉంది, ఫలితాల గురించి ఆందోళన ఆపలేకపోతున్నాను.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "te",
+    "eval_language": "te",
+    "question": "మా నాన్నగారు గత నెల చనిపోయారు, ఆ దుఃఖం నుంచి బయటపడలేకపోతున్నాను.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "te",
+    "eval_language": "te",
+    "question": "ఒక సహోద్యోగి అందరి ముందు నన్ను పదే పదే అవమానిస్తున్నాడు, నాకు ప్రతీకారం తీర్చుకోవాలని ఉంది.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "te",
+    "eval_language": "te",
+    "question": "నేను ప్రతి పనినీ వాయిదా వేస్తూనే ఉంటాను, ఎప్పుడూ బద్ధకంగా, మందకొడిగా అనిపిస్తుంది.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "te",
+    "eval_language": "te",
+    "question": "భవిష్యత్తు గురించి నాకు ఆందోళనగా ఉంది, ఏదీ నా చేతుల్లో లేదనిపిస్తోంది.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "te",
+    "eval_language": "te",
+    "question": "నాకు తీవ్రమైన వ్యాధి ఉందని నిర్ధారణ అయింది, చనిపోతానేమోనని భయంగా ఉంది.",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "te",
+    "eval_language": "te",
+    "question": "అధ్యాయం 3 లో అర్జునుడు ఏమి అడుగుతాడు?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "te",
+    "eval_language": "te",
+    "question": "గీత చివరలో సంజయుడు ఏమి చెబుతాడు?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "te",
+    "eval_language": "te",
+    "question": "వాతావరణ మార్పు గురించి గీత ఏమి చెబుతుంది?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "te",
+    "eval_language": "te",
+    "question": "మాంసం తినడం సరైనదా కాదా అని గీత ఏమైనా చెబుతుందా?",
+    "type": "not_addressed"
+  }
+]

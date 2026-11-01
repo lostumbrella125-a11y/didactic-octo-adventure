@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "2.47 मध्ये काय सांगितले आहे?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "अध्याय 4 मधील श्लोक 7 काय आहे?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "गीता 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "मला अध्याय 2 मधील श्लोक 62 आणि 63 वाचून दाखवा.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "रागाबद्दल कृष्ण काय सांगतात?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "आत्मा अमर आहे याबद्दल गीता काय सांगते?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "कृष्णाच्या मते चंचल मनावर नियंत्रण कसे मिळवता येते?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "तीन गुण कोणते आहेत आणि ते आपल्याला कसे बांधून ठेवतात?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "आपल्याला शरण येण्याबद्दल कृष्ण काय म्हणतात?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "गीता स्थितप्रज्ञ माणसाचे वर्णन कसे करते?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "मला परीक्षेत नापास होण्याची खूप भीती वाटते आणि निकालाची काळजी करणे थांबतच नाही.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "माझे वडील गेल्या महिन्यात वारले आणि मी या दुःखातून बाहेर पडू शकत नाही.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "एक सहकारी सर्वांसमोर सतत माझा अपमान करतो आणि मला त्याचा बदला घ्यायचा आहे.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "मी सतत कामे पुढे ढकलतो आणि मला सतत आळशी आणि सुस्त वाटते.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "मला भविष्याची चिंता वाटते आणि काहीच माझ्या हातात नाही असे वाटते.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "मला एका गंभीर आजाराचे निदान झाले आहे आणि मला मरणाची भीती वाटते.",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "अध्याय 3 मध्ये अर्जुन काय विचारतो?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "गीतेच्या अगदी शेवटी संजय काय म्हणतो?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "हवामान बदलाबद्दल गीता काय सांगते?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "mr",
+    "eval_language": "mr",
+    "question": "मांस खाणे योग्य आहे की नाही, याबद्दल गीता काही सांगते का?",
+    "type": "not_addressed"
+  }
+]
