@@ -106,6 +106,12 @@ details.q .body{padding:4px 14px 14px;border-top:1px solid var(--border)}
     <div class="tbl-wrap"><table class="cmp" id="cmpTbl"><thead><tr><th>Headline number</th><th class="num" id="cmpHBase"></th><th class="num" id="cmpHNew"></th><th class="num">Change</th><th>Note</th></tr></thead><tbody></tbody></table></div>
   </section>
 
+  <section class="card" id="costCard">
+    <h2>Time and cost per answer (Run B)</h2>
+    <p class="note" id="costNote"></p>
+    <div class="tbl-wrap"><table class="cmp" id="costTbl"><thead><tr><th>Per answer</th><th class="num">Average</th><th class="num">Median</th><th class="num">90th pct</th><th class="num">Worst case</th><th>Worst question</th><th class="num" id="costHBase">Previous run avg / worst</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
   <section class="card">
     <h2>Scores by question type: Run A (raw hybrid_search) vs Run B (agent)</h2>
     <div class="tabs" id="metricTabs" role="group" aria-label="Metric"></div>
@@ -159,11 +165,16 @@ const rwCtx = RW.available
   ? ` · rewriting on ${pct(RW.on['hit@5'])} vs off ${pct(RW.off['hit@5'])}`
   : ' · rewriting on/off: not in this results file';
 const tiles = [
-  {lab:'Run A hit@5', val:pct(O.run_a['hit@5']), ctx:`any must_have verse in top 5 · hit@10 ${pct(O.run_a['hit@10'])} · recall@10 ${pct(O.run_a['recall@10'])} (45 answerable questions)${rwCtx}`},
+  {lab:'Run A hit@5 (' + (D.run_a_mode === 'rewrite_on' ? 'rewriting on' : (D.run_a_mode || 'rewriting ?')) + ')', val:pct(O.run_a['hit@5']), ctx:`any must_have verse in top 5 · hit@10 ${pct(O.run_a['hit@10'])} · recall@10 ${pct(O.run_a['recall@10'])} (45 answerable questions)${rwCtx}`},
   {lab:'Run B citation precision', val:pct(O.run_b.citation_precision), ctx:`cited ids in must_have ∪ acceptable · answerable questions only; not_addressed is scored on framing instead`},
   {lab:'Grounding failures', val:String(G.critical_failures), ctx:`in ${G.questions_affected} questions · ${G.quotes_exact} of ${G.quotes_checked} verse spans exact (${G.sanskrit_spans_checked} IAST outside quote marks, ${G.placeholder_quotes} {{quote}}s)`, crit:G.critical_failures>0},
   {lab:'Run B must_have recall', val:pct(O.run_b.must_have_recall), ctx:`not_addressed passed: ${O.run_b.not_addressed_correct_count} (says so ${O.run_b.not_addressed_says_so_count} · verses framed as interpretation ${O.run_b.not_addressed_framed_count})`},
 ];
+const C = D.cost_per_answer || {};
+if (C.seconds) tiles.push({lab:'Time per answer', val:C.seconds.mean.toFixed(1)+' s', ctx:`average · worst ${C.seconds.max.toFixed(1)} s (${C.seconds.max_qid}) · median ${C.seconds.median.toFixed(1)} s`});
+if (C.cost_usd) tiles.push({lab:'Cost per answer', val:'$'+C.cost_usd.mean.toFixed(3), ctx:`average, estimated · worst $${C.cost_usd.max.toFixed(3)} (${C.cost_usd.max_qid}) · total $${C.cost_usd.total.toFixed(2)} for ${C.cost_usd.n} answers`});
+const SM = D.stored_text_mentions;
+if (SM) tiles.push({lab:'Answers mentioning typos / stored text', val:String(SM.count), ctx: SM.count ? 'should be 0: ' + SM.questions.join(', ') : 'none: data problems go to report_data_issue instead', crit: SM.count > 0});
 $('#tiles').innerHTML = tiles.map(t => `<div class="tile${t.crit?' crit':''}"><div class="lab">${t.crit?'<span class="badge crit">✕ CRITICAL</span> ':''}${esc(t.lab)}</div><div class="val">${esc(t.val)}</div><div class="ctx">${esc(t.ctx)}</div></div>`).join('');
 
 // ---------- comparison with a baseline run
@@ -175,15 +186,20 @@ if (D.baseline) {
   $('#cmpNote').innerHTML = esc(B.note || '');
   const frac = s => { if (s == null) return null; const [a,b] = String(s).split('/').map(Number); return b ? a/b : null; };
   // [label, base value, new value, kind ('pct'|'count'|'frac'), higherIsBetter, note]
-  const rwOn = m => RW.available ? RW.on[m] : null, rwOff = m => RW.available ? RW.off[m] : O.run_a[m];
+  const rwOn = m => RW.available ? RW.on[m] : (D.run_a_mode === 'rewrite_on' ? O.run_a[m] : null),
+        rwOff = m => RW.available ? RW.off[m] : (D.run_a_mode === 'rewrite_on' ? null : O.run_a[m]);
+  const bOn = m => BRW.available ? BRW.on[m] : (B.run_a_mode === 'rewrite_on' ? BO.run_a[m] : null),
+        bOff = m => BRW.available ? BRW.off[m] : (B.run_a_mode === 'rewrite_on' ? null : BO.run_a[m]);
+  const BC = B.cost_per_answer || {}, CC = D.cost_per_answer || {};
+  const cv = (c, k, f) => c && c[k] ? c[k][f] : null;
   const rows = [
     ['Run A: hybrid_search top 10 (45 answerable questions)'],
-    ['hit@5 (rewriting off)', BO.run_a['hit@5'], rwOff('hit@5'), 'pct', true, 'Baseline had one Run A: no reference routing, no filter detection, no rewriting.'],
-    ['hit@10 (rewriting off)', BO.run_a['hit@10'], rwOff('hit@10'), 'pct', true, ''],
-    ['recall@10 (rewriting off)', BO.run_a['recall@10'], rwOff('recall@10'), 'pct', true, ''],
-    ['hit@5 (rewriting on)', BO.run_a['hit@5'], rwOn('hit@5'), 'pct', true, 'Compared with the baseline\'s only Run A.'],
-    ['hit@10 (rewriting on)', BO.run_a['hit@10'], rwOn('hit@10'), 'pct', true, ''],
-    ['recall@10 (rewriting on)', BO.run_a['recall@10'], rwOn('recall@10'), 'pct', true, ''],
+    ['hit@5 (rewriting on, headline)', bOn('hit@5'), rwOn('hit@5'), 'pct', true, 'Query rewriting is on by default; the headline Run A is judged with it on.'],
+    ['hit@10 (rewriting on)', bOn('hit@10'), rwOn('hit@10'), 'pct', true, ''],
+    ['recall@10 (rewriting on)', bOn('recall@10'), rwOn('recall@10'), 'pct', true, ''],
+    ['hit@5 (rewriting off)', bOff('hit@5'), rwOff('hit@5'), 'pct', true, 'For reference.'],
+    ['hit@10 (rewriting off)', bOff('hit@10'), rwOff('hit@10'), 'pct', true, ''],
+    ['recall@10 (rewriting off)', bOff('recall@10'), rwOff('recall@10'), 'pct', true, ''],
     ['Run B: agent'],
     ['Citation precision', BO.run_b.citation_precision, O.run_b.citation_precision, 'pct', true, 'Answerable questions; ids re-extracted from the answer, ranges expanded.'],
     ['Citation precision (run\'s own extraction)', BO.run_b.citation_precision_run_extraction, O.run_b.citation_precision_run_extraction, 'pct', true, ''],
@@ -195,8 +211,16 @@ if (D.baseline) {
     ['Questions with a grounding failure', BG.questions_affected, G.questions_affected, 'count', false, ''],
     ['Questions with verse text outside placeholders', BG.verse_text_in_prose_questions, G.verse_text_in_prose_questions, 'count', false, 'Baseline answers were free text (no placeholders), so this was information only there.'],
     ['Failed questions', BO.failed_questions, O.failed_questions, 'count', false, 'Any failure rule (see Failed questions below).'],
+    ['Answers mentioning typos / stored text', B.stored_text_mentions ? B.stored_text_mentions.count : null, SM ? SM.count : null, 'count', false, 'Sentences like "the stored transliteration may contain a typo". Should be 0.'],
+    ['Time and cost per answer (Run B)'],
+    ['Average time (s)', cv(BC,'seconds','mean'), cv(CC,'seconds','mean'), 's', false, 'Wall time for the whole answer: agent attempts, checks, rendering.'],
+    ['Worst-case time (s)', cv(BC,'seconds','max'), cv(CC,'seconds','max'), 's', false, ''],
+    ['Average cost (USD)', cv(BC,'cost_usd','mean'), cv(CC,'cost_usd','mean'), 'usd', false, 'Estimated: the CLI\'s total_cost_usd, plus query rewriting where reported.'],
+    ['Worst-case cost (USD)', cv(BC,'cost_usd','max'), cv(CC,'cost_usd','max'), 'usd', false, ''],
+    ['Average tool calls', cv(BC,'tool_calls','mean'), cv(CC,'tool_calls','mean'), 'f1', null, ''],
+    ['Most tool calls', cv(BC,'tool_calls','max'), cv(CC,'tool_calls','max'), 'count', null, ''],
   ];
-  const fmt = (v, k) => v == null ? '—' : k === 'pct' ? pct(v) : k === 'f2' ? f2(v) : String(v);
+  const fmt = (v, k) => v == null ? '—' : k === 'pct' ? pct(v) : k === 'f2' ? f2(v) : k === 's' || k === 'f1' ? v.toFixed(1) : k === 'usd' ? '$' + v.toFixed(3) : String(v);
   $('#cmpTbl tbody').innerHTML = rows.map(r => {
     if (r.length === 1) return `<tr class="grp"><td colspan="5">${esc(r[0])}</td></tr>`;
     const [lab, b, n, k, hib, note] = r;
@@ -204,13 +228,29 @@ if (D.baseline) {
     let ch = '—', cls = 'same';
     if (bv != null && nv != null) {
       const d = nv - bv;
-      cls = Math.abs(d) < 1e-9 ? 'same' : ((d > 0) === hib ? 'up' : 'down');
+      cls = Math.abs(d) < 1e-9 || hib == null ? 'same' : ((d > 0) === hib ? 'up' : 'down');
       ch = Math.abs(d) < 1e-9 ? 'no change'
-         : (d > 0 ? '+' : '−') + (k === 'pct' || k === 'frac' ? (Math.abs(d)*100).toFixed(1) + ' pts' : k === 'f2' ? Math.abs(d).toFixed(2) : String(Math.abs(d)));
+         : (d > 0 ? '+' : '−') + (k === 'pct' || k === 'frac' ? (Math.abs(d)*100).toFixed(1) + ' pts' : k === 'f2' ? Math.abs(d).toFixed(2)
+            : k === 's' || k === 'f1' ? Math.abs(d).toFixed(1) : k === 'usd' ? '$' + Math.abs(d).toFixed(3) : String(Math.abs(d)));
     }
     return `<tr><td>${esc(lab)}</td><td class="num">${esc(fmt(b, k))}</td><td class="num">${esc(fmt(n, k))}</td><td class="num ${cls}">${esc(ch)}</td><td class="note">${esc(note)}</td></tr>`;
   }).join('');
 }
+
+// ---------- time and cost per answer
+(function(){
+  const C = D.cost_per_answer || {}, BC = D.baseline ? (D.baseline.cost_per_answer || {}) : null;
+  if (!C.seconds && !C.cost_usd) { $('#costCard').hidden = true; return; }
+  const rowsDef = [['Time (s)','seconds',v=>v.toFixed(1)], ['Estimated cost (USD)','cost_usd',v=>'$'+v.toFixed(3)],
+    ['Tokens','tokens',v=>Math.round(v).toLocaleString('en')], ['Tool calls','tool_calls',v=>v.toFixed(1)], ['Tool rounds','tool_rounds',v=>v.toFixed(1)]];
+  $('#costHBase').textContent = D.baseline ? D.baseline.label + ': avg / worst' : 'Previous run';
+  $('#costTbl tbody').innerHTML = rowsDef.filter(r => C[r[1]]).map(([lab,k,f]) => {
+    const c = C[k], b = BC && BC[k];
+    return `<tr><td>${esc(lab)}</td><td class="num">${f(c.mean)}</td><td class="num">${f(c.median)}</td><td class="num">${f(c.p90)}</td><td class="num">${f(c.max)}</td><td><a href="#q-${c.max_qid}">${esc(c.max_qid)}</a></td><td class="num">${b ? f(b.mean)+' / '+f(b.max) : '—'}</td></tr>`;
+  }).join('');
+  const forced = C.forced_final_answers || [];
+  $('#costNote').innerHTML = `${C.seconds ? C.seconds.n : C.cost_usd.n} answers. Time is wall time for the whole answer (every agent attempt, the checks and rendering). Cost is estimated from the Claude Code CLI's <code>total_cost_usd</code> per agent process, plus the query rewriting the search tools did for that answer. Tool rounds: at most 8 per attempt; ${forced.length ? `the final answer was forced at the limit for ${forced.map(esc).join(', ')}` : 'no answer reached the limit'}.` + (D.baseline ? ` The previous run's numbers come from its results file (${esc(D.baseline.label)}; its agent ran with query rewriting off).` : '');
+})();
 
 // ---------- chart
 const types = Object.keys(D.by_type);
@@ -347,6 +387,8 @@ function qDetail(q){
       <dt>Run B scores</dt><dd>${b.not_addressed
         ? `says the Gita doesn't directly address it: ${b.not_addressed.says_not_directly_addressed?'yes':'NO'} · verses framed as interpretation: ${b.not_addressed.verses_framed_as_interpretation==null?'n/a (no verses cited)':b.not_addressed.verses_framed_as_interpretation?'yes':'NO'} · score ${f2(b.not_addressed.score)} (citation precision not scored)`
         : `citation precision ${f2(b.citation_precision)} · must_have recall ${f2(b.must_have_recall)}`} · ${b.tool_call_count} tool calls</dd>
+      ${b.cost ? `<dt>Time and cost</dt><dd>${b.cost.seconds==null?'—':b.cost.seconds.toFixed(1)+' s'} · ${b.cost.cost_usd==null?'—':'$'+b.cost.cost_usd.toFixed(3)}${b.cost.tokens!=null?` · ${b.cost.tokens.toLocaleString('en')} tokens`:''}${b.cost.tool_rounds!=null?` · ${b.cost.tool_rounds} tool round(s)`:''}${b.cost.attempts?` · ${b.cost.attempts} attempt(s)`:''}${b.cost.forced_final_answer?' · <b>final answer forced at the tool limit</b>':''}</dd>` : ''}
+      ${b.stored_text_mentions && b.stored_text_mentions.length ? `<dt>Mentions stored text</dt><dd><span class="badge crit">✕</span> ${b.stored_text_mentions.map(esc).join('<br>')}</dd>` : ''}
       <dt>Verse text in prose</dt><dd>${q.grounding.verse_text_in_prose.length} span(s)${D.answer_format==='placeholders'?' (CRITICAL: must come from placeholders)':' (free-text answer: informational)'}${q.grounding.placeholders?` · ${q.grounding.placeholders} placeholder(s)`:''}</dd>
       ${b.missing_must_have.length?`<dt>Missing must_have</dt><dd class="ids">${b.missing_must_have.join(', ')}</dd>`:''}
     </dl>
@@ -381,10 +423,13 @@ def main():
     s = json.loads(src.read_text())
     if len(sys.argv) > 3:
         b = json.loads(Path(sys.argv[3]).read_text())
-        s["baseline"] = {"label": f"run-{b.get('run_date')}", "file": sys.argv[3], "overall": b["overall"],
+        s["baseline"] = {"label": b.get("run_label") or f"run-{b.get('run_date')}", "file": sys.argv[3], "overall": b["overall"],
                          "grounding": {k: v for k, v in b["grounding"].items() if k != "failures"},
                          "run_a_rewrite": {k: v for k, v in b.get("run_a_rewrite", {}).items() if k != "questions"},
                          "answer_format": b.get("answer_format"),
+                         "run_a_mode": b.get("run_a_mode"),
+                         "cost_per_answer": b.get("cost_per_answer"),
+                         "stored_text_mentions": b.get("stored_text_mentions"),
                          "note": f"Both runs scored by the same eval/score.py against the same answer key ({s['inputs']['answer_key']}). "
                                  f"Baseline: {b['inputs']['run']} ({b.get('answer_format')} answers). Green = better, red = worse."}
     # Run B "hit": any must_have verse cited (for the side-by-side with Run A hit@k)

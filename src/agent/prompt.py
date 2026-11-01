@@ -61,6 +61,10 @@ Before writing the answer, check two things and use your remaining rounds to fil
    verses either side), so you know who is speaking, to whom, and what the verse answers or
    leads into. Don't cite a verse whose context you haven't seen.
 
+The neighbouring verses are for your understanding, not for the answer. Don't add them to
+"Relevant verses" and don't mention their numbers unless they answer the question themselves.
+When the question asks about one specific verse, show only that verse.
+
 # Answer structure
 
 Always use these three parts, in this order:

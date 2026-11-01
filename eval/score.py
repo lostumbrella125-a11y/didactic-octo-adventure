@@ -374,6 +374,57 @@ def run_a_metrics(top10: list[str], must: list[str]) -> dict:
             "recall@10": round(sum(m in ranks for m in must) / len(must), 4)}
 
 
+# ---------------------------------------------------------------- time and cost per answer
+def answer_cost(rb: dict) -> dict:
+    """Time, cost, tokens and tool calls for one Run B answer. Reads run_b.metrics (the runner's
+    per-answer metrics) or, for older results files, run_b.wall_s / cost_usd / tool_call_count."""
+    m = rb.get("metrics") or {}
+    if m:
+        return {"seconds": m.get("seconds"), "cost_usd": m.get("cost_usd"),
+                "tokens": m.get("total_tokens"), "tool_calls": m.get("tool_calls"),
+                "tool_rounds": m.get("tool_rounds"), "attempts": m.get("attempts"),
+                "forced_final_answer": m.get("forced_final_answer"), "source": "metrics"}
+    return {"seconds": rb.get("wall_s"), "cost_usd": rb.get("cost_usd"), "tokens": None,
+            "tool_calls": rb.get("tool_call_count"), "tool_rounds": None,
+            "attempts": rb.get("attempt_count"), "forced_final_answer": None, "source": "legacy"}
+
+
+def stored_text_mentions(answer: str) -> list[str]:
+    """Sentences in the answer that talk about typos or problems in the stored text (the answer
+    validator's data_issue check, src/validator). Users should never see these."""
+    import sys
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    if src not in sys.path:
+        sys.path.insert(0, src)
+    from validator.checks import DATA_ISSUE_RE, _sentence_span
+    out = []
+    for m in DATA_ISSUE_RE.finditer(answer or ""):
+        a, b = _sentence_span(answer, m.start(), m.end())
+        if answer[a:b].strip() not in out:
+            out.append(answer[a:b].strip())
+    return out
+
+
+def cost_summary(per_q: list[dict]) -> dict:
+    """Average and worst case per answer, plus totals."""
+    out = {}
+    for key in ("seconds", "cost_usd", "tokens", "tool_calls", "tool_rounds"):
+        vals = [(q["run_b"]["cost"][key], q["id"]) for q in per_q if q["run_b"]["cost"].get(key) is not None]
+        if not vals:
+            out[key] = None
+            continue
+        xs = sorted(v for v, _ in vals)
+        worst = max(vals)
+        out[key] = {"n": len(xs), "mean": round(sum(xs) / len(xs), 4),
+                    "median": round(xs[len(xs) // 2] if len(xs) % 2 else (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2, 4),
+                    "p90": round(xs[min(len(xs) - 1, int(0.9 * len(xs)))], 4),
+                    "max": round(worst[0], 4), "max_qid": worst[1], "total": round(sum(xs), 4)}
+    forced = [q["id"] for q in per_q if q["run_b"]["cost"].get("forced_final_answer")]
+    out["forced_final_answers"] = forced
+    out["source"] = sorted({q["run_b"]["cost"]["source"] for q in per_q})
+    return out
+
+
 # ---------------------------------------------------------------- scoring
 def mean(xs):
     xs = [x for x in xs if x is not None]
@@ -644,7 +695,9 @@ def score(run: dict, key: list[dict], gita: list[dict], answer_format: str = "au
                       "must_have_recall": b_recall, "missing_must_have": missing_must,
                       "off_key_cited": off_key, "not_addressed_correct": na_ok,
                       "not_addressed": na_detail,
-                      "tool_call_count": rb.get("tool_call_count"), "answer": ans},
+                      "tool_call_count": rb.get("tool_call_count"), "answer": ans,
+                      "cost": answer_cost(rb),
+                      "stored_text_mentions": stored_text_mentions(ans)},
             "grounding": {"failures": len(gfails), "quotes_checked": len(quote_results),
                           "quotes_exact": sum(r["status"] == "exact" for r in quote_results),
                           "quotes_mismatch": sum(r["status"] == "mismatch" for r in quote_results),
@@ -722,6 +775,9 @@ def score(run: dict, key: list[dict], gita: list[dict], answer_format: str = "au
         "overall": overall,
         "by_type": by_type,
         "run_a_rewrite": rewrite,
+        "cost_per_answer": cost_summary(per_q),
+        "stored_text_mentions": {"questions": [q["id"] for q in per_q if q["run_b"]["stored_text_mentions"]],
+                                 "count": sum(bool(q["run_b"]["stored_text_mentions"]) for q in per_q)},
         "run_a_mode": ("rewrite_on" if run_a_modes == {"rewrite_on"} else
                        "rewrite_off (no rewrite_on results in this run)" if run_a_modes == {"rewrite_off"} else
                        "unspecified (single Run A without a rewrite flag)" if run_a_modes == {"unknown"} else
