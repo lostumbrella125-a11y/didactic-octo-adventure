@@ -573,7 +573,7 @@
   "source": "besant",
   "type": "non_devanagari_char",
   "id": "2.6",
-  "detail": "Sanskrit transcription contains [':'] (e.g. ASCII ':' typed for visarga 'ः'); left as transcribed"
+  "detail": "Sanskrit transcription contains [':'] (e.g. ASCII ':' typed for visarga 'ः'); see data/corrections.json"
  },
  {
   "source": "speaker",
@@ -616,5 +616,329 @@
   "type": "uvaca_presence_differs",
   "id": "17.2",
   "detail": "speaker line at start of verse: Besant 'श्रीभगवानुवाच', GRETIL None"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "2.6",
+  "detail": "sanskrit: 'जिजीविषाम:' -> 'जिजीविषामः'"
+ },
+ {
+  "source": "correction",
+  "type": "transcription",
+  "id": "15.8",
+  "detail": "sanskrit: 'गृहित्वैतानि' -> 'गृहीत्वैतानि'"
+ },
+ {
+  "source": "correction",
+  "type": "transcription",
+  "id": "18.66",
+  "detail": "sanskrit: 'अहं त्वां' -> 'अहं त्वा'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "1.22",
+  "detail": "sanskrit: 'योद्\\u200cधु' -> 'योद्धु'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "6.23",
+  "detail": "sanskrit: 'विद्याद्\\u200c' -> 'विद्याद्'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "6.25",
+  "detail": "sanskrit: 'परमेद्\\u200c' -> 'परमेद्'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "6.34",
+  "detail": "sanskrit: 'बलवद्\\u200c' -> 'बलवद्'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "6.40",
+  "detail": "sanskrit: 'कश्चिद्\\u200cदुर्गतिं' -> 'कश्चिद्दुर्गतिं'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "13.21",
+  "detail": "sanskrit: 'भुङ्\\u200cक्ते' -> 'भुङ्क्ते'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "15.20",
+  "detail": "sanskrit: 'एतद्\\u200cबुध्वा' -> 'एतद्बुध्वा'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "16.10",
+  "detail": "sanskrit: 'मोहाद्\\u200cगृहीत्वा' -> 'मोहाद्गृहीत्वा'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "17.9",
+  "detail": "sanskrit: 'कट्\\u200cवम्ल' -> 'कट्वम्ल'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "18.15",
+  "detail": "sanskrit: 'वाङ्\\u200cमनो' -> 'वाङ्मनो'"
+ },
+ {
+  "source": "correction",
+  "type": "encoding",
+  "id": "18.63",
+  "detail": "sanskrit: 'गुह्याद्\\u200cगुह्यतरं' -> 'गुह्याद्गुह्यतरं'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "2.53",
+  "detail": "transliteration: 'avāpsyasyi' -> 'avāpsyasi'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "6.35",
+  "detail": "transliteration: 'durṇigrahaṃ' -> 'durnigrahaṃ'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "6.45",
+  "detail": "transliteration: 'prayatnād yat tu' -> 'prayatnād yatamānas tu'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "8.28",
+  "detail": "transliteration: 'dāneṣu yat puṇyaphalaṃ |' -> 'dāneṣu yat puṇyaphalaṃ pradiṣṭam |'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "10.6",
+  "detail": "transliteration: '\\nmānasā jātā' -> '\\nmad-bhāvā mānasā jātā'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "10.8",
+  "detail": "transliteration: '\\nmatvā bhajante' -> '\\niti matvā bhajante'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "14.15",
+  "detail": "transliteration: 'pralīnastam asi' -> 'pralīnas tamasi'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "14.15",
+  "detail": "transliteration: 'jāyata ||' -> 'jāyate ||'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "14.19",
+  "detail": "transliteration: 'drṣṭānupaśyati' -> 'draṣṭānupaśyati'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "18.17",
+  "detail": "transliteration: 'hatvā.api' -> 'hatvāpi'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "18.22",
+  "detail": "transliteration: 'ahetukam' -> 'ahaitukam'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "18.36",
+  "detail": "transliteration: 'nigacchhati' -> 'nigacchati'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "18.47",
+  "detail": "transliteration: 'paradharmot' -> 'paradharmāt'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "18.58",
+  "detail": "transliteration: 'matprasādat' -> 'matprasādāt'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "18.66",
+  "detail": "transliteration: 'mokṣyayiṣyāmi' -> 'mokṣayiṣyāmi'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_typo",
+  "id": "18.72",
+  "detail": "transliteration: 'pranaṣṭas' -> 'praṇaṣṭas'"
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.9",
+  "detail": "transliteration: 'kriyaterjuna' -> \"kriyate 'rjuna\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.26",
+  "detail": "transliteration: 'muktasaṅgonahaṃvādī' -> \"muktasaṅgo 'nahaṃvādī\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.27",
+  "detail": "transliteration: 'hiṃsātmakośuciḥ' -> \"hiṃsātmako 'śuciḥ\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.28",
+  "detail": "transliteration: 'naiṣkṛtikolasaḥ' -> \"naiṣkṛtiko 'lasaḥ\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.34",
+  "detail": "transliteration: 'dhārayaterjuna' -> \"dhārayate 'rjuna\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.37",
+  "detail": "transliteration: 'pariṇāmemṛtopamam' -> \"pariṇāme 'mṛtopamam\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.38",
+  "detail": "transliteration: 'agremṛtopamam' -> \"agre 'mṛtopamam\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.60",
+  "detail": "transliteration: 'avaśopi' -> \"avaśo 'pi\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.61",
+  "detail": "transliteration: 'hṛddeśerjuna' -> \"hṛddeśe 'rjuna\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.64",
+  "detail": "transliteration: 'iṣṭosi' -> \"iṣṭo 'si\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.65",
+  "detail": "transliteration: 'priyosi' -> \"priyo 'si\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.67",
+  "detail": "transliteration: 'yobhyasūyati' -> \"yo 'bhyasūyati\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.71",
+  "detail": "transliteration: 'sopi' -> \"so 'pi\""
+ },
+ {
+  "source": "correction",
+  "type": "gretil_avagraha",
+  "id": "18.73",
+  "detail": "transliteration: 'sthitosmi' -> \"sthito 'smi\""
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.27",
+  "detail": "transliteration: 'śvaśurān suhṛdaś caiva senayor ubhayor api ||\\ntān samīkṣya sa kaunteyaḥ sarvān bandhūn avasthitān |' -> 'śvaśurān suhṛdaś caiva senayor ubhayor api |\\ntān samīkṣya sa kaunteyaḥ sarvān bandhūn avasthitān ||'"
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.28",
+  "detail": "transliteration: 'kṛpayā parayāviṣṭo viṣīdann idam abravīt ||\\ndṛṣṭvemān svajanān kṛṣṇa yuyutsuṃ samupasthitam |' -> 'kṛpayā parayāviṣṭo viṣīdann idam abravīt |\\ndṛṣṭvemān svajanān kṛṣṇa yuyutsuṃ samupasthitam ||'"
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.29",
+  "detail": "transliteration: 'sīdanti mama gātrāṇi mukhaṃ ca pariśuṣyati ||\\nvepathuś ca śarīre me romaharṣaś ca jāyate |' -> 'sīdanti mama gātrāṇi mukhaṃ ca pariśuṣyati |\\nvepathuś ca śarīre me romaharṣaś ca jāyate ||'"
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.30",
+  "detail": "transliteration: 'gāṇḍīvaṃ sraṃsate hastāt tvak caiva paridahyate ||\\nna ca śaknomy avasthātuṃ bhramatīva ca me manaḥ |' -> 'gāṇḍīvaṃ sraṃsate hastāt tvak caiva paridahyate |\\nna ca śaknomy avasthātuṃ bhramatīva ca me manaḥ ||'"
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.31",
+  "detail": "transliteration: \"nimittāni ca paśyāmi viparītāni keśava ||\\nna ca śreyo 'nupaśyāmi hatvā svajanam āhave |\" -> \"nimittāni ca paśyāmi viparītāni keśava |\\nna ca śreyo 'nupaśyāmi hatvā svajanam āhave ||\""
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.32",
+  "detail": "transliteration: 'na kāṅkṣe vijayaṃ kṛṣṇa na ca rājyaṃ sukhāni ca ||\\nkiṃ no rājyena govinda kiṃ bhogair jīvitena vā |' -> 'na kāṅkṣe vijayaṃ kṛṣṇa na ca rājyaṃ sukhāni ca |\\nkiṃ no rājyena govinda kiṃ bhogair jīvitena vā ||'"
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.33",
+  "detail": "transliteration: \"yeṣām arthe kāṅkṣitaṃ no rājyaṃ bhogāḥ sukhāni ca ||\\nta ime 'vasthitā yuddhe prāṇāṃs tyaktvā dhanāni ca |\" -> \"yeṣām arthe kāṅkṣitaṃ no rājyaṃ bhogāḥ sukhāni ca |\\nta ime 'vasthitā yuddhe prāṇāṃs tyaktvā dhanāni ca ||\""
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.34",
+  "detail": "transliteration: 'ācāryāḥ pitaraḥ putrās tathaiva ca pitāmahāḥ ||\\nmātulāḥ śvaśurāḥ pautrāḥ śyālāḥ saṃbandhinas tathā |' -> 'ācāryāḥ pitaraḥ putrās tathaiva ca pitāmahāḥ |\\nmātulāḥ śvaśurāḥ pautrāḥ śyālāḥ saṃbandhinas tathā ||'"
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.35",
+  "detail": "transliteration: \"etān na hantum icchāmi ghnato 'pi madhusūdana ||\\napi trailokyarājyasya hetoḥ kiṃ nu mahīkṛte |\" -> \"etān na hantum icchāmi ghnato 'pi madhusūdana |\\napi trailokyarājyasya hetoḥ kiṃ nu mahīkṛte ||\""
+ },
+ {
+  "source": "correction",
+  "type": "danda_layout",
+  "id": "1.36",
+  "detail": "transliteration: 'nihatya dhārtarāṣṭrān naḥ kā prītiḥ syāj janārdana ||\\npāpam evāśrayed asmān hatvaitān ātatāyinaḥ |' -> 'nihatya dhārtarāṣṭrān naḥ kā prītiḥ syāj janārdana |\\npāpam evāśrayed asmān hatvaitān ātatāyinaḥ ||'"
  }
 ]

@@ -9,6 +9,8 @@ public-domain sources by scripts in this repo.
 | `data/gita.sqlite` | Same records in table `verses`, plus `extra_verses` and `build_log` |
 | `data/extra_verses.json` | Besant's extra chapter-13 verse, which is not part of the 700 (see below) |
 | `data/build_log.json` | Every numbering mismatch, parsing irregularity and alignment decision made during the build |
+| `data/corrections.json` | Hand-checked text corrections applied by the build, and the reviewed Devanagari/IAST differences that were left alone |
+| `data/FIXES.md` | Every correction (verse, field, before, after, source used) and every problem found but not changed |
 | `SOURCES.md` | Source URLs, editions, licenses, and the sources that were considered but not used |
 | `sources/raw/` | Snapshot of the downloaded source files (SHA-256 in `MANIFEST.sha256`) |
 | `scripts/` | `fetch_sources.py`, `build.py`, `validate.py`; parsers in `scripts/gita/` |
@@ -37,7 +39,7 @@ that license. Sanskrit and English are public domain. Details are in `SOURCES.md
 ```
 
 - **sanskrit / translation**: Besant 1922 (Wikisource transcription). **transliteration**: GRETIL root text.
-  Text is copied as found. The only changes: the printed verse number at the end of a verse (`॥ ४७ ॥`,
+  Text is copied as found, apart from the source-checked corrections listed in `data/FIXES.md`. The only other changes: the printed verse number at the end of a verse (`॥ ४७ ॥`,
   `||47||`) is removed (the danda is kept), footnote markers are dropped, and an opening speaker
   line (*X uvāca*) is moved out of the verse text into `speaker`. A speaker line that falls **inside**
   a verse (only 1.21 and 1.28) stays in the text where Besant prints it: `अर्जुन उवाच ।` as its own
@@ -60,7 +62,9 @@ that license. Sanskrit and English are public domain. Details are in `SOURCES.md
 
 ## Rebuild
 
-Python 3.9+ with only the standard library; nothing to install.
+Python 3.9+ with only the standard library; nothing to install. (`validate.py` uses
+`indic_transliteration` for its Devanagari→IAST check if it is installed, and the repo's own
+`scripts/gita/translit.py` otherwise.)
 
 ```bash
 python3 scripts/build.py
@@ -83,11 +87,15 @@ are unique and in order, that no field is empty, that every verse has a speaker 
 {Krishna, Arjuna, Sanjaya, Dhritarashtra}, that the speaker totals are 574 / 84 / 41 / 1 and
 `speaker_secondary` appears only on 1.21 and 1.28, that context is flagged as generated, that the scripts
 are right (Devanagari in `sanskrit`, none in `transliteration`), and that SQLite matches the JSON.
+It also runs the text checks described in `data/FIXES.md`: no stray or wrong characters, dandas and
+avagraha marks consistent, the Devanagari converted to IAST matching the stored transliteration
+(every reviewed difference is pinned in `data/corrections.json`), and every translation identical
+to the source snapshot and free of text from the neighbouring verses.
 Current result: `700 verses in 18 chapters; speakers: Krishna 574, Arjuna 84, Sanjaya 41, Dhritarashtra 1` and `OK: all checks passed`.
 
 ## Gaps and issues found
 
-Everything below is recorded item by item in `data/build_log.json` (103 entries; also in the SQLite
+Everything below is recorded item by item in `data/build_log.json` (157 entries, 54 of them the corrections from `data/FIXES.md`; also in the SQLite
 `build_log` table).
 
 **1. The translation is Besant's (1922), not Telang's (1882).** Telang was preferred, but it can't be

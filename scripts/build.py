@@ -117,6 +117,33 @@ def align(a, b):
     return pairs[::-1]
 
 
+def apply_corrections(records, note):
+    """Apply the hand-checked corrections in data/corrections.json (documented in data/FIXES.md).
+
+    Each correction replaces `before` with `after` in one field of one verse. `before` must occur
+    exactly once in the field as built from the raw sources, otherwise the build stops: a source
+    or parser change must not silently skip or misapply a correction.
+    """
+    path = os.path.join(OUT, "corrections.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        corrections = json.load(f)["corrections"]
+    by_id = {r["id"]: r for r in records}
+    for c in corrections:
+        rec = by_id.get(c["id"])
+        if rec is None:
+            raise SystemExit(f"correction for unknown verse {c['id']}")
+        text = rec[c["field"]]
+        if text.count(c["before"]) != 1:
+            raise SystemExit(f"{c['id']} {c['field']}: correction text {c['before']!r} found "
+                             f"{text.count(c['before'])} times (expected once)")
+        rec[c["field"]] = text.replace(c["before"], c["after"])
+        if "(corrected" not in rec["sources"][c["field"]]:
+            rec["sources"][c["field"]] += " (corrected, see data/FIXES.md)"
+        note("correction", c["kind"], c["id"], f"{c['field']}: {c['before']!r} -> {c['after']!r}")
+
+
 def main():
     log = []
 
@@ -298,7 +325,7 @@ def main():
             odd = sorted(set(re.findall(r"[^ऀ-ॿ\s‌‍-]", b["devanagari"])))
             if odd:
                 note("besant", "non_devanagari_char", vid,
-                     f"Sanskrit transcription contains {odd} (e.g. ASCII ':' typed for visarga 'ः'); left as transcribed")
+                     f"Sanskrit transcription contains {odd} (e.g. ASCII ':' typed for visarga 'ः'); see data/corrections.json")
             ctx = contexts.context_for(ch, v)
             rec = {
                 "id": vid,
@@ -323,6 +350,8 @@ def main():
                 # Only on verses whose speaker changes mid-verse (1.21, 1.28).
                 rec["speaker_secondary"] = secondary
             records.append(rec)
+
+    apply_corrections(records, note)
 
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "gita.json"), "w", encoding="utf-8") as f:
