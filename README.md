@@ -6,12 +6,13 @@ public-domain sources by scripts in this repo.
 | File | What |
 |---|---|
 | `data/gita.json` | 700 verse records (list, in order) |
-| `data/gita.sqlite` | Same records in table `verses`, plus `extra_verses` and `build_log` |
+| `data/gita.sqlite` | Same records in table `verses`, plus `extra_verses` and `build_log`; search index tables `verses_fts`, `verse_embeddings`, `index_meta` |
 | `data/extra_verses.json` | Besant's extra chapter-13 verse, which is not part of the 700 (see below) |
 | `data/build_log.json` | Every numbering mismatch, parsing irregularity and alignment decision made during the build |
 | `SOURCES.md` | Source URLs, editions, licenses, and the sources that were considered but not used |
 | `sources/raw/` | Snapshot of the downloaded source files (SHA-256 in `MANIFEST.sha256`) |
 | `scripts/` | `fetch_sources.py`, `build.py`, `validate.py`; parsers in `scripts/gita/` |
+| `src/gita_search/` | Search tools (Python module + MCP server) over `data/gita.sqlite`, see [Search tools](#search-tools-mcp-server) |
 
 **License of the data:** CC BY-NC-SA 4.0, because the IAST transliteration comes from GRETIL under
 that license. Sanskrit and English are public domain. Details are in `SOURCES.md`.
@@ -129,9 +130,107 @@ with every verse numbered, and supplies both `sanskrit` and `translation`. See `
   level (all above 0.8 similarity, otherwise the build would log it).
 - `addressee` is assigned by rule from the speaker, not read from the text.
 
+## Search tools (MCP server)
+
+`src/gita_search/` lets a Claude agent query the database. The same five tools are available as a
+plain Python module and as an MCP server named `gita` (registered in `.mcp.json`).
+
+| Tool | What it does |
+|---|---|
+| `get_verse(id)` | One verse by id, e.g. `"2.47"` |
+| `get_range(chapter, start, end)` | Consecutive verses, inclusive |
+| `keyword_search(query, speaker?, chapter?, limit=10)` | SQLite FTS5 full-text search with BM25 ranking over translation, context and transliteration |
+| `semantic_search(query, speaker?, chapter?, limit=10)` | Cosine similarity against an embedding of each verse's translation + context |
+| `hybrid_search(query, speaker?, chapter?, limit=10)` | Both of the above, combined by reciprocal rank fusion (k = 60) |
+
+- **Records are returned exactly as stored.** `get_verse` returns the same dict as the matching
+  entry in `data/gita.json` (a test checks all 700). `get_range` returns a list of them. Search tools
+  return `[{"rank", "score", "verse": <record>}]` (hybrid also adds `keyword_rank` and
+  `semantic_rank`; `null` means that method didn't retrieve the verse). Ranking data is kept outside
+  the record, and no tool generates or rewrites text.
+- **Errors are explicit.** A malformed id (`"2.47a"`, `"BG 2.47"`) or a verse that doesn't exist
+  (`"2.73"`, `"19.1"`) raises an error that names the valid range. It never returns a nearest match.
+  The same goes for an out-of-chapter range, an unknown speaker, a chapter outside 1–18 and a limit
+  outside 1–50. Over MCP these come back as tool errors (`isError: true`) with the same message.
+- `speaker` is one of Krishna, Arjuna, Sanjaya, Dhritarashtra (case-insensitive).
+- Keyword queries are plain text. Each word is quoted, so FTS syntax in the input is treated as text.
+  Common English stopwords are dropped and the remaining words are OR-ed. Diacritics are optional:
+  `karmani` matches `karmaṇi`.
+- Embeddings come from **BAAI/bge-small-en-v1.5** (384-dim), run locally through `fastembed`/ONNX
+  Runtime. No API key is needed. The text embedded per verse is `translation + "\n" + context`.
+  The vectors (float32, about 1 MB) are stored in `data/gita.sqlite`, so only queries need the model.
+  The model is downloaded once (about 130 MB) to `~/.cache/gita-search/fastembed`; set
+  `GITA_MODEL_CACHE` to change that.
+- The index is only ever added next to `verses`, never written into it, and `validate.py` still
+  passes. `index_meta` stores a fingerprint of the indexed text. If `verses` changes without a
+  re-index, search tools raise "index is out of date" instead of returning wrong results.
+
+### Install
+
+```bash
+pip install -r requirements.txt
+```
+
+### Build the index
+
+The committed `data/gita.sqlite` already contains the index. Rebuild it after `scripts/build.py`
+(which recreates the SQLite file) or after changing the model or the embedded text:
+
+```bash
+PYTHONPATH=src python3 -m gita_search.index
+```
+
+`--skip-embeddings` rebuilds only the keyword index, which takes under a second. Embedding all 700
+verses takes about 2 minutes on CPU.
+
+### Run the server
+
+Claude Code picks the server up from `.mcp.json` when started in this folder (approve it, then check
+`/mcp`):
+
+```json
+"gita": { "command": "bash", "args": ["scripts/mcp/gita.sh"] }
+```
+
+To run it by hand (stdio):
+
+```bash
+bash scripts/mcp/gita.sh
+```
+
+To add it to Claude Code from another directory:
+
+```bash
+claude mcp add gita -- bash /path/to/repo/scripts/mcp/gita.sh
+```
+
+The server loads the vectors and the model in the background at startup, so the first semantic query
+doesn't wait for them. Set `GITA_DB` to point the tools at a different SQLite file.
+
+### Use from Python
+
+```python
+import sys; sys.path.insert(0, "src")
+import gita_search as gita
+
+gita.get_verse("2.47")["translation"]
+gita.hybrid_search("acting without attachment to results", speaker="Krishna", limit=5)
+```
+
+### Tests
+
+```bash
+python3 -m pytest
+```
+
+Tests cover each tool, including the 2.47 lookup, speaker and chapter filters, invalid and malformed
+ids, out-of-range arguments, missing or stale index detection, and calls through an in-process MCP
+client. Semantic and hybrid tests are skipped, with the reason shown, if the embedding model can't be
+loaded.
+
 ## Web tools (MCP servers)
 
-`.mcp.json` sets up five MCP servers for Claude Code. All of them use the Chromium at `/opt/pw-browsers`.
+`.mcp.json` also sets up five web-tool MCP servers for Claude Code (besides `gita`, above). All of them use the Chromium at `/opt/pw-browsers`.
 
 | Tool | MCP name | Use it for |
 |---|---|---|

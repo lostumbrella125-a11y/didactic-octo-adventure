@@ -38,6 +38,12 @@
       "args": [
         "scripts/mcp/firecrawl.sh"
       ]
+    },
+    "gita": {
+      "command": "bash",
+      "args": [
+        "scripts/mcp/gita.sh"
+      ]
     }
   }
 }
