@@ -3,7 +3,12 @@
 The only verse text allowed in an answer is what the renderer puts there from the database. So
 before rendering, everything outside {{verse}} / {{quote}} placeholders is checked for:
 
-- devanagari         any Devanagari script                                         (error)
+- devanagari         any Devanagari script (not for Hindi/Marathi answers, whose prose is
+                     Devanagari; for those the sanskrit_script check below applies)  (error)
+- sanskrit_script    Sanskrit verse words in any Indic script (Devanagari, Tamil, Telugu,
+                     Kannada, Malayalam, Bengali, Gujarati...): n-gram overlap with the stored
+                     Sanskrit and its deterministic transliterations, see validator/indic.py
+                                                                                   (error)
 - iast               words with IAST diacritics (ā ī ū ṛ ṅ ñ ṭ ḍ ṇ ś ṣ ṃ ḥ ...)     (error)
 - ascii_sanskrit     3+ consecutive words of a stored transliteration typed without
                      diacritics, e.g. "tatha sarirani vihaya"                       (error)
@@ -20,17 +25,28 @@ before rendering, everything outside {{verse}} / {{quote}} placeholders is check
 - structure          no "Interpretation" section marker                             (warning)
 
 Errors make the answer invalid. Warnings are reported but do not block it.
+
+`language` (a CONTRACT section 2 code, default "en") makes the checks language-aware: Hindi and
+Marathi prose in Devanagari is allowed, Sanskrit verse text in any script never is. Every check on
+Latin text (IAST, ASCII Sanskrit, Besant wording and quotes, data-issue talk) runs unchanged for
+every language.
 """
 
 from __future__ import annotations
 
 import re
+import threading
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 
 from render.placeholders import UNCLOSED_RE, find_placeholders, mask_placeholders
 from render.store import VerseStore, default_store
+
+from .indic import SCRIPT_NAMES, sanskrit_index
+
+# Languages whose prose is written in Devanagari (CONTRACT section 2).
+DEVANAGARI_PROSE = frozenset({"hi", "mr"})
 
 QUOTE_NGRAM = 3
 UNQUOTED_NGRAM = 6
@@ -102,10 +118,10 @@ def _sentence_span(text: str, a: int, b: int) -> tuple[int, int]:
     start = 0
     for m in _SENTENCE_END.finditer(text, 0, a):
         start = m.end()
-    m = _SENTENCE_END.search(text, b)
-    end = m.end() if m else len(text)
-    if m and text[m.start():m.end()].endswith("\n"):
-        end = m.start()  # keep the line break
+    after = _SENTENCE_END.search(text, b)
+    end = after.end() if after else len(text)
+    if after and text[after.start():after.end()].endswith("\n"):
+        end = after.start()  # keep the line break
     return start, end
 REDACTION = "[removed: unverified verse text]"
 
@@ -179,11 +195,15 @@ class _Index:
 _indexes: dict[str, _Index] = {}
 
 
+_index_lock = threading.Lock()
+
+
 def _index(store: VerseStore) -> _Index:
     key = str(store.db_path)
-    if key not in _indexes:
-        _indexes[key] = _Index(store)
-    return _indexes[key]
+    with _index_lock:
+        if key not in _indexes:
+            _indexes[key] = _Index(store)
+        return _indexes[key]
 
 
 def _ngram_spans(toks: list[Token], n: int, table: dict[tuple[str, ...], set[str]]):
@@ -225,8 +245,18 @@ class Validator:
     def __init__(self, store: VerseStore | None = None):
         self.store = store or default_store()
         self.index = _index(self.store)
+        self._sanskrit = None
 
-    def validate(self, answer: str) -> ValidationResult:
+    @property
+    def sanskrit(self):
+        if self._sanskrit is None:
+            self._sanskrit = sanskrit_index(self.store)
+        return self._sanskrit
+
+    def validate(self, answer: str, language: str = "en",
+                 structure_markers: tuple[str, ...] = ()) -> ValidationResult:
+        """`structure_markers`: extra strings (e.g. the translated "Interpretation" heading) that
+        count as the interpretation marker for the structure warning."""
         res = ValidationResult()
         text = mask_placeholders(answer).replace(REDACTION, " " * len(REDACTION))
         add = res.issues.append
@@ -239,20 +269,31 @@ class Validator:
             if p.kind == "malformed":
                 add(Issue("placeholder", "warning", p.start, p.end, p.raw,
                           "malformed placeholder; the renderer will remove it"))
-            elif p.kind == "range" and self.store.range(p.first, p.last) is None:
+            elif p.kind == "range" and self.store.range(p.first or "", p.last or "") is None:
                 add(Issue("placeholder", "warning", p.start, p.end, p.raw,
                           "invalid range; the renderer will remove it"))
-            elif p.kind in ("verse", "quote") and self.store.get_id(p.first) is None:
+            elif p.kind in ("verse", "quote") and self.store.get_id(p.first or "") is None:
                 add(Issue("placeholder", "warning", p.start, p.end, p.raw,
                           "unknown verse id; the renderer will remove it"))
         for m in UNCLOSED_RE.finditer(text):
             add(Issue("placeholder", "error", m.start(), m.end(), m.group(0),
                       "unclosed placeholder; its text would be shown unverified"))
 
-        # Devanagari.
-        for m in DEVANAGARI_RE.finditer(text):
-            add(Issue("devanagari", "error", m.start(), m.end(), m.group(0),
-                      "Devanagari outside a placeholder; cite the verse with {{verse:ID}}"))
+        # Devanagari (Hindi/Marathi prose is Devanagari: there only Sanskrit verse words count).
+        if language not in DEVANAGARI_PROSE:
+            for m in DEVANAGARI_RE.finditer(text):
+                add(Issue("devanagari", "error", m.start(), m.end(), m.group(0),
+                          "Devanagari outside a placeholder; cite the verse with {{verse:ID}}"))
+
+        # Sanskrit verse words in any Indic script.
+        if any("\u0900" <= ch <= "\u0d7f" for ch in text):
+            for a, b, scheme, ids in self.sanskrit.find(text):
+                if language not in DEVANAGARI_PROSE and scheme == "devanagari":
+                    continue  # already an error above
+                add(Issue("sanskrit_script", "error", a, b, excerpt(a, b),
+                          f"Sanskrit verse text in {SCRIPT_NAMES.get(scheme, scheme)} script outside a "
+                          "placeholder; never write or transliterate verse text, cite the verse "
+                          "with {{verse:ID}} and explain it in your own words", _ids(ids)))
 
         toks = tokens(text)
 
@@ -308,7 +349,7 @@ class Validator:
                       "these to the user. Report them with the report_data_issue tool and remove the "
                       "sentence"))
 
-        if not INTERPRETATION_RE.search(text):
+        if not INTERPRETATION_RE.search(text) and not any(m and m in text for m in structure_markers):
             add(Issue("structure", "warning", 0, 0, "",
                       "no section marked as interpretation"))
 
@@ -316,8 +357,8 @@ class Validator:
         return res
 
 
-def validate(answer: str, store: VerseStore | None = None) -> ValidationResult:
-    return Validator(store).validate(answer)
+def validate(answer: str, store: VerseStore | None = None, language: str = "en") -> ValidationResult:
+    return Validator(store).validate(answer, language=language)
 
 
 

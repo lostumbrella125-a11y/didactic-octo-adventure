@@ -2,5 +2,7 @@
 mcp>=2.3,<3
 fastembed>=0.9,<1
 numpy>=1.26
-anthropic>=2.3,<3  # query rewriting only (rewrite=True)
+anthropic>=2.3,<3  # answer pipeline (api backend) and query rewriting
+indic_transliteration>=2.3,<3  # verse card user_script, multi-script validator
+jsonschema>=4.20  # tests: contract schema checks
 pytest>=8

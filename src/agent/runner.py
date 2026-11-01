@@ -101,7 +101,7 @@ def answer(question: str, agent: Agent | None = None, store: VerseStore | None =
             stats = getattr(agent, "last_call", None)
             if isinstance(stats, dict):
                 res.attempt_stats.append(dict(stats))
-                agent.last_call = None
+                setattr(agent, "last_call", None)  # noqa: B010 - agents are plain callables
         check = validator.validate(raw)
         res.attempts.append(raw)
         res.issues.append(check.issues)

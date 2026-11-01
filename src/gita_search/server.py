@@ -1,11 +1,18 @@
 """MCP server exposing the Gita search tools over stdio.
 
     python3 -m gita_search.server        (with src/ on PYTHONPATH; see scripts/mcp/gita.sh)
+
+Environment (used by the pipeline's `cli` backend):
+- GITA_LEAN_RESULTS=1: tools return lean records (see gita_search.lean) instead of full ones.
+- GITA_REWRITE_CONTEXT: JSON list of recent conversation messages, passed to the query rewriter
+  so follow-up questions resolve.
 """
 
 from __future__ import annotations
 
 import functools
+import json
+import os
 import threading
 from typing import Annotated, Any
 
@@ -17,6 +24,7 @@ from pydantic import Field
 from .core import MAX_LIMIT, GitaError, GitaSearch
 from .issues import FIELDS as ISSUE_FIELDS
 from .issues import report_data_issue as _report
+from .lean import lean_enabled, lean_results, lean_verse, lean_verses
 
 INSTRUCTIONS = """\
 Search the Bhagavad Gita (700 verses; Sanskrit, IAST transliteration, Annie Besant's 1922 English
@@ -51,6 +59,21 @@ def search() -> GitaSearch:
     return _search
 
 
+def _rewrite_context() -> list[str] | None:
+    raw = os.environ.get("GITA_REWRITE_CONTEXT")
+    if not raw:
+        return None
+    try:
+        ctx = json.loads(raw)
+    except ValueError:
+        return None
+    return [m for m in ctx if isinstance(m, str)] if isinstance(ctx, list) else None
+
+
+def _results(res: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return lean_results(res) if lean_enabled() else res
+
+
 def _tool_errors(fn):
     """Turn library errors into MCP tool errors with the same clear message."""
 
@@ -71,7 +94,8 @@ def _tool_errors(fn):
 def get_verse(id: Annotated[str, Field(description="Verse id 'chapter.verse', e.g. '2.47'.")]) -> dict[str, Any]:
     """Get one verse by id. Returns the full stored record. A malformed or non-existent id is an
     error (no nearest-match guessing)."""
-    return search().get_verse(id)
+    rec = search().get_verse(id)
+    return lean_verse(rec) if lean_enabled() else rec
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -83,7 +107,8 @@ def get_range(
 ) -> list[dict[str, Any]]:
     """Get consecutive verses chapter.start through chapter.end, in order. A range outside the
     chapter is an error, not truncated."""
-    return search().get_range(chapter, start, end)
+    recs = search().get_range(chapter, start, end)
+    return lean_verses(recs) if lean_enabled() else recs
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -93,7 +118,7 @@ def keyword_search(query: Query, speaker: Speaker = None, chapter: Chapter = Non
     """Full-text search (SQLite FTS5, BM25 ranking) over translation, context and
     transliteration. Words are OR-ed; verses matching more and rarer words rank higher.
     Returns [{rank, score, verse}] where verse is the full stored record."""
-    return search().keyword_search(query, speaker=speaker, chapter=chapter, limit=limit)
+    return _results(search().keyword_search(query, speaker=speaker, chapter=chapter, limit=limit))
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -102,7 +127,7 @@ def semantic_search(query: Query, speaker: Speaker = None, chapter: Chapter = No
                     limit: Limit = 10) -> list[dict[str, Any]]:
     """Meaning-based search: cosine similarity between the query and each verse's
     translation + context (local bge-small-en-v1.5 embeddings). Returns [{rank, score, verse}]."""
-    return search().semantic_search(query, speaker=speaker, chapter=chapter, limit=limit)
+    return _results(search().semantic_search(query, speaker=speaker, chapter=chapter, limit=limit))
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -112,7 +137,8 @@ def hybrid_search(query: Query, speaker: Speaker = None, chapter: Chapter = None
     """Keyword and semantic search combined by reciprocal rank fusion (k=60). Returns
     [{rank, score, keyword_rank, semantic_rank, verse}]; a null rank means that method did not
     retrieve the verse."""
-    return search().hybrid_search(query, speaker=speaker, chapter=chapter, limit=limit)
+    return _results(search().hybrid_search(query, speaker=speaker, chapter=chapter, limit=limit,
+                                           context=_rewrite_context()))
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, idempotentHint=False, openWorldHint=False))

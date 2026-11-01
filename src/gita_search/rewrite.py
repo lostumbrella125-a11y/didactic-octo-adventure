@@ -11,7 +11,9 @@ Query rewriting is ON by default (GitaSearch reads GITA_REWRITE; set it to 0 to 
 set, otherwise `CLIRewriter` (the same request through an authenticated Claude Code CLI) when
 `claude` is installed. GITA_REWRITER=api|cli forces one.
 
-Any callable `str -> list[str]` can stand in for `ClaudeRewriter` (tests use a stub).
+Any callable `str -> list[str]` can stand in for `ClaudeRewriter` (tests use a stub). The
+built-in rewriters also accept `context=[...]`: the last few messages of the conversation (oldest
+first), so that follow-ups resolve; the queries are always English, whatever the input language.
 """
 
 from __future__ import annotations
@@ -40,6 +42,12 @@ senses" and "sense-objects", "the Self", "the embodied", "the wise", "renunciati
 "steadfast", "the restless mind", "delusion", "sorrow", "fear". Cover different angles of the \
 situation instead of rephrasing one idea. Do not quote verses, cite verse numbers or answer the \
 question.
+
+The situation (and the conversation before it, when given) may be written in any language: \
+English, Hindi, Hinglish (Hindi in Latin letters), Marathi, Tamil, Telugu, Kannada, Malayalam, \
+Bengali, Gujarati or another. Always write the queries in English, in Besant's vocabulary. When \
+the situation is a follow-up ("what did she say next?", "explain that verse more"), use the \
+conversation to work out who or what it refers to, and write queries about that.
 
 Example
 Situation: I'm angry at my mom
@@ -76,6 +84,20 @@ def log_usage(kind: str, **fields) -> None:
             os.close(fd)
     except OSError:
         pass
+
+
+MAX_CONTEXT_MESSAGES = 6
+MAX_CONTEXT_CHARS = 600
+
+
+def rewrite_message(query: str, context: list[str] | None = None) -> str:
+    """The user message sent to the rewriter: optional conversation context, then the situation."""
+    lines = [m.strip()[:MAX_CONTEXT_CHARS] for m in (context or [])[-MAX_CONTEXT_MESSAGES:]
+             if isinstance(m, str) and m.strip()]
+    if not lines:
+        return f"Situation: {query}"
+    convo = "\n".join(f"- {m}" for m in lines)
+    return f"Conversation so far (context only, oldest first):\n{convo}\n\nSituation: {query}"
 
 
 class RewriteError(GitaError, RuntimeError):
@@ -117,18 +139,21 @@ class ClaudeRewriter:
             self._client = anthropic.Anthropic()
         return self._client
 
-    def __call__(self, query: str) -> list[str]:
+    def __call__(self, query: str, context: list[str] | None = None, on_usage=None) -> list[str]:
+        """`context`: recent conversation messages, oldest first. `on_usage(dict)` is called with
+        the request's model and token usage (not for cache hits)."""
+        key = rewrite_message(query, context)
         with self._lock:
-            if query in self._cache:
-                return list(self._cache[query])
-        rewrites = clean_rewrites(query, self._request(query))
+            if key in self._cache:
+                return list(self._cache[key])
+        rewrites = clean_rewrites(query, self._request(query, context, on_usage))
         if not rewrites:
             raise RewriteError(f"query rewriting returned no usable queries for {query!r}")
         with self._lock:
-            self._cache[query] = rewrites
+            self._cache[key] = rewrites
         return list(rewrites)
 
-    def _request(self, query: str) -> list[str]:
+    def _request(self, query: str, context: list[str] | None = None, on_usage=None) -> list[str]:
         try:
             import anthropic
         except ImportError:  # pragma: no cover
@@ -138,7 +163,7 @@ class ClaudeRewriter:
                 model=self.model,
                 max_tokens=2048,
                 system=SYSTEM_PROMPT,
-                messages=[{"role": "user", "content": f"Situation: {query}"}],
+                messages=[{"role": "user", "content": rewrite_message(query, context)}],
                 output_config={
                     "effort": "low",
                     "format": {"type": "json_schema", "schema": _SCHEMA},
@@ -156,10 +181,12 @@ class ClaudeRewriter:
                 f"query rewriting failed ({e}); set ANTHROPIC_API_KEY, or search with rewrite=False"
             ) from e
         u = getattr(response, "usage", None)
-        log_usage("rewrite", backend="api", model=self.model, cost_usd=None,
-                  tokens={k: int(getattr(u, k, 0) or 0) for k in
-                          ("input_tokens", "output_tokens", "cache_read_input_tokens",
-                           "cache_creation_input_tokens")})
+        tokens = {k: int(getattr(u, k, 0) or 0) for k in
+                  ("input_tokens", "output_tokens", "cache_read_input_tokens",
+                   "cache_creation_input_tokens")}
+        log_usage("rewrite", backend="api", model=self.model, cost_usd=None, tokens=tokens)
+        if on_usage is not None:
+            on_usage({"model": getattr(response, "model", None) or self.model, "tokens": tokens})
         if response.stop_reason == "refusal":
             raise RewriteError(f"query rewriting was declined for {query!r}")
         text = "".join(b.text for b in response.content if getattr(b, "type", None) == "text")
@@ -184,16 +211,17 @@ class CLIRewriter:
         self._lock = threading.Lock()
         self.cost_usd = 0.0  # total spent by this rewriter (from the CLI's reports)
 
-    def __call__(self, query: str) -> list[str]:
+    def __call__(self, query: str, context: list[str] | None = None, on_usage=None) -> list[str]:
+        key = rewrite_message(query, context)
         with self._lock:
-            if query in self._cache:
-                return list(self._cache[query])
+            if key in self._cache:
+                return list(self._cache[key])
         last = None
         for _ in range(self.tries):
             with tempfile.TemporaryDirectory(prefix="gita-rewrite-") as tmp:
                 try:
                     p = subprocess.run(
-                        [self.claude_bin, "-p", f"Situation: {query}", "--model", self.model,
+                        [self.claude_bin, "-p", rewrite_message(query, context), "--model", self.model,
                          "--system-prompt", SYSTEM_PROMPT, "--tools", "", "--setting-sources", "",
                          "--effort", "low", "--json-schema", json.dumps(_SCHEMA),
                          "--output-format", "json", "--no-session-persistence"],
@@ -212,6 +240,11 @@ class CLIRewriter:
                           tokens={k: int(u.get(k) or 0) for k in
                                   ("input_tokens", "output_tokens", "cache_read_input_tokens",
                                    "cache_creation_input_tokens")})
+                if on_usage is not None:
+                    on_usage({"model": self.model, "cost_usd": cost,
+                              "tokens": {k: int(u.get(k) or 0) for k in
+                                         ("input_tokens", "output_tokens", "cache_read_input_tokens",
+                                          "cache_creation_input_tokens")}})
                 so = out.get("structured_output")
                 if so is None:
                     so = json.loads(out["result"])
@@ -221,7 +254,7 @@ class CLIRewriter:
                 continue
             if rewrites:
                 with self._lock:
-                    self._cache[query] = rewrites
+                    self._cache[key] = rewrites
                 return list(rewrites)
             last = "no usable queries"
         raise RewriteError(f"query rewriting through the Claude Code CLI failed for {query!r}: {last}")

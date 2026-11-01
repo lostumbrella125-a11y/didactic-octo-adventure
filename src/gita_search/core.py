@@ -205,7 +205,7 @@ class GitaSearch:
     def _wrap(ids_scores: list[tuple[str, float]], records: dict[str, dict], **extra) -> list[dict]:
         out = []
         for rank, (vid, score) in enumerate(ids_scores, start=1):
-            item = {"rank": rank, "score": round(float(score), 6)}
+            item: dict = {"rank": rank, "score": round(float(score), 6)}
             for key, per_id in extra.items():
                 item[key] = per_id.get(vid)
             item["verse"] = records[vid]
@@ -358,6 +358,7 @@ class GitaSearch:
         from . import embeddings
 
         self._ensure_vectors()
+        assert self._vectors is not None and self._vector_meta is not None
         qvec = embeddings.embed_query(query)
         scores = self._vectors @ qvec
         mask = np.array(
@@ -404,17 +405,20 @@ class GitaSearch:
             return self.rewrite_default
         return bool(rewrite)
 
-    def _rewrites(self, query: str, rewriter) -> list[str]:
+    def _rewrites(self, query: str, rewriter, context: list[str] | None = None) -> list[str]:
         from .rewrite import clean_rewrites, default_rewriter
 
         rewriter = rewriter or self.rewriter
         if rewriter is None:
             rewriter = self.rewriter = default_rewriter()
-        return clean_rewrites(query, list(rewriter(query)))
+        # `context` (recent conversation messages) is passed only when there is some, so any
+        # plain `str -> list[str]` callable still works as a rewriter.
+        out = rewriter(query, context=context) if context else rewriter(query)
+        return clean_rewrites(query, list(out))
 
     def plan(self, query: str, speaker: str | None = None, chapter: int | None = None, *,
              rewrite: bool | None = None, rewriter=None, route: bool = True,
-             detect_filters: bool = True) -> dict:
+             detect_filters: bool = True, context: list[str] | None = None) -> dict:
         """How hybrid_search will handle `query`, without searching:
         {"route": "reference" | "search", "refs", "speaker", "chapter", "detected", "queries"}.
         Explicit speaker/chapter arguments win over ones detected in the text."""
@@ -424,7 +428,7 @@ class GitaSearch:
         if route and parsed.refs:
             return {"route": "reference", "refs": [str(r) for r in parsed.refs],
                     "speaker": None, "chapter": None, "detected": {}, "queries": []}
-        detected = {}
+        detected: dict = {}
         if detect_filters:
             if speaker is None and parsed.speaker is not None:
                 speaker = detected["speaker"] = parsed.speaker
@@ -434,7 +438,7 @@ class GitaSearch:
         rewrite_error = None
         if self._rewrite_enabled(rewrite):
             try:
-                queries += self._rewrites(query, rewriter)
+                queries += self._rewrites(query, rewriter, context)
             except GitaError as e:  # RewriteError
                 if rewrite is not None:
                     raise
@@ -466,7 +470,8 @@ class GitaSearch:
 
     def hybrid_search(self, query: str, speaker: str | None = None, chapter: int | None = None,
                       limit: int = 10, *, rewrite: bool | None = None, rewriter=None,
-                      route: bool = True, detect_filters: bool = True) -> list[dict]:
+                      route: bool = True, detect_filters: bool = True,
+                      context: list[str] | None = None) -> list[dict]:
         """Hybrid search with query understanding:
 
         1. A verse reference ("2.47", "BG 2:22", "chapter 4 verse 7", "verses 62 and 63 of
@@ -480,7 +485,7 @@ class GitaSearch:
         query = self._check_query(query)
         _, _, limit = self._check_filters(speaker, chapter, limit)
         p = self.plan(query, speaker, chapter, rewrite=rewrite, rewriter=rewriter, route=route,
-                      detect_filters=detect_filters)
+                      detect_filters=detect_filters, context=context)
         if p["route"] == "reference":
             return self._reference_results(p["refs"])
         results = self._search_queries(p["queries"], p["speaker"], p["chapter"], limit)
@@ -509,7 +514,7 @@ class GitaSearch:
         order = self._rrf(per_query)[:limit]
         records = self._records_by_id([vid for vid, _ in order])
         query_ranks = {
-            vid: {q: ranks[vid] for q, ranks in zip(queries, per_query) if vid in ranks}
+            vid: {q: ranks[vid] for q, ranks in zip(queries, per_query, strict=True) if vid in ranks}
             for vid, _ in order
         }
         return self._wrap(order, records, keyword_rank=kw_rank, semantic_rank=sem_rank,

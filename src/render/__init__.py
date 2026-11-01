@@ -1,7 +1,7 @@
 """Render verse placeholders in an answer into exact text from data/gita.sqlite."""
 
 from .placeholders import Placeholder, find_placeholders, mask_placeholders
-from .renderer import RenderEvent, Renderer, RenderResult, inline_quote, render, verse_card
+from .renderer import Renderer, RenderEvent, RenderResult, inline_quote, render, verse_card
 from .store import DEFAULT_DB_PATH, Verse, VerseStore, default_store, parse_id
 
 __all__ = [
