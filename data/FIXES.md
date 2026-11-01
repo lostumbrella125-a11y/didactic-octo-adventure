@@ -219,6 +219,11 @@ reported verses (and the 27 others above).
 
 (16.9, unresolved after the first audit, is fixed above.)
 
+**Open report from the agent (eval run r3, `eval/results/run-2026-11-01-r3/issues.jsonl`):** 3.20 translation
+reads "welfare of he world". The 1922 print has "he"; Wikisource marks it [sic] with the suggestion "the". Not
+changed in this pass, which covered the Devanagari [sic] notes only; the English [sic] notes (14, most of them
+punctuation or Besant's spellings) need their own review.
+
 ## Differences kept: same words, different spelling (14)
 
 These verses still differ between the Devanagari and the transliteration, but the words are the

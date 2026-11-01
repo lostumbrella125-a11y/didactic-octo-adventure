@@ -45,3 +45,29 @@ for the agent's understanding, not for the answer, and a question about one vers
 was then re-run in full; the results here are that second pass. Run A was not affected and was not re-run.
 First-pass headline numbers, for the record: citation precision 70.4%, must_have recall 97.8%, 16 failed
 questions, 0 grounding failures, 0 answers mentioning stored text, $0.132 / 19.8 s per answer on average.
+
+## Results (second pass, scored)
+
+| | r2 (rescored) | r3 |
+|---|---|---|
+| Run A hit@5 / hit@10 / recall@10, rewriting on | 86.7% / 95.6% / 87.3% | 84.4% / 95.6% / 88.6% |
+| Run B citation precision | 90.0% | 81.4% |
+| Run B must_have recall | 97.8% | 96.7% |
+| not_addressed passed | 5/5 | 5/5 |
+| Grounding failures (CRITICAL) | 0 | 4 (2 questions; see below) |
+| Answers mentioning typos / stored text | 7 | 0 |
+| Failed questions | 10 | 12 |
+| Time per answer, avg / worst | 15.7 s / 34.2 s | 20.6 s / 39.8 s (tp-02) |
+| Cost per answer, avg / worst | $0.083 / $0.214 | $0.138 / $0.310 (ls-10) |
+| Answers that hit the 8-round tool limit | n/a | 0 (max 3 rounds) |
+
+**The 4 grounding failures are scorer false positives.** tp-07 writes *dropping the constant "what's in it for
+me,"* and sc-01 writes *from "Should I act at all?" to …*: the agent's own words in quote marks, not verse text.
+`score.py`'s fuzzy check lines up at least 60% of the characters of these short phrases with a long verse (8.2,
+3.25) and calls them misquotes. The answer validator does not flag them. The scorer was not changed after seeing
+these results; a fix (e.g. a minimum shared-word count before a short quote counts as an attempted quotation) is a
+follow-up.
+
+**Data-issue reports** (`issues.jsonl`): 3, all about 3.20's translation "welfare of **he** world". That is a
+real error: the 1922 print has "he" and Wikisource marks it [sic] (suggested "the"). It is not fixed in this PR
+(English [sic] notes are out of scope for this pass); see data/FIXES.md.
