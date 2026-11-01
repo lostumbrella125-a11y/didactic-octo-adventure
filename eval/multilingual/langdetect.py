@@ -177,7 +177,7 @@ def explain(text: str) -> dict:
     sc, frac, total = dominant_script(s)
     out = {"detected": detect(text), "script": sc, "script_share": round(frac, 3), "letters": total}
     if sc == "deva":
-        out["markers"] = dict(zip(("hi", "mr"), marker_scores_deva(s)))
+        out["markers"] = dict(zip(("hi", "mr"), marker_scores_deva(s), strict=False))
     elif sc == "latn":
-        out["markers"] = dict(zip(("en", "hi-Latn"), marker_scores_latn(s)))
+        out["markers"] = dict(zip(("en", "hi-Latn"), marker_scores_latn(s), strict=False))
     return out

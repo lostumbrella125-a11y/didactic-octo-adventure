@@ -95,5 +95,5 @@ def test_no_verse_text_in_questions():
 
 def test_hindi_and_marathi_sets_differ():
     hi, mr = qset("hi"), qset("mr")
-    same = [a["id"] for a, b in zip(hi, mr) if a["question"] == b["question"]]
+    same = [a["id"] for a, b in zip(hi, mr, strict=False) if a["question"] == b["question"]]
     assert same == ["dl-04"]  # a bare reference ("गीता 2.22") reads the same in both

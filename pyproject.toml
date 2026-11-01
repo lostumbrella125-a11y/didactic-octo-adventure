@@ -38,6 +38,13 @@ extend-exclude = ["eval/results"]
 select = ["E", "F", "W", "I", "B"]
 ignore = ["E501"]
 
+[tool.ruff.lint.per-file-ignores]
+# These set sys.path before importing repo modules.
+"server/tests/conftest.py" = ["E402"]
+"server/tests/devserver.py" = ["E402"]
+"eval/api_run.py" = ["E402"]
+"eval/multilingual/score_ml.py" = ["E402"]
+
 [tool.mypy]
 python_version = "3.10"
 mypy_path = "src"

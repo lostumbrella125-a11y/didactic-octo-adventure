@@ -508,7 +508,7 @@ def run(base_url: str, questions_file: str, *, language: str | None = None, work
             log(f"warning: {log_warning}")
 
     out_q = []
-    for q, rb in zip(qs, rbs):
+    for q, rb in zip(qs, rbs, strict=False):
         finish_run_b(rb, verses, logs.get(rb.get("message_id")))
         base_id = q.get("base_id") or q["id"]
         ra = ra_map.get(base_id) or ra_map.get(q["id"]) or {"top10": []}

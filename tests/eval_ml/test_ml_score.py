@@ -27,7 +27,7 @@ def make_run(code, cites, vs, prose_lang=None):
     quote = re.split(r"[;,]", vs["2.63"]["translation"])[0]
     qs = [H.result_question(i, t, code, H.answer_blocks(code, c, vs, prose_lang=prose_lang,
                                                        quote=("2.63", quote) if c else None), vs, api_run)
-          for i, t, c in zip(IDS, TYPES, cites)]
+          for i, t, c in zip(IDS, TYPES, cites, strict=False)]
     return {"run_id": f"synthetic-{code}", "questions": qs}
 
 

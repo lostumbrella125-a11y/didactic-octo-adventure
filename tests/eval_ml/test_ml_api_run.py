@@ -86,7 +86,7 @@ def test_multilingual_run_sets_profile_language_and_keeps_base_ids(tmp_path, vs)
         res = api_run.run(fake.base_url, write_questions(tmp_path, rows), workers=1, log=lambda *_: None)
         assert all(u["language"] == "ta" for u in fake.users.values())
     assert res["settings"]["language"] == "ta" and res["settings"]["eval_language"] == "ta"
-    for q, r in zip(res["questions"], rows):
+    for q, r in zip(res["questions"], rows, strict=False):
         assert q["id"] == r["base_id"] and q["eval_language"] == "ta" and q["language"] == "ta"
         rb = q["run_b"]
         assert rb["meta_language"] == "ta" and rb["answer_language"] == "ta"
