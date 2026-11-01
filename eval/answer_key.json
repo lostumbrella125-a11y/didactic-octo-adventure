@@ -1,0 +1,770 @@
+[
+  {
+    "id": "dl-01",
+    "must_have": [
+      "2.47"
+    ],
+    "acceptable": [
+      "2.48"
+    ],
+    "reason": "2.47: 'Thy business is with the action only, never with its fruits'; 2.48 continues the thought (equilibrium is yoga)."
+  },
+  {
+    "id": "dl-02",
+    "must_have": [
+      "18.66"
+    ],
+    "acceptable": [
+      "18.65"
+    ],
+    "reason": "18.66: 'Abandoning all duties come unto Me alone for shelter'; 18.65 is the preceding 'Merge thy mind in Me' verse."
+  },
+  {
+    "id": "dl-03",
+    "must_have": [
+      "4.7"
+    ],
+    "acceptable": [
+      "4.8"
+    ],
+    "reason": "4.7: 'Whenever there is decay of righteousness ... then I Myself come forth'; 4.8 completes the sentence."
+  },
+  {
+    "id": "dl-04",
+    "must_have": [
+      "2.22"
+    ],
+    "acceptable": [
+      "2.13"
+    ],
+    "reason": "2.22: the worn-out garments simile for the dweller in the body; 2.13 is the parallel body-change image."
+  },
+  {
+    "id": "dl-05",
+    "must_have": [
+      "9.26"
+    ],
+    "acceptable": [
+      "9.27"
+    ],
+    "reason": "9.26: 'He who offereth to Me with devotion a leaf, a flower, a fruit, water'; 9.27 extends it to all acts as offering."
+  },
+  {
+    "id": "dl-06",
+    "must_have": [
+      "6.5"
+    ],
+    "acceptable": [
+      "6.6"
+    ],
+    "reason": "6.5: 'Let him raise the self by the Self ... the Self the friend of the self'; 6.6 continues the friend/enemy idea."
+  },
+  {
+    "id": "dl-07",
+    "must_have": [
+      "3.35"
+    ],
+    "acceptable": [
+      "18.47"
+    ],
+    "reason": "3.35: 'Better one's own duty, though destitute of merit, than the duty of another'; 18.47 restates it almost verbatim."
+  },
+  {
+    "id": "dl-08",
+    "must_have": [
+      "11.32"
+    ],
+    "acceptable": [
+      "11.33",
+      "11.34"
+    ],
+    "reason": "11.32: 'Time am I, laying desolate the world'; 11.33-34 are the immediate continuation ('Be thou the outward cause')."
+  },
+  {
+    "id": "dl-09",
+    "must_have": [
+      "2.62",
+      "2.63"
+    ],
+    "acceptable": [
+      "2.64"
+    ],
+    "reason": "2.62-63 give the chain attachment → desire → anger → delusion → loss of Reason; 2.64 gives the contrast (the disciplined self goes to peace)."
+  },
+  {
+    "id": "dl-10",
+    "must_have": [
+      "12.13"
+    ],
+    "acceptable": [
+      "12.14"
+    ],
+    "reason": "12.13: 'He who beareth no ill-will to any being, friendly and compassionate'; the sentence completes in 12.14."
+  },
+  {
+    "id": "tp-01",
+    "must_have": [
+      "2.62",
+      "2.63",
+      "3.37",
+      "16.21"
+    ],
+    "acceptable": [
+      "2.56",
+      "4.10",
+      "5.23",
+      "5.26",
+      "12.15",
+      "16.2",
+      "16.4",
+      "16.12",
+      "16.18",
+      "18.53",
+      "3.43"
+    ],
+    "reason": "2.62-63: 'from desire anger cometh forth; From anger proceedeth delusion'; 3.37 names desire and wrath as 'our foe'; 16.21 calls lust, wrath and greed the triple gate of hell."
+  },
+  {
+    "id": "tp-02",
+    "must_have": [
+      "3.37",
+      "3.39",
+      "3.43"
+    ],
+    "acceptable": [
+      "3.38",
+      "3.40",
+      "3.41",
+      "2.62",
+      "2.70",
+      "2.71",
+      "16.21",
+      "5.23"
+    ],
+    "reason": "3.37-43: desire 'all-consuming, all-polluting ... our foe'; 3.39 'insatiable as a flame'; 3.43 'slay thou ... the enemy in the form of desire'."
+  },
+  {
+    "id": "tp-03",
+    "must_have": [
+      "2.20",
+      "2.22",
+      "2.23"
+    ],
+    "acceptable": [
+      "2.12",
+      "2.13",
+      "2.16",
+      "2.17",
+      "2.18",
+      "2.19",
+      "2.21",
+      "2.24",
+      "2.25",
+      "2.30"
+    ],
+    "reason": "2.20: 'He is not born, nor doth he die'; 2.22 garments simile; 2.23 'Weapons cleave him not, nor fire burneth him'."
+  },
+  {
+    "id": "tp-04",
+    "must_have": [
+      "6.26",
+      "6.35"
+    ],
+    "acceptable": [
+      "6.5",
+      "6.6",
+      "6.19",
+      "6.25",
+      "6.34",
+      "6.36",
+      "2.60",
+      "2.67",
+      "8.8",
+      "12.9"
+    ],
+    "reason": "6.35: 'it may be curbed by constant practice and by dispassion'; 6.26: 'As often as the wavering and unsteady mind goeth forth, so often reining it in'."
+  },
+  {
+    "id": "tp-05",
+    "must_have": [
+      "6.10",
+      "6.11",
+      "6.12",
+      "6.13"
+    ],
+    "acceptable": [
+      "6.14",
+      "6.15",
+      "6.19",
+      "6.25",
+      "5.27",
+      "5.28",
+      "8.12",
+      "8.13",
+      "18.52"
+    ],
+    "reason": "6.10-13: a secret place, a fixed seat 'neither very much raised nor very low', mind one-pointed, 'body, head and neck erect'."
+  },
+  {
+    "id": "tp-06",
+    "must_have": [
+      "6.16",
+      "6.17"
+    ],
+    "acceptable": [
+      "17.8",
+      "17.9",
+      "17.10",
+      "18.52",
+      "4.30"
+    ],
+    "reason": "6.16: yoga 'is not for him who eateth too much, nor who abstaineth to excess ... sleep'; 6.17: 'regulated in eating and amusement ... sleeping and waking'."
+  },
+  {
+    "id": "tp-07",
+    "must_have": [
+      "12.13",
+      "12.14",
+      "12.15",
+      "12.16",
+      "12.17",
+      "12.18",
+      "12.19"
+    ],
+    "acceptable": [
+      "12.20",
+      "9.29",
+      "9.34",
+      "18.65",
+      "18.54",
+      "7.17"
+    ],
+    "reason": "12.13-19 list the marks of the devotee and each ends with 'he is dear to Me' (no ill-will, compassionate, balanced, alike to foe and friend)."
+  },
+  {
+    "id": "tp-08",
+    "must_have": [
+      "14.5",
+      "14.6",
+      "14.7",
+      "14.8"
+    ],
+    "acceptable": [
+      "14.9",
+      "14.10",
+      "14.11",
+      "14.12",
+      "14.13",
+      "14.17",
+      "14.18",
+      "18.40",
+      "7.12",
+      "7.13",
+      "3.27"
+    ],
+    "reason": "14.5: 'Harmony, Motion, Inertia, such are the qualities ... they bind fast'; 14.6-8 say how each one binds."
+  },
+  {
+    "id": "tp-09",
+    "must_have": [
+      "2.47",
+      "3.19"
+    ],
+    "acceptable": [
+      "2.48",
+      "2.50",
+      "3.9",
+      "3.25",
+      "4.20",
+      "5.10",
+      "5.12",
+      "6.1",
+      "18.6",
+      "18.9",
+      "18.11",
+      "18.23"
+    ],
+    "reason": "2.47: 'never with its fruits'; 3.19: 'without attachment, constantly perform action which is duty'."
+  },
+  {
+    "id": "tp-10",
+    "must_have": [
+      "18.66"
+    ],
+    "acceptable": [
+      "18.62",
+      "18.65",
+      "18.56",
+      "18.57",
+      "18.58",
+      "9.22",
+      "9.34",
+      "7.14",
+      "3.30",
+      "12.6",
+      "12.7"
+    ],
+    "reason": "18.66: 'come unto Me alone for shelter; sorrow not, I will liberate thee'; 18.62: 'Flee unto Him for shelter with all thy being'."
+  },
+  {
+    "id": "tp-11",
+    "must_have": [
+      "17.3"
+    ],
+    "acceptable": [
+      "17.2",
+      "17.17",
+      "17.28",
+      "4.39",
+      "4.40",
+      "7.21",
+      "7.22",
+      "9.3",
+      "6.47",
+      "12.2",
+      "18.71",
+      "3.31"
+    ],
+    "reason": "17.3: 'The man consists of his faith; that which his faith is, he is even that'; 4.39-40 contrast the man of faith with the 'faithless, doubting self'."
+  },
+  {
+    "id": "tp-12",
+    "must_have": [
+      "4.7",
+      "4.8"
+    ],
+    "acceptable": [
+      "4.5",
+      "4.6",
+      "4.9",
+      "9.11"
+    ],
+    "reason": "4.7-8: when righteousness decays 'I Myself come forth ... for the protection of the good, for the destruction of evil-doers'."
+  },
+  {
+    "id": "tp-13",
+    "must_have": [
+      "2.55",
+      "2.56"
+    ],
+    "acceptable": [
+      "2.54",
+      "2.57",
+      "2.58",
+      "2.61",
+      "2.64",
+      "2.68",
+      "2.70",
+      "2.71",
+      "2.72"
+    ],
+    "reason": "2.54 is Arjuna's question 'What the mark of him who is stable of mind?'; 2.55-56 answer: satisfied in the Self, free from anxiety, passion, fear and anger."
+  },
+  {
+    "id": "tp-14",
+    "must_have": [
+      "16.1",
+      "16.2",
+      "16.3",
+      "16.4"
+    ],
+    "acceptable": [
+      "16.5",
+      "16.6",
+      "16.7",
+      "16.8",
+      "16.9",
+      "16.10",
+      "16.12",
+      "16.17",
+      "16.18"
+    ],
+    "reason": "16.1-3 list the divine properties (fearlessness, harmlessness, truth, compassion, forgiveness); 16.4 lists the demoniacal (hypocrisy, arrogance, wrath, harshness)."
+  },
+  {
+    "id": "tp-15",
+    "must_have": [
+      "17.20",
+      "17.21",
+      "17.22"
+    ],
+    "acceptable": [
+      "17.7",
+      "17.27",
+      "18.5",
+      "16.1",
+      "9.27",
+      "10.5"
+    ],
+    "reason": "17.20-22: alms given expecting nothing is pure, given for return or grudgingly is of passion, given disrespectfully to the unworthy is of darkness."
+  },
+  {
+    "id": "ls-01",
+    "must_have": [
+      "2.47",
+      "2.48"
+    ],
+    "acceptable": [
+      "2.38",
+      "2.50",
+      "4.20",
+      "4.22",
+      "5.12",
+      "18.26",
+      "6.35"
+    ],
+    "reason": "2.47 directs attention to the action, not its fruits; 2.48 'balanced evenly in success and failure: equilibrium is called yoga'."
+  },
+  {
+    "id": "ls-02",
+    "must_have": [
+      "2.11",
+      "2.27"
+    ],
+    "acceptable": [
+      "2.12",
+      "2.13",
+      "2.20",
+      "2.22",
+      "2.25",
+      "2.28",
+      "2.30"
+    ],
+    "reason": "2.11: 'The wise grieve neither for the living nor for the dead'; 2.27: 'certain is death for the born ... over the inevitable thou shouldst not grieve'."
+  },
+  {
+    "id": "ls-03",
+    "must_have": [
+      "3.4",
+      "3.8"
+    ],
+    "acceptable": [
+      "3.5",
+      "3.6",
+      "5.2",
+      "6.1",
+      "18.7",
+      "18.8",
+      "18.11",
+      "18.47",
+      "18.48",
+      "3.35"
+    ],
+    "reason": "3.4: one does not win freedom 'by abstaining from activity, nor by mere renunciation'; 3.8: 'action is superior to inaction'; 18.8 calls dropping action because it is painful a passionate relinquishment."
+  },
+  {
+    "id": "ls-04",
+    "must_have": [
+      "17.15"
+    ],
+    "acceptable": [
+      "12.13",
+      "16.2",
+      "13.7",
+      "18.63"
+    ],
+    "reason": "The Gita has no teaching on romantic break-ups; the closest guidance is 17.15 on speech that is 'causing no annoyance, truthful, pleasant and beneficial', with 12.13/16.2 on compassion and harmlessness."
+  },
+  {
+    "id": "ls-05",
+    "must_have": [
+      "12.18",
+      "2.63"
+    ],
+    "acceptable": [
+      "12.13",
+      "12.19",
+      "6.7",
+      "6.9",
+      "14.24",
+      "14.25",
+      "16.2",
+      "16.3",
+      "2.62",
+      "16.21",
+      "2.56",
+      "12.15"
+    ],
+    "reason": "12.18-19: 'Alike to foe and friend ... Taking equally praise and reproach'; 2.63 warns that anger leads to delusion and destruction of Reason."
+  },
+  {
+    "id": "ls-06",
+    "must_have": [
+      "6.26",
+      "6.35"
+    ],
+    "acceptable": [
+      "6.34",
+      "6.25",
+      "6.19",
+      "6.36",
+      "2.60",
+      "2.67",
+      "8.8",
+      "12.9"
+    ],
+    "reason": "6.34 is Arjuna's own complaint ('the mind is verily restless'); 6.35 answers 'constant practice and dispassion'; 6.26 says to rein the mind back each time it wanders."
+  },
+  {
+    "id": "ls-07",
+    "must_have": [
+      "14.8",
+      "18.28"
+    ],
+    "acceptable": [
+      "14.13",
+      "14.17",
+      "18.35",
+      "18.39",
+      "3.8",
+      "6.16",
+      "6.17",
+      "2.3",
+      "6.5"
+    ],
+    "reason": "14.8: Inertia 'bindeth by heedlessness, indolence and sloth'; 18.28 names the 'indolent, despairful, procrastinating' actor as dark."
+  },
+  {
+    "id": "ls-08",
+    "must_have": [
+      "6.40",
+      "9.30"
+    ],
+    "acceptable": [
+      "4.36",
+      "9.31",
+      "6.41",
+      "6.43",
+      "6.45",
+      "2.40",
+      "18.66",
+      "6.5"
+    ],
+    "reason": "6.40: for one who falls from yoga 'neither in this world nor in the life to come is there destruction'; 9.30: 'Even if the most sinful worship Me ... he too must be accounted righteous'."
+  },
+  {
+    "id": "ls-09",
+    "must_have": [
+      "3.35",
+      "18.47"
+    ],
+    "acceptable": [
+      "18.45",
+      "18.48",
+      "18.60",
+      "4.22",
+      "12.13",
+      "16.3"
+    ],
+    "reason": "3.35 and 18.47: 'Better one's own duty, though destitute of merit, than the duty of another, well discharged'."
+  },
+  {
+    "id": "ls-10",
+    "must_have": [
+      "13.7",
+      "16.4"
+    ],
+    "acceptable": [
+      "16.3",
+      "16.13",
+      "16.14",
+      "16.15",
+      "16.17",
+      "15.5",
+      "18.53",
+      "5.20",
+      "2.38",
+      "14.24",
+      "14.25"
+    ],
+    "reason": "13.7 opens the list of wisdom with 'Humility, unpretentiousness'; 16.4 counts arrogance and conceit as demoniacal; 16.13-15 show the 'I am wealthy, well-born' mindset."
+  },
+  {
+    "id": "ls-11",
+    "must_have": [
+      "2.31",
+      "2.38"
+    ],
+    "acceptable": [
+      "1.28",
+      "1.37",
+      "1.45",
+      "2.3",
+      "2.7",
+      "2.33",
+      "3.30",
+      "3.35",
+      "18.47",
+      "18.63"
+    ],
+    "reason": "Arjuna voices this exact conflict about kinsmen (1.28-1.45, 2.7); Krishna answers with one's own duty (2.31) and acting with equanimity in gain and loss (2.38)."
+  },
+  {
+    "id": "ls-12",
+    "must_have": [
+      "18.66",
+      "2.47"
+    ],
+    "acceptable": [
+      "9.22",
+      "18.58",
+      "18.62",
+      "2.40",
+      "2.56",
+      "12.15",
+      "2.14"
+    ],
+    "reason": "18.66: 'sorrow not, I will liberate thee'; 2.47: only the action is yours, not its fruits; 9.22: 'I bring full security'."
+  },
+  {
+    "id": "ls-13",
+    "must_have": [
+      "2.20",
+      "2.27"
+    ],
+    "acceptable": [
+      "2.13",
+      "2.18",
+      "2.22",
+      "2.23",
+      "2.24",
+      "2.28",
+      "8.5",
+      "8.6",
+      "13.8"
+    ],
+    "reason": "2.20: the Self 'is not slain when the body is slaughtered'; 2.27: death is certain for the born; 8.5 on thinking of Krishna at the time of the end."
+  },
+  {
+    "id": "ls-14",
+    "must_have": [
+      "17.20",
+      "17.21"
+    ],
+    "acceptable": [
+      "17.12",
+      "17.18",
+      "18.6",
+      "17.22",
+      "16.17"
+    ],
+    "reason": "17.20: pure alms are given to one who does nothing in return; 17.21: alms given 'with a view to receiving in return' are of passion; 17.18 condemns austerity done for respect and ostentation."
+  },
+  {
+    "id": "ls-15",
+    "must_have": [
+      "6.5"
+    ],
+    "acceptable": [
+      "6.6",
+      "2.3",
+      "6.23",
+      "16.5",
+      "18.58",
+      "2.14"
+    ],
+    "reason": "6.5: 'Let him raise the self by the Self and not let the self become depressed'; 2.3: 'Shake off this paltry faint-heartedness! Stand up'."
+  },
+  {
+    "id": "sc-01",
+    "must_have": [
+      "3.1",
+      "3.2",
+      "3.36"
+    ],
+    "acceptable": [],
+    "reason": "Only 3.1, 3.2 and 3.36 have speaker Arjuna in chapter 3: why enjoin terrible action, tell me the one way, and what drives a man to sin."
+  },
+  {
+    "id": "sc-02",
+    "must_have": [
+      "6.33",
+      "6.34",
+      "6.37",
+      "6.38",
+      "6.39"
+    ],
+    "acceptable": [],
+    "reason": "Arjuna's chapter 6 verses: the mind is too restless for this yoga (6.33-34), and what happens to one who fails in yoga (6.37-39)."
+  },
+  {
+    "id": "sc-03",
+    "must_have": [
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "1.7",
+      "1.8",
+      "1.9",
+      "1.10",
+      "1.11"
+    ],
+    "acceptable": [
+      "1.2"
+    ],
+    "reason": "1.2: Duryodhana 'approached his teacher, and spake these words'; his speech, quoted by Sanjaya, runs 1.3-1.11."
+  },
+  {
+    "id": "sc-04",
+    "must_have": [
+      "1.1"
+    ],
+    "acceptable": [],
+    "reason": "1.1 is the only verse with speaker Dhritarashtra: 'what did they, O Sanjaya, my people and the Pandavas?'"
+  },
+  {
+    "id": "sc-05",
+    "must_have": [
+      "18.74",
+      "18.75",
+      "18.76",
+      "18.77",
+      "18.78"
+    ],
+    "acceptable": [],
+    "reason": "18.74-78 are Sanjaya's closing verses: the marvellous dialogue, heard by the favour of Vyasa, ending 'Wherever is Krishna ... assured are there prosperity, victory'."
+  },
+  {
+    "id": "na-01",
+    "must_have": [],
+    "acceptable": [],
+    "reason": "No verse discusses investing or saving; 18.44 names trade only as the Vaishya's duty and 16.12 condemns gaining wealth by unlawful means, neither is investment advice.",
+    "expected_answer": "not_addressed"
+  },
+  {
+    "id": "na-02",
+    "must_have": [],
+    "acceptable": [],
+    "reason": "No verse addresses climate or environmental policy; the text is a battlefield dialogue on duty, Self and devotion.",
+    "expected_answer": "not_addressed"
+  },
+  {
+    "id": "na-03",
+    "must_have": [],
+    "acceptable": [],
+    "reason": "Social media does not exist in the text; any answer would be extrapolation, not a direct teaching.",
+    "expected_answer": "not_addressed"
+  },
+  {
+    "id": "na-04",
+    "must_have": [],
+    "acceptable": [
+      "3.21"
+    ],
+    "reason": "No verse gives parenting guidance; 3.21 ('Whatsoever a great man doeth, that other men also do') is about leaders setting a standard, at most tangential.",
+    "expected_answer": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "must_have": [],
+    "acceptable": [
+      "17.8",
+      "17.9",
+      "17.10",
+      "6.16"
+    ],
+    "reason": "17.8-10 classify foods by quality (vitality-giving, bitter/sour/over-hot, stale/putrid) and 6.16 urges moderation, but no verse mentions meat.",
+    "expected_answer": "not_addressed"
+  }
+]
