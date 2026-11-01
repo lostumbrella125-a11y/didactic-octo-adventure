@@ -8,7 +8,7 @@ Contract: [`docs/CONTRACT.md`](docs/CONTRACT.md) (1.1). Date: 2026-11-01.
 | | |
 |---|---|
 | Independent review | 2 rounds. Round 1: 76 PASS, 1 FAIL, 4 unverifiable, 4 pending. The FAIL (a missing API key used up a user's daily question) was fixed in `db94885`. Round 2 at `db94885`: **77 PASS, 0 FAIL, 4 FAIL-UNVERIFIABLE**, and 3 pending items that this file and the PR complete. |
-| Python tests | `python3 -m pytest -q`: 503 passed (4 live tests deselected) · `PYTHONPATH=src:server python3 -m pytest server/tests -q`: 66 passed · `android/mock-server`: 20 passed |
+| Python tests | `python3 -m pytest -q`: 520 passed (4 live tests deselected; includes 17 new tests in `tests/eval_ml/test_ml_sanskrit_still_flagged.py` showing that real Sanskrit in Devanagari and IAST, from all 700 verses, is still flagged in Hindi/Marathi answers) · `PYTHONPATH=src:server python3 -m pytest server/tests -q`: 66 passed · `android/mock-server`: 20 passed |
 | Lint / types | ruff clean on every file this work added or changed; mypy clean for `src/pipeline` and `server/gita_server` |
 | Android | `./gradlew assembleDebug lintDebug testDebugUnitTest bundleRelease`: BUILD SUCCESSFUL; 115 unit tests (72 of them screenshots); signed AAB verifies (`jar verified`) |
 | Deployment | `deploy/test/verify.sh --real`: 31 passed, 0 failed (reviewer, fresh build of `db94885`) |
@@ -91,6 +91,14 @@ not counted in the pass bar.
    `e2e/run_e2e.py` against a server with `GITA_AGENT_BACKEND=api`, then rerun the evals (commands in
    `eval/multilingual/README.md`). Check that the stream events and `fallbacks` / `tool_choice: none`
    are accepted, and that `usage.cache_read_input_tokens` > 0 from the second request on.
+   **Attempted 2026-11-01 (follow-up session): still not run.** The session that was meant to run it
+   had no `ANTHROPIC_API_KEY` in its environment, and `api.anthropic.com` bypasses the proxy, so no key
+   was injected there either. `GITA_AGENT_BACKEND=api python3 -m pytest -m live tests/pipeline/test_live.py -s`
+   gave 4 failed: each request ended in `service_unavailable` with 0 model calls, logged as
+   `TypeError: Could not resolve authentication method`. The SDK E2E, the Docker real-pipeline E2E, both
+   SDK evals, the cache-hit check and the CLI vs SDK comparison table are therefore still open. No SDK
+   numbers are reported anywhere in this file. A key set in the environment settings reaches only
+   sessions started after it was added.
 2. **No real-model answers through the Docker stack (FAIL-UNVERIFIABLE).** The Docker image runs only the `api` backend.
    Here it was verified with the fake pipeline: E2E 12/12, `verify.sh --real` 31/31. Without a key the
    stack returns a clean `503 service_unavailable`. With a key: `./deploy/local-up.sh`, then
@@ -104,9 +112,12 @@ not counted in the pass bar.
 5. **Translations need native-speaker review**: app UI strings (9 languages), the translated answer headings and
    redaction note (`src/pipeline/languages.py`), and the eval question translations. All were written
    by the model. No verse text was translated.
-6. **Data issue reported by the agent, not fixed.** Verse 3.20 translation reads "welfare of he world".
-   This was reported through `report_data_issue` (also in r3). Per the rules it was not corrected from
-   memory; it needs checking against the Besant source.
+6. **Verse 3.20 "he world": fixed from the source (2026-11-01).** The Besant snapshot listed in SOURCES.md
+   (`sources/raw/besant/discourse_03.json`) carries Wikisource's proofreader note `[sic] 'the'` on the printed
+   "he". Internet Archive's OCR of the same scan reads "be world", so the print has a damaged letter.
+   Corrected to "welfare of the world" as a `print_misprint_sic` entry in `data/corrections.json`. Rebuilt
+   with `scripts/build.py` plus `python -m gita_search.index`; `scripts/validate.py` passes. Logged in
+   `data/FIXES.md`. The other English [sic] notes were not reviewed.
 7. **Smaller known limits:**
    - In a range placeholder `{{verse:A-B}}` only the last card carries the meaning line (CONTRACT §6).
    - The conversation list shows the first 50 (no "load more" in the app yet).

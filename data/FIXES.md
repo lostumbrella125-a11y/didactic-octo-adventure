@@ -219,10 +219,19 @@ reported verses (and the 27 others above).
 
 (16.9, unresolved after the first audit, is fixed above.)
 
-**Open report from the agent (eval run r3, `eval/results/run-2026-11-01-r3/issues.jsonl`):** 3.20 translation
-reads "welfare of he world". The 1922 print has "he"; Wikisource marks it [sic] with the suggestion "the". Not
-changed in this pass, which covered the Devanagari [sic] notes only; the English [sic] notes (14, most of them
-punctuation or Besant's spellings) need their own review.
+### English: verse 3.20 (fixed, third pass, November 2026)
+
+Reported by the agent in eval run r3 (`eval/results/run-2026-11-01-r3/issues.jsonl`): the 3.20
+translation read "welfare of he world". Checked against the Besant source listed in SOURCES.md:
+
+| Verse | Field | Before | After | Evidence |
+|---|---|---|---|---|
+| 3.20 | translation | `welfare of he world` | `welfare of the world` | Wikisource's proofreaders mark the printed "he" as [sic] with the intended reading "the" (tooltip in `sources/raw/besant/discourse_03.json`, verse 20). The print has a damaged letter here: Internet Archive's OCR of the same scan (print page 53, djvu page 63) reads "be world" (`sources/raw/ia/bhagavadgitaorlo00besa_djvu.txt`, line 1547). Neither word fits the sentence; Besant's same phrase in 3.25 is "the welfare of the world". |
+
+Applied as a `print_misprint_sic` correction in `data/corrections.json`. Rebuilt with
+`scripts/build.py` and `python -m gita_search.index`, and `scripts/validate.py` passes. The other
+English [sic] notes (mostly punctuation, verse numbers or Besant's own spellings) are still
+unreviewed and unchanged; this pass reviewed 3.20 only.
 
 ## Differences kept: same words, different spelling (14)
 
