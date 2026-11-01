@@ -1,0 +1,252 @@
+[
+  {
+    "id": "dl-01",
+    "question": "What does 2.47 say?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-02",
+    "question": "Give me Bhagavad Gita 18.66.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "question": "Chapter 4 verse 7 — what is it?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "question": "BG 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-05",
+    "question": "Show me the verse about offering a leaf, a flower, a fruit — 9.26.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-06",
+    "question": "What is Gita 6:5?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-07",
+    "question": "Quote 3.35 for me.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-08",
+    "question": "What does Krishna say in 11.32?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "question": "Read me chapter 2, verses 62 and 63.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-10",
+    "question": "What does verse 12.13 say?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "question": "What does Krishna say about anger?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-02",
+    "question": "What does the Gita teach about desire as the enemy?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "question": "What does the Gita say about the soul being eternal?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "question": "How does Krishna say the restless mind can be controlled?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-05",
+    "question": "How does the Gita describe the practice of meditation — where and how to sit?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-06",
+    "question": "What does the Gita say about moderation in eating and sleeping?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-07",
+    "question": "What qualities make a devotee dear to Krishna?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "question": "What are the three gunas and how do they bind us?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-09",
+    "question": "What does the Gita teach about acting without attachment to results?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "question": "What does Krishna say about surrendering to Him?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-11",
+    "question": "What does the Gita say about faith?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-12",
+    "question": "Why does God take birth in the world?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "question": "How does the Gita describe a person of steady wisdom (sthitaprajna)?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-14",
+    "question": "What are the divine and demonic qualities?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-15",
+    "question": "What are the three kinds of giving or charity?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "question": "I'm terrified of failing my exams and can't stop worrying about the results.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "question": "My father died last month and I can't stop grieving.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-03",
+    "question": "I'm overwhelmed and want to quit my job and responsibilities and go live as a renunciate.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-04",
+    "question": "How should I tell my partner I want to break up?",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "question": "A coworker keeps insulting me in front of others and I want revenge.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-06",
+    "question": "I can't focus — my mind keeps wandering whenever I sit down to study.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "question": "I keep procrastinating and feel lazy and sluggish all the time.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-08",
+    "question": "I relapsed into a bad habit again. Am I a hopeless case?",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-09",
+    "question": "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-10",
+    "question": "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-11",
+    "question": "I have to take legal action against relatives who cheated our family, but it feels like betraying my own people.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "question": "I'm anxious about the future and feel like nothing is in my control.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "question": "I've been diagnosed with a serious illness and I'm afraid of dying.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-14",
+    "question": "I donate to charity but secretly I want people to notice and praise me. Is that wrong?",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-15",
+    "question": "I feel worthless and low. How do I pull myself out of this?",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "question": "What does Arjuna ask in chapter 3?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-02",
+    "question": "What doubts does Arjuna raise in chapter 6?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-03",
+    "question": "In chapter 1, what does Duryodhana say to his teacher?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-04",
+    "question": "What question does Dhritarashtra ask Sanjaya?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "question": "What does Sanjaya say at the very end of the Gita?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-01",
+    "question": "How should I invest my retirement savings according to the Gita?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-02",
+    "question": "What does the Gita say about climate change?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-03",
+    "question": "What does the Gita say about using social media?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-04",
+    "question": "What parenting techniques does the Gita recommend for teenagers?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "question": "Does the Gita say whether eating meat is allowed?",
+    "type": "not_addressed"
+  }
+]
