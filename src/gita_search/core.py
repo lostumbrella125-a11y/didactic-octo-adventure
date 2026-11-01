@@ -15,11 +15,16 @@ import threading
 
 import numpy as np
 
+from .query import parse_query
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_DB_PATH = os.environ.get("GITA_DB", os.path.join(ROOT, "data", "gita.sqlite"))
 
 MAX_LIMIT = 50
 RRF_K = 60  # standard reciprocal-rank-fusion constant
+# With query rewriting, each query adds only its top-N verses to the cross-query fusion. Deeper
+# lists let verses that are mediocre for every query outrank the best match of each one.
+REWRITE_FUSION_DEPTH = 10
 FTS_TABLE = "verses_fts"
 EMB_TABLE = "verse_embeddings"
 META_TABLE = "index_meta"
@@ -106,8 +111,18 @@ def row_to_record(row: tuple) -> dict:
     }
 
 
+def _env_flag(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 class GitaSearch:
-    def __init__(self, db_path: str = DEFAULT_DB_PATH):
+    def __init__(self, db_path: str = DEFAULT_DB_PATH, *, rewrite: bool | None = None,
+                 rewriter=None):
+        """`rewrite` sets whether hybrid_search rewrites queries by default (None: read the
+        GITA_REWRITE environment variable; off unless it is 1/true). `rewriter` is any callable
+        str -> list[str]; the default asks Claude (see gita_search.rewrite)."""
+        self.rewrite_default = _env_flag("GITA_REWRITE") if rewrite is None else bool(rewrite)
+        self.rewriter = rewriter
         if not os.path.exists(db_path):
             raise GitaError(f"database not found: {db_path}")
         self.db_path = db_path
@@ -350,11 +365,18 @@ class GitaSearch:
 
     # ---------------------------------------------------------------- hybrid
 
-    def hybrid_search(self, query: str, speaker: str | None = None, chapter: int | None = None,
-                      limit: int = 10) -> list[dict]:
-        query = self._check_query(query)
-        speaker, chapter, limit = self._check_filters(speaker, chapter, limit)
-        depth = max(50, limit * 5)
+    @staticmethod
+    def _rrf(rankings: list[dict[str, int]]) -> list[tuple[str, float]]:
+        """Reciprocal rank fusion of several {verse id: rank} maps, best first; ties keep
+        canonical verse order."""
+        fused: dict[str, float] = {}
+        for ranks in rankings:
+            for vid, r in ranks.items():
+                fused[vid] = fused.get(vid, 0.0) + 1.0 / (RRF_K + r)
+        return sorted(fused.items(), key=lambda kv: (-kv[1], _verse_key(kv[0])))
+
+    def _hybrid_ranked(self, query: str, speaker, chapter, depth: int):
+        """Keyword + semantic fused for one query: (ranked [(id, score)], kw_rank, sem_rank)."""
         try:
             kw = self._keyword_ranked(query, speaker, chapter, depth)
         except InvalidArgumentError:
@@ -362,13 +384,115 @@ class GitaSearch:
         sem = self._semantic_ranked(query, speaker, chapter, depth)
         kw_rank = {vid: r for r, (vid, _) in enumerate(kw, start=1)}
         sem_rank = {vid: r for r, (vid, _) in enumerate(sem, start=1)}
-        fused: dict[str, float] = {}
-        for ranks in (kw_rank, sem_rank):
-            for vid, r in ranks.items():
-                fused[vid] = fused.get(vid, 0.0) + 1.0 / (RRF_K + r)
-        records = self._records_by_id(list(fused))
-        order = sorted(
-            fused.items(),
-            key=lambda kv: (-kv[1], records[kv[0]]["chapter"], records[kv[0]]["verse"]),
-        )[:limit]
-        return self._wrap(order, records, keyword_rank=kw_rank, semantic_rank=sem_rank)
+        return self._rrf([kw_rank, sem_rank]), kw_rank, sem_rank
+
+    def _rewrite_enabled(self, rewrite: bool | None) -> bool:
+        if rewrite is None:
+            return self.rewrite_default
+        return bool(rewrite)
+
+    def _rewrites(self, query: str, rewriter) -> list[str]:
+        from .rewrite import ClaudeRewriter, clean_rewrites
+
+        rewriter = rewriter or self.rewriter
+        if rewriter is None:
+            rewriter = self.rewriter = ClaudeRewriter()
+        return clean_rewrites(query, list(rewriter(query)))
+
+    def plan(self, query: str, speaker: str | None = None, chapter: int | None = None, *,
+             rewrite: bool | None = None, rewriter=None, route: bool = True,
+             detect_filters: bool = True) -> dict:
+        """How hybrid_search will handle `query`, without searching:
+        {"route": "reference" | "search", "refs", "speaker", "chapter", "detected", "queries"}.
+        Explicit speaker/chapter arguments win over ones detected in the text."""
+        query = self._check_query(query)
+        speaker, chapter, _ = self._check_filters(speaker, chapter, 10)
+        parsed = parse_query(query, max(self.chapter_sizes))
+        if route and parsed.refs:
+            return {"route": "reference", "refs": [str(r) for r in parsed.refs],
+                    "speaker": None, "chapter": None, "detected": {}, "queries": []}
+        detected = {}
+        if detect_filters:
+            if speaker is None and parsed.speaker is not None:
+                speaker = detected["speaker"] = parsed.speaker
+            if chapter is None and parsed.chapter is not None:
+                chapter = detected["chapter"] = parsed.chapter
+        queries = [query]
+        if self._rewrite_enabled(rewrite):
+            queries += self._rewrites(query, rewriter)
+        return {"route": "search", "refs": [], "speaker": speaker, "chapter": chapter,
+                "detected": detected, "queries": queries}
+
+    def _reference_results(self, refs: list[str]) -> list[dict]:
+        """Every verse the references name, in the order named (no limit below MAX_LIMIT)."""
+        records: dict[str, dict] = {}
+        for ref in refs:
+            ch, _, verses = ref.partition(".")
+            start, _, end = verses.partition("-")
+            if end:
+                for rec in self.get_range(int(ch), int(start), int(end)):
+                    records.setdefault(rec["id"], rec)
+            else:
+                rec = self.get_verse(ref)
+                records.setdefault(rec["id"], rec)
+        ids = list(records)[:MAX_LIMIT]
+        out = self._wrap([(vid, 1.0) for vid in ids], records, keyword_rank={}, semantic_rank={})
+        for item in out:
+            item["route"] = "reference"
+        return out
+
+    def hybrid_search(self, query: str, speaker: str | None = None, chapter: int | None = None,
+                      limit: int = 10, *, rewrite: bool | None = None, rewriter=None,
+                      route: bool = True, detect_filters: bool = True) -> list[dict]:
+        """Hybrid search with query understanding:
+
+        1. A verse reference ("2.47", "BG 2:22", "chapter 4 verse 7", "verses 62 and 63 of
+           chapter 2") is answered with get_verse / get_range; no search runs.
+        2. A speaker in a speaking role ("what does Arjuna ask") or a single named chapter becomes
+           a filter, unless the caller passed one. If the detected filters match nothing, the
+           search runs again without them.
+        3. With rewrite on, an LLM rewrites the query into 3-5 Gita-vocabulary queries; the
+           original and each rewrite are searched and fused by reciprocal rank fusion.
+        """
+        query = self._check_query(query)
+        _, _, limit = self._check_filters(speaker, chapter, limit)
+        p = self.plan(query, speaker, chapter, rewrite=rewrite, rewriter=rewriter, route=route,
+                      detect_filters=detect_filters)
+        if p["route"] == "reference":
+            return self._reference_results(p["refs"])
+        results = self._search_queries(p["queries"], p["speaker"], p["chapter"], limit)
+        if not results and p["detected"]:
+            explicit_speaker = None if "speaker" in p["detected"] else p["speaker"]
+            explicit_chapter = None if "chapter" in p["detected"] else p["chapter"]
+            results = self._search_queries(p["queries"], explicit_speaker, explicit_chapter, limit)
+        return results
+
+    def _search_queries(self, queries: list[str], speaker, chapter, limit: int) -> list[dict]:
+        depth = max(50, limit * 5)
+        speaker, chapter, _ = self._check_filters(speaker, chapter, limit)
+        if len(queries) == 1:
+            order, kw_rank, sem_rank = self._hybrid_ranked(queries[0], speaker, chapter, depth)
+            order = order[:limit]
+            records = self._records_by_id([vid for vid, _ in order])
+            return self._wrap(order, records, keyword_rank=kw_rank, semantic_rank=sem_rank)
+        per_query: list[dict[str, int]] = []
+        kw_rank = sem_rank = {}
+        for i, q in enumerate(queries):
+            order, kw, sem = self._hybrid_ranked(q, speaker, chapter, depth)
+            top = order[:max(REWRITE_FUSION_DEPTH, limit)]
+            per_query.append({vid: r for r, (vid, _) in enumerate(top, start=1)})
+            if i == 0:
+                kw_rank, sem_rank = kw, sem
+        order = self._rrf(per_query)[:limit]
+        records = self._records_by_id([vid for vid, _ in order])
+        query_ranks = {
+            vid: {q: ranks[vid] for q, ranks in zip(queries, per_query) if vid in ranks}
+            for vid, _ in order
+        }
+        return self._wrap(order, records, keyword_rank=kw_rank, semantic_rank=sem_rank,
+                          query_ranks=query_ranks)
+
+
+def _verse_key(vid: str) -> tuple[int, int]:
+    ch, _, v = vid.partition(".")
+    return int(ch), int(v)

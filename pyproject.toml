@@ -3,7 +3,7 @@ name = "gita-search"
 version = "0.1.0"
 description = "Keyword, semantic and hybrid search tools (and an MCP server) over data/gita.sqlite"
 requires-python = ">=3.10"
-dependencies = ["mcp>=2.3,<3", "fastembed>=0.9,<1", "numpy>=1.26"]
+dependencies = ["mcp>=2.3,<3", "fastembed>=0.9,<1", "numpy>=1.26", "anthropic>=2.3,<3"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]

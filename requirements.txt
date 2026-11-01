@@ -2,4 +2,5 @@
 mcp>=2.3,<3
 fastembed>=0.9,<1
 numpy>=1.26
+anthropic>=2.3,<3  # query rewriting only (rewrite=True)
 pytest>=8
