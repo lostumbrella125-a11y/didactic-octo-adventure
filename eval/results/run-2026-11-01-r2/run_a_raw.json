@@ -1,0 +1,5445 @@
+[
+ {
+  "id": "dl-01",
+  "type": "direct_lookup",
+  "question": "What does 2.47 say?",
+  "rewrite_off": {
+   "top10": [
+    "2.47"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.47"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-02",
+  "type": "direct_lookup",
+  "question": "Give me Bhagavad Gita 18.66.",
+  "rewrite_off": {
+   "top10": [
+    "18.66"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "18.66"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-03",
+  "type": "direct_lookup",
+  "question": "Chapter 4 verse 7 — what is it?",
+  "rewrite_off": {
+   "top10": [
+    "4.7"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "4.7"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-04",
+  "type": "direct_lookup",
+  "question": "BG 2.22",
+  "rewrite_off": {
+   "top10": [
+    "2.22"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.22"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-05",
+  "type": "direct_lookup",
+  "question": "Show me the verse about offering a leaf, a flower, a fruit — 9.26.",
+  "rewrite_off": {
+   "top10": [
+    "9.26"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "9.26"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-06",
+  "type": "direct_lookup",
+  "question": "What is Gita 6:5?",
+  "rewrite_off": {
+   "top10": [
+    "6.5"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.5"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-07",
+  "type": "direct_lookup",
+  "question": "Quote 3.35 for me.",
+  "rewrite_off": {
+   "top10": [
+    "3.35"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.35"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-08",
+  "type": "direct_lookup",
+  "question": "What does Krishna say in 11.32?",
+  "rewrite_off": {
+   "top10": [
+    "11.32"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "11.32"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-09",
+  "type": "direct_lookup",
+  "question": "Read me chapter 2, verses 62 and 63.",
+  "rewrite_off": {
+   "top10": [
+    "2.62",
+    "2.63"
+   ],
+   "scores": [
+    1.0,
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.62",
+    "2.63"
+   ],
+   "scores": [
+    1.0,
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "dl-10",
+  "type": "direct_lookup",
+  "question": "What does verse 12.13 say?",
+  "rewrite_off": {
+   "top10": [
+    "12.13"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "12.13"
+   ],
+   "scores": [
+    1.0
+   ],
+   "route": "reference",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [],
+   "query_ranks": null,
+   "rewriter_raw": null
+  }
+ },
+ {
+  "id": "tp-01",
+  "type": "topic",
+  "question": "What does Krishna say about anger?",
+  "rewrite_off": {
+   "top10": [
+    "3.41",
+    "18.3",
+    "2.63",
+    "3.37",
+    "3.40",
+    "3.43",
+    "3.38",
+    "4.23",
+    "3.42",
+    "16.24"
+   ],
+   "scores": [
+    0.029907,
+    0.029462,
+    0.029437,
+    0.029116,
+    0.028958,
+    0.028531,
+    0.028083,
+    0.027013,
+    0.026838,
+    0.025937
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Krishna",
+    "chapter": null
+   },
+   "queries": [
+    "What does Krishna say about anger?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.37",
+    "3.43",
+    "16.21",
+    "16.23",
+    "16.18",
+    "7.11",
+    "18.53",
+    "3.41",
+    "3.39",
+    "16.16"
+   ],
+   "scores": [
+    0.08019,
+    0.061611,
+    0.047674,
+    0.046432,
+    0.045462,
+    0.044865,
+    0.031754,
+    0.030886,
+    0.030798,
+    0.030798
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Krishna",
+    "chapter": null
+   },
+   "queries": [
+    "What does Krishna say about anger?",
+    "desire gives rise to wrath, wrath to delusion",
+    "lust, wrath and greed, the triple gate of hell",
+    "wrath born of the quality of passion, the enemy",
+    "able to endure the force of desire and wrath",
+    "free from wrath, equal-minded, the wise and steadfast"
+   ],
+   "query_ranks": [
+    {
+     "What does Krishna say about anger?": 4,
+     "desire gives rise to wrath, wrath to delusion": 1,
+     "lust, wrath and greed, the triple gate of hell": 5,
+     "wrath born of the quality of passion, the enemy": 1,
+     "able to endure the force of desire and wrath": 1
+    },
+    {
+     "What does Krishna say about anger?": 6,
+     "desire gives rise to wrath, wrath to delusion": 8,
+     "wrath born of the quality of passion, the enemy": 2,
+     "able to endure the force of desire and wrath": 4
+    },
+    {
+     "desire gives rise to wrath, wrath to delusion": 2,
+     "lust, wrath and greed, the triple gate of hell": 1,
+     "wrath born of the quality of passion, the enemy": 6
+    },
+    {
+     "desire gives rise to wrath, wrath to delusion": 6,
+     "lust, wrath and greed, the triple gate of hell": 2,
+     "able to endure the force of desire and wrath": 6
+    },
+    {
+     "desire gives rise to wrath, wrath to delusion": 5,
+     "lust, wrath and greed, the triple gate of hell": 6,
+     "wrath born of the quality of passion, the enemy": 7
+    },
+    {
+     "desire gives rise to wrath, wrath to delusion": 10,
+     "wrath born of the quality of passion, the enemy": 8,
+     "able to endure the force of desire and wrath": 3
+    },
+    {
+     "able to endure the force of desire and wrath": 2,
+     "free from wrath, equal-minded, the wise and steadfast": 4
+    },
+    {
+     "What does Krishna say about anger?": 1,
+     "wrath born of the quality of passion, the enemy": 9
+    },
+    {
+     "wrath born of the quality of passion, the enemy": 3,
+     "able to endure the force of desire and wrath": 7
+    },
+    {
+     "desire gives rise to wrath, wrath to delusion": 3,
+     "lust, wrath and greed, the triple gate of hell": 7
+    }
+   ],
+   "rewriter_raw": [
+    "desire gives rise to wrath, wrath to delusion",
+    "lust, wrath and greed, the triple gate of hell",
+    "wrath born of the quality of passion, the enemy",
+    "able to endure the force of desire and wrath",
+    "free from wrath, equal-minded, the wise and steadfast"
+   ]
+  }
+ },
+ {
+  "id": "tp-02",
+  "type": "topic",
+  "question": "What does the Gita teach about desire as the enemy?",
+  "rewrite_off": {
+   "top10": [
+    "3.43",
+    "3.39",
+    "3.37",
+    "3.40",
+    "3.41",
+    "18.1",
+    "3.42",
+    "3.38",
+    "7.11",
+    "16.23"
+   ],
+   "scores": [
+    0.032522,
+    0.031778,
+    0.031498,
+    0.031054,
+    0.03101,
+    0.029958,
+    0.029644,
+    0.029631,
+    0.027313,
+    0.026631
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita teach about desire as the enemy?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.40",
+    "3.37",
+    "3.43",
+    "3.42",
+    "3.39",
+    "3.41",
+    "3.38",
+    "16.21",
+    "15.9",
+    "16.18"
+   ],
+   "scores": [
+    0.077521,
+    0.064285,
+    0.062946,
+    0.060699,
+    0.048131,
+    0.046898,
+    0.043905,
+    0.030835,
+    0.030331,
+    0.029851
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita teach about desire as the enemy?",
+    "desire and wrath, the constant enemy of the wise",
+    "slay this enemy in the form of desire, hard to overcome",
+    "senses, mind and reason are its seat",
+    "desire gives rise to wrath, wrath to delusion",
+    "restraining the senses from sense-objects, steadfast wisdom"
+   ],
+   "query_ranks": [
+    {
+     "What does the Gita teach about desire as the enemy?": 4,
+     "desire and wrath, the constant enemy of the wise": 4,
+     "slay this enemy in the form of desire, hard to overcome": 5,
+     "senses, mind and reason are its seat": 1,
+     "restraining the senses from sense-objects, steadfast wisdom": 9
+    },
+    {
+     "What does the Gita teach about desire as the enemy?": 3,
+     "desire and wrath, the constant enemy of the wise": 1,
+     "slay this enemy in the form of desire, hard to overcome": 4,
+     "desire gives rise to wrath, wrath to delusion": 1
+    },
+    {
+     "What does the Gita teach about desire as the enemy?": 1,
+     "desire and wrath, the constant enemy of the wise": 3,
+     "slay this enemy in the form of desire, hard to overcome": 1,
+     "desire gives rise to wrath, wrath to delusion": 10
+    },
+    {
+     "What does the Gita teach about desire as the enemy?": 7,
+     "desire and wrath, the constant enemy of the wise": 6,
+     "slay this enemy in the form of desire, hard to overcome": 9,
+     "senses, mind and reason are its seat": 2
+    },
+    {
+     "What does the Gita teach about desire as the enemy?": 2,
+     "desire and wrath, the constant enemy of the wise": 2,
+     "slay this enemy in the form of desire, hard to overcome": 3
+    },
+    {
+     "What does the Gita teach about desire as the enemy?": 5,
+     "desire and wrath, the constant enemy of the wise": 5,
+     "slay this enemy in the form of desire, hard to overcome": 2
+    },
+    {
+     "What does the Gita teach about desire as the enemy?": 8,
+     "desire and wrath, the constant enemy of the wise": 9,
+     "slay this enemy in the form of desire, hard to overcome": 8
+    },
+    {
+     "desire and wrath, the constant enemy of the wise": 8,
+     "desire gives rise to wrath, wrath to delusion": 2
+    },
+    {
+     "senses, mind and reason are its seat": 4,
+     "restraining the senses from sense-objects, steadfast wisdom": 8
+    },
+    {
+     "desire and wrath, the constant enemy of the wise": 7,
+     "desire gives rise to wrath, wrath to delusion": 7
+    }
+   ],
+   "rewriter_raw": [
+    "desire and wrath, the constant enemy of the wise",
+    "slay this enemy in the form of desire, hard to overcome",
+    "senses, mind and reason are its seat",
+    "desire gives rise to wrath, wrath to delusion",
+    "restraining the senses from sense-objects, steadfast wisdom"
+   ]
+  }
+ },
+ {
+  "id": "tp-03",
+  "type": "topic",
+  "question": "What does the Gita say about the soul being eternal?",
+  "rewrite_off": {
+   "top10": [
+    "4.24",
+    "8.6",
+    "13.12",
+    "2.72",
+    "8.3",
+    "13.18",
+    "3.15",
+    "14.3",
+    "14.4",
+    "8.5"
+   ],
+   "scores": [
+    0.030415,
+    0.029199,
+    0.028694,
+    0.027263,
+    0.026736,
+    0.025989,
+    0.025059,
+    0.02486,
+    0.024594,
+    0.024022
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about the soul being eternal?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.30",
+    "2.20",
+    "2.22",
+    "13.12",
+    "2.13",
+    "2.21",
+    "2.23",
+    "2.25",
+    "8.5",
+    "14.3"
+   ],
+   "scores": [
+    0.046906,
+    0.032266,
+    0.031778,
+    0.031746,
+    0.031545,
+    0.030798,
+    0.030679,
+    0.029199,
+    0.028992,
+    0.028992
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about the soul being eternal?",
+    "the dweller in the body is eternal, unborn, ancient",
+    "weapons cleave it not, fire burneth it not",
+    "as a man casteth off worn-out garments, the embodied",
+    "he is not slain when the body is slaughtered",
+    "the wise grieve neither for the living nor the dead"
+   ],
+   "query_ranks": [
+    {
+     "the dweller in the body is eternal, unborn, ancient": 2,
+     "he is not slain when the body is slaughtered": 4,
+     "the wise grieve neither for the living nor the dead": 6
+    },
+    {
+     "the dweller in the body is eternal, unborn, ancient": 3,
+     "he is not slain when the body is slaughtered": 1
+    },
+    {
+     "the dweller in the body is eternal, unborn, ancient": 5,
+     "as a man casteth off worn-out garments, the embodied": 1
+    },
+    {
+     "What does the Gita say about the soul being eternal?": 3,
+     "the wise grieve neither for the living nor the dead": 3
+    },
+    {
+     "the dweller in the body is eternal, unborn, ancient": 1,
+     "he is not slain when the body is slaughtered": 6
+    },
+    {
+     "as a man casteth off worn-out garments, the embodied": 7,
+     "he is not slain when the body is slaughtered": 3
+    },
+    {
+     "weapons cleave it not, fire burneth it not": 1,
+     "as a man casteth off worn-out garments, the embodied": 10
+    },
+    {
+     "as a man casteth off worn-out garments, the embodied": 9,
+     "the wise grieve neither for the living nor the dead": 8
+    },
+    {
+     "What does the Gita say about the soul being eternal?": 10,
+     "he is not slain when the body is slaughtered": 8
+    },
+    {
+     "What does the Gita say about the soul being eternal?": 8,
+     "the dweller in the body is eternal, unborn, ancient": 10
+    }
+   ],
+   "rewriter_raw": [
+    "the dweller in the body is eternal, unborn, ancient",
+    "weapons cleave it not, fire burneth it not",
+    "as a man casteth off worn-out garments, the embodied",
+    "he is not slain when the body is slaughtered",
+    "the wise grieve neither for the living nor the dead"
+   ]
+  }
+ },
+ {
+  "id": "tp-04",
+  "type": "topic",
+  "question": "How does Krishna say the restless mind can be controlled?",
+  "rewrite_off": {
+   "top10": [
+    "6.35",
+    "6.25",
+    "6.15",
+    "6.36",
+    "6.14",
+    "6.26",
+    "5.19",
+    "4.21",
+    "5.16",
+    "5.28"
+   ],
+   "scores": [
+    0.032787,
+    0.031498,
+    0.03031,
+    0.029911,
+    0.029412,
+    0.028629,
+    0.028169,
+    0.027237,
+    0.026974,
+    0.026688
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Krishna",
+    "chapter": null
+   },
+   "queries": [
+    "How does Krishna say the restless mind can be controlled?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.26",
+    "6.36",
+    "6.25",
+    "6.35",
+    "6.15",
+    "6.20",
+    "6.19",
+    "6.23",
+    "5.28",
+    "2.68"
+   ],
+   "scores": [
+    0.07726,
+    0.062589,
+    0.061859,
+    0.04918,
+    0.032002,
+    0.031514,
+    0.030886,
+    0.029437,
+    0.028571,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Krishna",
+    "chapter": null
+   },
+   "queries": [
+    "How does Krishna say the restless mind can be controlled?",
+    "the mind is restless, turbulent, hard to curb",
+    "by practice and dispassion the mind is restrained",
+    "wherever the wavering mind wanders, subdue it under the Self",
+    "the yogi with mind controlled, like a lamp in windless place",
+    "restraining the senses from sense-objects, steadfast"
+   ],
+   "query_ranks": [
+    {
+     "How does Krishna say the restless mind can be controlled?": 6,
+     "the mind is restless, turbulent, hard to curb": 4,
+     "by practice and dispassion the mind is restrained": 8,
+     "wherever the wavering mind wanders, subdue it under the Self": 1,
+     "the yogi with mind controlled, like a lamp in windless place": 5
+    },
+    {
+     "How does Krishna say the restless mind can be controlled?": 4,
+     "the mind is restless, turbulent, hard to curb": 2,
+     "by practice and dispassion the mind is restrained": 2,
+     "the yogi with mind controlled, like a lamp in windless place": 8
+    },
+    {
+     "How does Krishna say the restless mind can be controlled?": 2,
+     "by practice and dispassion the mind is restrained": 6,
+     "wherever the wavering mind wanders, subdue it under the Self": 8,
+     "the yogi with mind controlled, like a lamp in windless place": 3
+    },
+    {
+     "How does Krishna say the restless mind can be controlled?": 1,
+     "the mind is restless, turbulent, hard to curb": 1,
+     "by practice and dispassion the mind is restrained": 1
+    },
+    {
+     "How does Krishna say the restless mind can be controlled?": 3,
+     "the yogi with mind controlled, like a lamp in windless place": 2
+    },
+    {
+     "by practice and dispassion the mind is restrained": 5,
+     "wherever the wavering mind wanders, subdue it under the Self": 2
+    },
+    {
+     "wherever the wavering mind wanders, subdue it under the Self": 9,
+     "the yogi with mind controlled, like a lamp in windless place": 1
+    },
+    {
+     "the mind is restless, turbulent, hard to curb": 6,
+     "wherever the wavering mind wanders, subdue it under the Self": 10
+    },
+    {
+     "How does Krishna say the restless mind can be controlled?": 10,
+     "by practice and dispassion the mind is restrained": 10
+    },
+    {
+     "restraining the senses from sense-objects, steadfast": 1
+    }
+   ],
+   "rewriter_raw": [
+    "the mind is restless, turbulent, hard to curb",
+    "by practice and dispassion the mind is restrained",
+    "wherever the wavering mind wanders, subdue it under the Self",
+    "the yogi with mind controlled, like a lamp in windless place",
+    "restraining the senses from sense-objects, steadfast"
+   ]
+  }
+ },
+ {
+  "id": "tp-05",
+  "type": "topic",
+  "question": "How does the Gita describe the practice of meditation — where and how to sit?",
+  "rewrite_off": {
+   "top10": [
+    "6.14",
+    "8.8",
+    "6.20",
+    "12.12",
+    "2.54",
+    "2.61",
+    "10.17",
+    "6.15",
+    "6.10",
+    "6.12"
+   ],
+   "scores": [
+    0.031754,
+    0.029206,
+    0.028986,
+    0.028589,
+    0.028309,
+    0.028205,
+    0.027673,
+    0.02692,
+    0.02629,
+    0.02623
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How does the Gita describe the practice of meditation — where and how to sit?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.10",
+    "6.14",
+    "6.20",
+    "6.15",
+    "6.12",
+    "8.8",
+    "6.16",
+    "6.36",
+    "6.23",
+    "6.26"
+   ],
+   "scores": [
+    0.046495,
+    0.04647,
+    0.046183,
+    0.04573,
+    0.044376,
+    0.031054,
+    0.030622,
+    0.030579,
+    0.030331,
+    0.029437
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How does the Gita describe the practice of meditation — where and how to sit?",
+    "in a pure place, a firm seat, neither too high nor too low",
+    "holding body, head and neck erect, gazing at the tip of the nose",
+    "the Yogi in solitude, mind and self controlled, free from desire",
+    "the restless mind, curbed by practice and dispassion",
+    "moderate in food, sleep and recreation, Yoga destroys pain"
+   ],
+   "query_ranks": [
+    {
+     "How does the Gita describe the practice of meditation — where and how to sit?": 9,
+     "the Yogi in solitude, mind and self controlled, free from desire": 2,
+     "moderate in food, sleep and recreation, Yoga destroys pain": 3
+    },
+    {
+     "How does the Gita describe the practice of meditation — where and how to sit?": 1,
+     "in a pure place, a firm seat, neither too high nor too low": 6,
+     "moderate in food, sleep and recreation, Yoga destroys pain": 7
+    },
+    {
+     "How does the Gita describe the practice of meditation — where and how to sit?": 3,
+     "the Yogi in solitude, mind and self controlled, free from desire": 7,
+     "the restless mind, curbed by practice and dispassion": 5
+    },
+    {
+     "How does the Gita describe the practice of meditation — where and how to sit?": 8,
+     "the Yogi in solitude, mind and self controlled, free from desire": 3,
+     "moderate in food, sleep and recreation, Yoga destroys pain": 6
+    },
+    {
+     "How does the Gita describe the practice of meditation — where and how to sit?": 10,
+     "in a pure place, a firm seat, neither too high nor too low": 8,
+     "moderate in food, sleep and recreation, Yoga destroys pain": 5
+    },
+    {
+     "How does the Gita describe the practice of meditation — where and how to sit?": 2,
+     "the restless mind, curbed by practice and dispassion": 7
+    },
+    {
+     "in a pure place, a firm seat, neither too high nor too low": 9,
+     "moderate in food, sleep and recreation, Yoga destroys pain": 2
+    },
+    {
+     "the Yogi in solitude, mind and self controlled, free from desire": 8,
+     "the restless mind, curbed by practice and dispassion": 3
+    },
+    {
+     "the restless mind, curbed by practice and dispassion": 8,
+     "moderate in food, sleep and recreation, Yoga destroys pain": 4
+    },
+    {
+     "the Yogi in solitude, mind and self controlled, free from desire": 6,
+     "the restless mind, curbed by practice and dispassion": 10
+    }
+   ],
+   "rewriter_raw": [
+    "in a pure place, a firm seat, neither too high nor too low",
+    "holding body, head and neck erect, gazing at the tip of the nose",
+    "the Yogi in solitude, mind and self controlled, free from desire",
+    "the restless mind, curbed by practice and dispassion",
+    "moderate in food, sleep and recreation, Yoga destroys pain"
+   ]
+  }
+ },
+ {
+  "id": "tp-06",
+  "type": "topic",
+  "question": "What does the Gita say about moderation in eating and sleeping?",
+  "rewrite_off": {
+   "top10": [
+    "6.17",
+    "6.15",
+    "6.16",
+    "6.14",
+    "6.10",
+    "6.12",
+    "5.8",
+    "18.3",
+    "8.4",
+    "16.8"
+   ],
+   "scores": [
+    0.032522,
+    0.029762,
+    0.02938,
+    0.029139,
+    0.029083,
+    0.028485,
+    0.028177,
+    0.025526,
+    0.023259,
+    0.015873
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about moderation in eating and sleeping?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.17",
+    "6.16",
+    "17.10",
+    "6.23",
+    "2.50",
+    "17.8",
+    "17.9",
+    "5.6",
+    "17.7",
+    "6.15"
+   ],
+   "scores": [
+    0.048172,
+    0.047192,
+    0.032002,
+    0.031778,
+    0.031754,
+    0.031545,
+    0.030835,
+    0.030798,
+    0.030777,
+    0.030622
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about moderation in eating and sleeping?",
+    "Yoga is not for him who eateth too much nor abstaineth",
+    "temperate in food and recreation, sleeping and waking",
+    "foods dear to the pure, passionate and dark",
+    "sloth and sleep born of darkness",
+    "harmonious in action, Yoga which killeth pain"
+   ],
+   "query_ranks": [
+    {
+     "What does the Gita say about moderation in eating and sleeping?": 1,
+     "temperate in food and recreation, sleeping and waking": 1,
+     "harmonious in action, Yoga which killeth pain": 5
+    },
+    {
+     "What does the Gita say about moderation in eating and sleeping?": 3,
+     "Yoga is not for him who eateth too much nor abstaineth": 1,
+     "temperate in food and recreation, sleeping and waking": 7
+    },
+    {
+     "temperate in food and recreation, sleeping and waking": 2,
+     "foods dear to the pure, passionate and dark": 3
+    },
+    {
+     "Yoga is not for him who eateth too much nor abstaineth": 5,
+     "harmonious in action, Yoga which killeth pain": 1
+    },
+    {
+     "Yoga is not for him who eateth too much nor abstaineth": 4,
+     "harmonious in action, Yoga which killeth pain": 2
+    },
+    {
+     "temperate in food and recreation, sleeping and waking": 6,
+     "foods dear to the pure, passionate and dark": 1
+    },
+    {
+     "temperate in food and recreation, sleeping and waking": 8,
+     "foods dear to the pure, passionate and dark": 2
+    },
+    {
+     "Yoga is not for him who eateth too much nor abstaineth": 3,
+     "harmonious in action, Yoga which killeth pain": 7
+    },
+    {
+     "temperate in food and recreation, sleeping and waking": 4,
+     "foods dear to the pure, passionate and dark": 6
+    },
+    {
+     "What does the Gita say about moderation in eating and sleeping?": 2,
+     "temperate in food and recreation, sleeping and waking": 9
+    }
+   ],
+   "rewriter_raw": [
+    "Yoga is not for him who eateth too much nor abstaineth",
+    "temperate in food and recreation, sleeping and waking",
+    "foods dear to the pure, passionate and dark",
+    "sloth and sleep born of darkness",
+    "harmonious in action, Yoga which killeth pain"
+   ]
+  }
+ },
+ {
+  "id": "tp-07",
+  "type": "topic",
+  "question": "What qualities make a devotee dear to Krishna?",
+  "rewrite_off": {
+   "top10": [
+    "12.14",
+    "12.19",
+    "12.16",
+    "12.17",
+    "12.20",
+    "12.13",
+    "12.18",
+    "12.15",
+    "13.7",
+    "7.17"
+   ],
+   "scores": [
+    0.032522,
+    0.031754,
+    0.031545,
+    0.031498,
+    0.031258,
+    0.03009,
+    0.029418,
+    0.02904,
+    0.02901,
+    0.028571
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What qualities make a devotee dear to Krishna?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "12.17",
+    "12.16",
+    "12.13",
+    "12.14",
+    "12.19",
+    "12.18",
+    "12.15",
+    "12.20",
+    "2.38",
+    "7.17"
+   ],
+   "scores": [
+    0.048412,
+    0.048139,
+    0.047674,
+    0.04693,
+    0.046439,
+    0.031054,
+    0.030331,
+    0.029877,
+    0.029857,
+    0.029211
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What qualities make a devotee dear to Krishna?",
+    "he who hateth no being, friendly and compassionate, he is dear to Me",
+    "balanced in pleasure and pain, forgiving, ever content",
+    "same to foe and friend, in honour and dishonour",
+    "renouncing good and evil, full of devotion",
+    "free from desire, pure, expert, unconcerned, untroubled"
+   ],
+   "query_ranks": [
+    {
+     "What qualities make a devotee dear to Krishna?": 4,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 1,
+     "renouncing good and evil, full of devotion": 1
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 3,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 3,
+     "free from desire, pure, expert, unconcerned, untroubled": 1
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 6,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 2,
+     "balanced in pleasure and pain, forgiving, ever content": 1
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 1,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 6,
+     "balanced in pleasure and pain, forgiving, ever content": 5
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 2,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 5,
+     "balanced in pleasure and pain, forgiving, ever content": 7
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 7,
+     "same to foe and friend, in honour and dishonour": 2
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 8,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 4
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 5,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 9
+    },
+    {
+     "balanced in pleasure and pain, forgiving, ever content": 8,
+     "same to foe and friend, in honour and dishonour": 6
+    },
+    {
+     "What qualities make a devotee dear to Krishna?": 10,
+     "he who hateth no being, friendly and compassionate, he is dear to Me": 7
+    }
+   ],
+   "rewriter_raw": [
+    "he who hateth no being, friendly and compassionate, he is dear to Me",
+    "balanced in pleasure and pain, forgiving, ever content",
+    "same to foe and friend, in honour and dishonour",
+    "renouncing good and evil, full of devotion",
+    "free from desire, pure, expert, unconcerned, untroubled"
+   ]
+  }
+ },
+ {
+  "id": "tp-08",
+  "type": "topic",
+  "question": "What are the three gunas and how do they bind us?",
+  "rewrite_off": {
+   "top10": [
+    "14.5",
+    "14.21",
+    "2.45",
+    "16.21",
+    "4.14",
+    "17.7",
+    "18.29",
+    "17.16",
+    "14.12",
+    "2.6"
+   ],
+   "scores": [
+    0.032522,
+    0.029274,
+    0.027526,
+    0.026044,
+    0.025353,
+    0.022078,
+    0.020887,
+    0.020545,
+    0.019591,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What are the three gunas and how do they bind us?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "14.7",
+    "14.9",
+    "14.5",
+    "14.21",
+    "14.20",
+    "14.17",
+    "14.11",
+    "2.13",
+    "14.10",
+    "18.40"
+   ],
+   "scores": [
+    0.060963,
+    0.048652,
+    0.048147,
+    0.032002,
+    0.031099,
+    0.030579,
+    0.030415,
+    0.016393,
+    0.016393,
+    0.016129
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What are the three gunas and how do they bind us?",
+    "Harmony, Motion and Inertia, the qualities born of Nature",
+    "qualities bind the embodied, the imperishable dweller in the body",
+    "Harmony binds by attachment to bliss and wisdom",
+    "Motion, the nature of passion, binds by attachment to action",
+    "he who crosses over the three qualities, liberated from birth and death"
+   ],
+   "query_ranks": [
+    {
+     "Harmony, Motion and Inertia, the qualities born of Nature": 9,
+     "qualities bind the embodied, the imperishable dweller in the body": 7,
+     "Harmony binds by attachment to bliss and wisdom": 6,
+     "Motion, the nature of passion, binds by attachment to action": 1
+    },
+    {
+     "Harmony, Motion and Inertia, the qualities born of Nature": 2,
+     "Harmony binds by attachment to bliss and wisdom": 1,
+     "Motion, the nature of passion, binds by attachment to action": 2
+    },
+    {
+     "What are the three gunas and how do they bind us?": 1,
+     "Harmony, Motion and Inertia, the qualities born of Nature": 4,
+     "qualities bind the embodied, the imperishable dweller in the body": 2
+    },
+    {
+     "What are the three gunas and how do they bind us?": 2,
+     "he who crosses over the three qualities, liberated from birth and death": 3
+    },
+    {
+     "qualities bind the embodied, the imperishable dweller in the body": 8,
+     "he who crosses over the three qualities, liberated from birth and death": 1
+    },
+    {
+     "Harmony, Motion and Inertia, the qualities born of Nature": 3,
+     "Harmony binds by attachment to bliss and wisdom": 8
+    },
+    {
+     "Harmony, Motion and Inertia, the qualities born of Nature": 10,
+     "Harmony binds by attachment to bliss and wisdom": 2
+    },
+    {
+     "qualities bind the embodied, the imperishable dweller in the body": 1
+    },
+    {
+     "Harmony, Motion and Inertia, the qualities born of Nature": 1
+    },
+    {
+     "he who crosses over the three qualities, liberated from birth and death": 2
+    }
+   ],
+   "rewriter_raw": [
+    "Harmony, Motion and Inertia, the qualities born of Nature",
+    "qualities bind the embodied, the imperishable dweller in the body",
+    "Harmony binds by attachment to bliss and wisdom",
+    "Motion, the nature of passion, binds by attachment to action",
+    "he who crosses over the three qualities, liberated from birth and death"
+   ]
+  }
+ },
+ {
+  "id": "tp-09",
+  "type": "topic",
+  "question": "What does the Gita teach about acting without attachment to results?",
+  "rewrite_off": {
+   "top10": [
+    "4.22",
+    "3.19",
+    "4.20",
+    "3.25",
+    "3.26",
+    "2.40",
+    "5.11",
+    "4.23",
+    "5.7",
+    "5.10"
+   ],
+   "scores": [
+    0.032522,
+    0.032002,
+    0.030536,
+    0.030331,
+    0.030077,
+    0.029139,
+    0.028739,
+    0.02773,
+    0.027526,
+    0.026145
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita teach about acting without attachment to results?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "4.20",
+    "4.22",
+    "18.6",
+    "2.47",
+    "5.12",
+    "3.9",
+    "3.19",
+    "3.26",
+    "5.10",
+    "2.40"
+   ],
+   "scores": [
+    0.04866,
+    0.048395,
+    0.04575,
+    0.032018,
+    0.032002,
+    0.031099,
+    0.031054,
+    0.03101,
+    0.030159,
+    0.029857
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita teach about acting without attachment to results?",
+    "thy business is with the action only, never with its fruits",
+    "renouncing the fruit of action, abandoning attachment",
+    "balanced in success and failure, equal-minded",
+    "work performed as sacrifice, free from attachment",
+    "desireless, content, acting yet not bound by action"
+   ],
+   "query_ranks": [
+    {
+     "What does the Gita teach about acting without attachment to results?": 3,
+     "renouncing the fruit of action, abandoning attachment": 1,
+     "desireless, content, acting yet not bound by action": 1
+    },
+    {
+     "What does the Gita teach about acting without attachment to results?": 1,
+     "balanced in success and failure, equal-minded": 3,
+     "desireless, content, acting yet not bound by action": 2
+    },
+    {
+     "thy business is with the action only, never with its fruits": 9,
+     "renouncing the fruit of action, abandoning attachment": 5,
+     "work performed as sacrifice, free from attachment": 3
+    },
+    {
+     "thy business is with the action only, never with its fruits": 1,
+     "renouncing the fruit of action, abandoning attachment": 4
+    },
+    {
+     "renouncing the fruit of action, abandoning attachment": 2,
+     "desireless, content, acting yet not bound by action": 3
+    },
+    {
+     "work performed as sacrifice, free from attachment": 1,
+     "desireless, content, acting yet not bound by action": 8
+    },
+    {
+     "What does the Gita teach about acting without attachment to results?": 2,
+     "renouncing the fruit of action, abandoning attachment": 7
+    },
+    {
+     "What does the Gita teach about acting without attachment to results?": 5,
+     "desireless, content, acting yet not bound by action": 4
+    },
+    {
+     "What does the Gita teach about acting without attachment to results?": 10,
+     "renouncing the fruit of action, abandoning attachment": 3
+    },
+    {
+     "What does the Gita teach about acting without attachment to results?": 6,
+     "work performed as sacrifice, free from attachment": 8
+    }
+   ],
+   "rewriter_raw": [
+    "thy business is with the action only, never with its fruits",
+    "renouncing the fruit of action, abandoning attachment",
+    "balanced in success and failure, equal-minded",
+    "work performed as sacrifice, free from attachment",
+    "desireless, content, acting yet not bound by action"
+   ]
+  }
+ },
+ {
+  "id": "tp-10",
+  "type": "topic",
+  "question": "What does Krishna say about surrendering to Him?",
+  "rewrite_off": {
+   "top10": [
+    "3.30",
+    "18.3",
+    "16.10",
+    "4.21",
+    "2.53",
+    "4.20",
+    "16.8",
+    "18.66",
+    "18.65",
+    "9.34"
+   ],
+   "scores": [
+    0.032018,
+    0.027237,
+    0.027118,
+    0.022559,
+    0.020585,
+    0.020276,
+    0.016393,
+    0.016129,
+    0.015873,
+    0.015625
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Krishna",
+    "chapter": null
+   },
+   "queries": [
+    "What does Krishna say about surrendering to Him?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "18.65",
+    "18.66",
+    "3.30",
+    "9.34",
+    "2.53",
+    "18.62",
+    "4.20",
+    "18.63",
+    "12.9",
+    "18.57"
+   ],
+   "scores": [
+    0.061201,
+    0.047493,
+    0.046025,
+    0.045605,
+    0.045055,
+    0.031514,
+    0.031025,
+    0.031025,
+    0.03101,
+    0.030777
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Krishna",
+    "chapter": null
+   },
+   "queries": [
+    "What does Krishna say about surrendering to Him?",
+    "abandoning all duties, come unto Me alone for shelter",
+    "take refuge in Me, I will liberate thee from all sins",
+    "fix thy mind on Me, be devoted to Me",
+    "renouncing all actions in Me, the fruit of action",
+    "devotion with unswerving Yoga, dear to Me"
+   ],
+   "query_ranks": [
+    {
+     "What does Krishna say about surrendering to Him?": 9,
+     "abandoning all duties, come unto Me alone for shelter": 8,
+     "take refuge in Me, I will liberate thee from all sins": 2,
+     "fix thy mind on Me, be devoted to Me": 3
+    },
+    {
+     "What does Krishna say about surrendering to Him?": 8,
+     "abandoning all duties, come unto Me alone for shelter": 1,
+     "take refuge in Me, I will liberate thee from all sins": 1
+    },
+    {
+     "What does Krishna say about surrendering to Him?": 1,
+     "fix thy mind on Me, be devoted to Me": 7,
+     "renouncing all actions in Me, the fruit of action": 8
+    },
+    {
+     "What does Krishna say about surrendering to Him?": 10,
+     "abandoning all duties, come unto Me alone for shelter": 7,
+     "fix thy mind on Me, be devoted to Me": 1
+    },
+    {
+     "What does Krishna say about surrendering to Him?": 5,
+     "abandoning all duties, come unto Me alone for shelter": 10,
+     "fix thy mind on Me, be devoted to Me": 5
+    },
+    {
+     "abandoning all duties, come unto Me alone for shelter": 2,
+     "take refuge in Me, I will liberate thee from all sins": 5
+    },
+    {
+     "What does Krishna say about surrendering to Him?": 6,
+     "renouncing all actions in Me, the fruit of action": 3
+    },
+    {
+     "abandoning all duties, come unto Me alone for shelter": 6,
+     "take refuge in Me, I will liberate thee from all sins": 3
+    },
+    {
+     "fix thy mind on Me, be devoted to Me": 4,
+     "devotion with unswerving Yoga, dear to Me": 5
+    },
+    {
+     "fix thy mind on Me, be devoted to Me": 6,
+     "renouncing all actions in Me, the fruit of action": 4
+    }
+   ],
+   "rewriter_raw": [
+    "abandoning all duties, come unto Me alone for shelter",
+    "take refuge in Me, I will liberate thee from all sins",
+    "fix thy mind on Me, be devoted to Me",
+    "renouncing all actions in Me, the fruit of action",
+    "devotion with unswerving Yoga, dear to Me"
+   ]
+  }
+ },
+ {
+  "id": "tp-11",
+  "type": "topic",
+  "question": "What does the Gita say about faith?",
+  "rewrite_off": {
+   "top10": [
+    "17.1",
+    "17.3",
+    "7.21",
+    "6.37",
+    "17.2",
+    "18.71",
+    "6.39",
+    "4.39",
+    "17.4",
+    "17.6"
+   ],
+   "scores": [
+    0.032002,
+    0.031778,
+    0.03009,
+    0.029911,
+    0.028191,
+    0.027652,
+    0.027493,
+    0.02619,
+    0.025942,
+    0.025914
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about faith?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "7.21",
+    "17.3",
+    "18.71",
+    "4.39",
+    "17.2",
+    "17.17",
+    "7.22",
+    "17.4",
+    "4.40",
+    "9.23"
+   ],
+   "scores": [
+    0.062325,
+    0.048395,
+    0.04741,
+    0.046724,
+    0.031778,
+    0.031281,
+    0.029851,
+    0.028986,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about faith?",
+    "threefold faith, sattvic, rajasic and tamasic",
+    "the man is made of his faith",
+    "full of faith, devoted, obtaineth wisdom",
+    "the ignorant, faithless, doubting self goeth to destruction",
+    "worship other Shining Ones with faith"
+   ],
+   "query_ranks": [
+    {
+     "What does the Gita say about faith?": 3,
+     "the man is made of his faith": 3,
+     "full of faith, devoted, obtaineth wisdom": 8,
+     "worship other Shining Ones with faith": 3
+    },
+    {
+     "What does the Gita say about faith?": 2,
+     "threefold faith, sattvic, rajasic and tamasic": 3,
+     "the man is made of his faith": 1
+    },
+    {
+     "What does the Gita say about faith?": 6,
+     "the man is made of his faith": 2,
+     "full of faith, devoted, obtaineth wisdom": 2
+    },
+    {
+     "What does the Gita say about faith?": 8,
+     "the man is made of his faith": 4,
+     "full of faith, devoted, obtaineth wisdom": 1
+    },
+    {
+     "What does the Gita say about faith?": 5,
+     "threefold faith, sattvic, rajasic and tamasic": 1
+    },
+    {
+     "threefold faith, sattvic, rajasic and tamasic": 2,
+     "the man is made of his faith": 6
+    },
+    {
+     "the man is made of his faith": 7,
+     "full of faith, devoted, obtaineth wisdom": 7
+    },
+    {
+     "What does the Gita say about faith?": 9,
+     "threefold faith, sattvic, rajasic and tamasic": 9
+    },
+    {
+     "the ignorant, faithless, doubting self goeth to destruction": 1
+    },
+    {
+     "worship other Shining Ones with faith": 1
+    }
+   ],
+   "rewriter_raw": [
+    "threefold faith, sattvic, rajasic and tamasic",
+    "the man is made of his faith",
+    "full of faith, devoted, obtaineth wisdom",
+    "the ignorant, faithless, doubting self goeth to destruction",
+    "worship other Shining Ones with faith"
+   ]
+  }
+ },
+ {
+  "id": "tp-12",
+  "type": "topic",
+  "question": "Why does God take birth in the world?",
+  "rewrite_off": {
+   "top10": [
+    "6.42",
+    "8.16",
+    "14.3",
+    "4.9",
+    "2.43",
+    "2.27",
+    "10.3",
+    "11.37",
+    "9.7",
+    "9.21"
+   ],
+   "scores": [
+    0.031281,
+    0.031099,
+    0.029052,
+    0.02879,
+    0.025794,
+    0.025528,
+    0.024644,
+    0.023377,
+    0.021012,
+    0.020513
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "Why does God take birth in the world?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "4.8",
+    "4.9",
+    "4.6",
+    "14.3",
+    "9.7",
+    "2.43",
+    "10.3",
+    "4.7",
+    "6.42",
+    "4.14"
+   ],
+   "scores": [
+    0.064301,
+    0.04717,
+    0.031778,
+    0.031498,
+    0.030622,
+    0.03031,
+    0.030077,
+    0.016393,
+    0.016393,
+    0.016129
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "Why does God take birth in the world?",
+    "whenever there is decay of righteousness, I myself come forth",
+    "for the protection of the good, destruction of evil-doers",
+    "though unborn, the imperishable Self, I am born by My own Maya",
+    "he who knoweth My divine birth and action",
+    "Lord of all beings, establishing righteousness age after age"
+   ],
+   "query_ranks": [
+    {
+     "whenever there is decay of righteousness, I myself come forth": 2,
+     "for the protection of the good, destruction of evil-doers": 1,
+     "though unborn, the imperishable Self, I am born by My own Maya": 5,
+     "Lord of all beings, establishing righteousness age after age": 1
+    },
+    {
+     "Why does God take birth in the world?": 4,
+     "he who knoweth My divine birth and action": 1,
+     "Lord of all beings, establishing righteousness age after age": 6
+    },
+    {
+     "though unborn, the imperishable Self, I am born by My own Maya": 1,
+     "Lord of all beings, establishing righteousness age after age": 5
+    },
+    {
+     "Why does God take birth in the world?": 3,
+     "he who knoweth My divine birth and action": 4
+    },
+    {
+     "Why does God take birth in the world?": 9,
+     "Lord of all beings, establishing righteousness age after age": 2
+    },
+    {
+     "Why does God take birth in the world?": 5,
+     "he who knoweth My divine birth and action": 7
+    },
+    {
+     "Why does God take birth in the world?": 7,
+     "he who knoweth My divine birth and action": 6
+    },
+    {
+     "whenever there is decay of righteousness, I myself come forth": 1
+    },
+    {
+     "Why does God take birth in the world?": 1
+    },
+    {
+     "he who knoweth My divine birth and action": 2
+    }
+   ],
+   "rewriter_raw": [
+    "whenever there is decay of righteousness, I myself come forth",
+    "for the protection of the good, destruction of evil-doers",
+    "though unborn, the imperishable Self, I am born by My own Maya",
+    "he who knoweth My divine birth and action",
+    "Lord of all beings, establishing righteousness age after age"
+   ]
+  }
+ },
+ {
+  "id": "tp-13",
+  "type": "topic",
+  "question": "How does the Gita describe a person of steady wisdom (sthitaprajna)?",
+  "rewrite_off": {
+   "top10": [
+    "2.54",
+    "2.60",
+    "2.57",
+    "2.71",
+    "2.62",
+    "2.65",
+    "2.55",
+    "2.67",
+    "2.68",
+    "2.56"
+   ],
+   "scores": [
+    0.032018,
+    0.031498,
+    0.030092,
+    0.030018,
+    0.029877,
+    0.029857,
+    0.029643,
+    0.029274,
+    0.029031,
+    0.02901
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How does the Gita describe a person of steady wisdom (sthitaprajna)?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.62",
+    "2.67",
+    "2.55",
+    "2.60",
+    "2.56",
+    "2.68",
+    "2.54",
+    "2.59",
+    "3.34",
+    "2.58"
+   ],
+   "scores": [
+    0.063532,
+    0.059768,
+    0.047448,
+    0.046898,
+    0.04604,
+    0.044137,
+    0.032266,
+    0.032002,
+    0.032002,
+    0.031319
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How does the Gita describe a person of steady wisdom (sthitaprajna)?",
+    "man of stable mind, steady in wisdom",
+    "abandons all desires of the mind, content in the Self",
+    "unshaken in sorrow, free from passion, fear and wrath",
+    "withdraws the senses from sense-objects as the tortoise",
+    "the restless senses carry away the mind, attachment to sense-objects"
+   ],
+   "query_ranks": [
+    {
+     "How does the Gita describe a person of steady wisdom (sthitaprajna)?": 5,
+     "man of stable mind, steady in wisdom": 2,
+     "withdraws the senses from sense-objects as the tortoise": 4,
+     "the restless senses carry away the mind, attachment to sense-objects": 1
+    },
+    {
+     "How does the Gita describe a person of steady wisdom (sthitaprajna)?": 8,
+     "man of stable mind, steady in wisdom": 6,
+     "withdraws the senses from sense-objects as the tortoise": 10,
+     "the restless senses carry away the mind, attachment to sense-objects": 4
+    },
+    {
+     "How does the Gita describe a person of steady wisdom (sthitaprajna)?": 7,
+     "man of stable mind, steady in wisdom": 1,
+     "abandons all desires of the mind, content in the Self": 2
+    },
+    {
+     "How does the Gita describe a person of steady wisdom (sthitaprajna)?": 2,
+     "man of stable mind, steady in wisdom": 5,
+     "the restless senses carry away the mind, attachment to sense-objects": 5
+    },
+    {
+     "How does the Gita describe a person of steady wisdom (sthitaprajna)?": 10,
+     "man of stable mind, steady in wisdom": 4,
+     "unshaken in sorrow, free from passion, fear and wrath": 2
+    },
+    {
+     "How does the Gita describe a person of steady wisdom (sthitaprajna)?": 9,
+     "man of stable mind, steady in wisdom": 9,
+     "withdraws the senses from sense-objects as the tortoise": 6
+    },
+    {
+     "How does the Gita describe a person of steady wisdom (sthitaprajna)?": 1,
+     "man of stable mind, steady in wisdom": 3
+    },
+    {
+     "withdraws the senses from sense-objects as the tortoise": 3,
+     "the restless senses carry away the mind, attachment to sense-objects": 2
+    },
+    {
+     "withdraws the senses from sense-objects as the tortoise": 2,
+     "the restless senses carry away the mind, attachment to sense-objects": 3
+    },
+    {
+     "withdraws the senses from sense-objects as the tortoise": 1,
+     "the restless senses carry away the mind, attachment to sense-objects": 7
+    }
+   ],
+   "rewriter_raw": [
+    "man of stable mind, steady in wisdom",
+    "abandons all desires of the mind, content in the Self",
+    "unshaken in sorrow, free from passion, fear and wrath",
+    "withdraws the senses from sense-objects as the tortoise",
+    "the restless senses carry away the mind, attachment to sense-objects"
+   ]
+  }
+ },
+ {
+  "id": "tp-14",
+  "type": "topic",
+  "question": "What are the divine and demonic qualities?",
+  "rewrite_off": {
+   "top10": [
+    "16.2",
+    "16.3",
+    "16.5",
+    "16.4",
+    "16.1",
+    "16.6",
+    "7.14",
+    "9.13",
+    "16.7",
+    "16.18"
+   ],
+   "scores": [
+    0.032266,
+    0.032258,
+    0.031778,
+    0.031498,
+    0.03101,
+    0.030303,
+    0.026974,
+    0.025316,
+    0.024451,
+    0.024198
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What are the divine and demonic qualities?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "16.5",
+    "16.2",
+    "16.4",
+    "16.3",
+    "3.37",
+    "16.6",
+    "16.7",
+    "16.18",
+    "13.7",
+    "16.1"
+   ],
+   "scores": [
+    0.06402,
+    0.062644,
+    0.061456,
+    0.046247,
+    0.045935,
+    0.045773,
+    0.044803,
+    0.0447,
+    0.032002,
+    0.031778
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What are the divine and demonic qualities?",
+    "divine properties: fearlessness, cleanness of life, steadfastness in wisdom",
+    "harmlessness, truth, absence of wrath, renunciation, peacefulness",
+    "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness",
+    "divine properties for liberation, demoniacal for bondage",
+    "triple gate of hell: desire, wrath and greed"
+   ],
+   "query_ranks": [
+    {
+     "What are the divine and demonic qualities?": 3,
+     "divine properties: fearlessness, cleanness of life, steadfastness in wisdom": 2,
+     "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness": 4,
+     "divine properties for liberation, demoniacal for bondage": 1
+    },
+    {
+     "What are the divine and demonic qualities?": 1,
+     "divine properties: fearlessness, cleanness of life, steadfastness in wisdom": 6,
+     "harmlessness, truth, absence of wrath, renunciation, peacefulness": 1,
+     "divine properties for liberation, demoniacal for bondage": 8
+    },
+    {
+     "What are the divine and demonic qualities?": 4,
+     "divine properties: fearlessness, cleanness of life, steadfastness in wisdom": 10,
+     "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness": 1,
+     "divine properties for liberation, demoniacal for bondage": 6
+    },
+    {
+     "What are the divine and demonic qualities?": 2,
+     "divine properties: fearlessness, cleanness of life, steadfastness in wisdom": 4,
+     "divine properties for liberation, demoniacal for bondage": 9
+    },
+    {
+     "harmlessness, truth, absence of wrath, renunciation, peacefulness": 5,
+     "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness": 7,
+     "triple gate of hell: desire, wrath and greed": 4
+    },
+    {
+     "What are the divine and demonic qualities?": 6,
+     "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness": 9,
+     "divine properties for liberation, demoniacal for bondage": 2
+    },
+    {
+     "What are the divine and demonic qualities?": 9,
+     "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness": 5,
+     "divine properties for liberation, demoniacal for bondage": 7
+    },
+    {
+     "What are the divine and demonic qualities?": 10,
+     "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness": 2,
+     "triple gate of hell: desire, wrath and greed": 10
+    },
+    {
+     "divine properties: fearlessness, cleanness of life, steadfastness in wisdom": 3,
+     "harmlessness, truth, absence of wrath, renunciation, peacefulness": 2
+    },
+    {
+     "What are the divine and demonic qualities?": 5,
+     "divine properties: fearlessness, cleanness of life, steadfastness in wisdom": 1
+    }
+   ],
+   "rewriter_raw": [
+    "divine properties: fearlessness, cleanness of life, steadfastness in wisdom",
+    "harmlessness, truth, absence of wrath, renunciation, peacefulness",
+    "demoniacal properties: hypocrisy, arrogance, conceit, wrath, harshness",
+    "divine properties for liberation, demoniacal for bondage",
+    "triple gate of hell: desire, wrath and greed"
+   ]
+  }
+ },
+ {
+  "id": "tp-15",
+  "type": "topic",
+  "question": "What are the three kinds of giving or charity?",
+  "rewrite_off": {
+   "top10": [
+    "17.16",
+    "17.17",
+    "17.13",
+    "17.20",
+    "17.19",
+    "17.21",
+    "17.14",
+    "17.22",
+    "17.12",
+    "17.11"
+   ],
+   "scores": [
+    0.031545,
+    0.030835,
+    0.03031,
+    0.030282,
+    0.030118,
+    0.030077,
+    0.029958,
+    0.029958,
+    0.029911,
+    0.028992
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What are the three kinds of giving or charity?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "18.5",
+    "17.20",
+    "18.3",
+    "17.25",
+    "17.27",
+    "17.21",
+    "17.17",
+    "17.22",
+    "17.19",
+    "17.24"
+   ],
+   "scores": [
+    0.08015,
+    0.079389,
+    0.073368,
+    0.061869,
+    0.060266,
+    0.04717,
+    0.046751,
+    0.046025,
+    0.044796,
+    0.031025
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What are the three kinds of giving or charity?",
+    "gift given as duty to one who does nothing in return, Sattvic",
+    "gift given for the sake of the fruit, grudgingly, Rajasic",
+    "gift given at the wrong place and time to the unworthy, Tamasic",
+    "sacrifice, gift and austerity threefold according to the qualities",
+    "Om Tat Sat, acts of sacrifice, gift and austerity"
+   ],
+   "query_ranks": [
+    {
+     "gift given as duty to one who does nothing in return, Sattvic": 3,
+     "gift given for the sake of the fruit, grudgingly, Rajasic": 2,
+     "gift given at the wrong place and time to the unworthy, Tamasic": 2,
+     "sacrifice, gift and austerity threefold according to the qualities": 1,
+     "Om Tat Sat, acts of sacrifice, gift and austerity": 4
+    },
+    {
+     "What are the three kinds of giving or charity?": 4,
+     "gift given as duty to one who does nothing in return, Sattvic": 1,
+     "gift given for the sake of the fruit, grudgingly, Rajasic": 3,
+     "gift given at the wrong place and time to the unworthy, Tamasic": 3,
+     "sacrifice, gift and austerity threefold according to the qualities": 4
+    },
+    {
+     "gift given as duty to one who does nothing in return, Sattvic": 8,
+     "gift given for the sake of the fruit, grudgingly, Rajasic": 10,
+     "gift given at the wrong place and time to the unworthy, Tamasic": 8,
+     "sacrifice, gift and austerity threefold according to the qualities": 5,
+     "Om Tat Sat, acts of sacrifice, gift and austerity": 10
+    },
+    {
+     "gift given for the sake of the fruit, grudgingly, Rajasic": 4,
+     "gift given at the wrong place and time to the unworthy, Tamasic": 7,
+     "sacrifice, gift and austerity threefold according to the qualities": 7,
+     "Om Tat Sat, acts of sacrifice, gift and austerity": 1
+    },
+    {
+     "gift given as duty to one who does nothing in return, Sattvic": 9,
+     "gift given at the wrong place and time to the unworthy, Tamasic": 9,
+     "sacrifice, gift and austerity threefold according to the qualities": 6,
+     "Om Tat Sat, acts of sacrifice, gift and austerity": 2
+    },
+    {
+     "What are the three kinds of giving or charity?": 6,
+     "gift given for the sake of the fruit, grudgingly, Rajasic": 1,
+     "gift given at the wrong place and time to the unworthy, Tamasic": 4
+    },
+    {
+     "What are the three kinds of giving or charity?": 2,
+     "sacrifice, gift and austerity threefold according to the qualities": 2,
+     "Om Tat Sat, acts of sacrifice, gift and austerity": 9
+    },
+    {
+     "What are the three kinds of giving or charity?": 8,
+     "gift given for the sake of the fruit, grudgingly, Rajasic": 7,
+     "gift given at the wrong place and time to the unworthy, Tamasic": 1
+    },
+    {
+     "What are the three kinds of giving or charity?": 5,
+     "sacrifice, gift and austerity threefold according to the qualities": 8,
+     "Om Tat Sat, acts of sacrifice, gift and austerity": 8
+    },
+    {
+     "gift given at the wrong place and time to the unworthy, Tamasic": 6,
+     "Om Tat Sat, acts of sacrifice, gift and austerity": 3
+    }
+   ],
+   "rewriter_raw": [
+    "gift given as duty to one who does nothing in return, Sattvic",
+    "gift given for the sake of the fruit, grudgingly, Rajasic",
+    "gift given at the wrong place and time to the unworthy, Tamasic",
+    "sacrifice, gift and austerity threefold according to the qualities",
+    "Om Tat Sat, acts of sacrifice, gift and austerity"
+   ]
+  }
+ },
+ {
+  "id": "ls-01",
+  "type": "life_situation",
+  "question": "I'm terrified of failing my exams and can't stop worrying about the results.",
+  "rewrite_off": {
+   "top10": [
+    "2.40",
+    "2.52",
+    "8.4",
+    "6.34",
+    "11.50",
+    "6.35",
+    "6.37",
+    "1.20",
+    "7.14",
+    "16.8"
+   ],
+   "scores": [
+    0.027651,
+    0.024265,
+    0.023901,
+    0.016393,
+    0.016393,
+    0.016129,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm terrified of failing my exams and can't stop worrying about the results."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.40",
+    "6.34",
+    "6.35",
+    "2.48",
+    "2.52",
+    "2.11",
+    "2.47",
+    "5.11",
+    "5.19",
+    "2.27"
+   ],
+   "scores": [
+    0.031778,
+    0.031754,
+    0.031545,
+    0.031281,
+    0.031054,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016129
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm terrified of failing my exams and can't stop worrying about the results.",
+    "thy business is with the action only, never with its fruits",
+    "equal-minded in success and failure, balanced",
+    "fear and anxiety, the restless mind steadied",
+    "abandoning attachment, steadfast in yoga perform action",
+    "grieve not, sorrow and delusion of the wise"
+   ],
+   "query_ranks": [
+    {
+     "I'm terrified of failing my exams and can't stop worrying about the results.": 1,
+     "fear and anxiety, the restless mind steadied": 5
+    },
+    {
+     "I'm terrified of failing my exams and can't stop worrying about the results.": 4,
+     "fear and anxiety, the restless mind steadied": 2
+    },
+    {
+     "I'm terrified of failing my exams and can't stop worrying about the results.": 6,
+     "fear and anxiety, the restless mind steadied": 1
+    },
+    {
+     "equal-minded in success and failure, balanced": 6,
+     "abandoning attachment, steadfast in yoga perform action": 2
+    },
+    {
+     "I'm terrified of failing my exams and can't stop worrying about the results.": 2,
+     "thy business is with the action only, never with its fruits": 7
+    },
+    {
+     "grieve not, sorrow and delusion of the wise": 1
+    },
+    {
+     "thy business is with the action only, never with its fruits": 1
+    },
+    {
+     "abandoning attachment, steadfast in yoga perform action": 1
+    },
+    {
+     "equal-minded in success and failure, balanced": 1
+    },
+    {
+     "grieve not, sorrow and delusion of the wise": 2
+    }
+   ],
+   "rewriter_raw": [
+    "thy business is with the action only, never with its fruits",
+    "equal-minded in success and failure, balanced",
+    "fear and anxiety, the restless mind steadied",
+    "abandoning attachment, steadfast in yoga perform action",
+    "grieve not, sorrow and delusion of the wise"
+   ]
+  }
+ },
+ {
+  "id": "ls-02",
+  "type": "life_situation",
+  "question": "My father died last month and I can't stop grieving.",
+  "rewrite_off": {
+   "top10": [
+    "14.4",
+    "14.3",
+    "11.44",
+    "6.34",
+    "2.26",
+    "8.15",
+    "9.17",
+    "2.27",
+    "11.39",
+    "8.7"
+   ],
+   "scores": [
+    0.029907,
+    0.029631,
+    0.026263,
+    0.024185,
+    0.016393,
+    0.016129,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "My father died last month and I can't stop grieving."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.27",
+    "2.26",
+    "2.30",
+    "2.11",
+    "2.14",
+    "2.18",
+    "14.3",
+    "14.20",
+    "8.15",
+    "2.13"
+   ],
+   "scores": [
+    0.062613,
+    0.045695,
+    0.04457,
+    0.032522,
+    0.032018,
+    0.031754,
+    0.031514,
+    0.031025,
+    0.030777,
+    0.030579
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "My father died last month and I can't stop grieving.",
+    "the wise grieve neither for the living nor the dead",
+    "the Self is unborn, eternal, not slain when the body is slain",
+    "the embodied casts off worn-out bodies as garments",
+    "certain is death for the born, for the dead birth",
+    "endure pleasure and pain, cold and heat, transient"
+   ],
+   "query_ranks": [
+    {
+     "My father died last month and I can't stop grieving.": 8,
+     "the wise grieve neither for the living nor the dead": 2,
+     "the embodied casts off worn-out bodies as garments": 5,
+     "certain is death for the born, for the dead birth": 1
+    },
+    {
+     "My father died last month and I can't stop grieving.": 5,
+     "the wise grieve neither for the living nor the dead": 5,
+     "certain is death for the born, for the dead birth": 7
+    },
+    {
+     "the wise grieve neither for the living nor the dead": 6,
+     "the Self is unborn, eternal, not slain when the body is slain": 7,
+     "the embodied casts off worn-out bodies as garments": 9
+    },
+    {
+     "the wise grieve neither for the living nor the dead": 1,
+     "certain is death for the born, for the dead birth": 2
+    },
+    {
+     "the embodied casts off worn-out bodies as garments": 4,
+     "endure pleasure and pain, cold and heat, transient": 1
+    },
+    {
+     "the Self is unborn, eternal, not slain when the body is slain": 4,
+     "the embodied casts off worn-out bodies as garments": 2
+    },
+    {
+     "My father died last month and I can't stop grieving.": 2,
+     "certain is death for the born, for the dead birth": 5
+    },
+    {
+     "the embodied casts off worn-out bodies as garments": 6,
+     "certain is death for the born, for the dead birth": 3
+    },
+    {
+     "My father died last month and I can't stop grieving.": 6,
+     "certain is death for the born, for the dead birth": 4
+    },
+    {
+     "the Self is unborn, eternal, not slain when the body is slain": 8,
+     "the embodied casts off worn-out bodies as garments": 3
+    }
+   ],
+   "rewriter_raw": [
+    "the wise grieve neither for the living nor the dead",
+    "the Self is unborn, eternal, not slain when the body is slain",
+    "the embodied casts off worn-out bodies as garments",
+    "certain is death for the born, for the dead birth",
+    "endure pleasure and pain, cold and heat, transient"
+   ]
+  }
+ },
+ {
+  "id": "ls-03",
+  "type": "life_situation",
+  "question": "I'm overwhelmed and want to quit my job and responsibilities and go live as a renunciate.",
+  "rewrite_off": {
+   "top10": [
+    "11.14",
+    "18.57",
+    "2.6",
+    "18.6",
+    "9.25",
+    "12.11",
+    "2.14",
+    "18.66",
+    "2.7",
+    "2.51"
+   ],
+   "scores": [
+    0.016393,
+    0.016393,
+    0.016129,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625,
+    0.015625,
+    0.015385,
+    0.015385
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm overwhelmed and want to quit my job and responsibilities and go live as a renunciate."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "5.12",
+    "18.6",
+    "3.4",
+    "3.19",
+    "2.47",
+    "2.49",
+    "3.35",
+    "4.20",
+    "5.2",
+    "6.34"
+   ],
+   "scores": [
+    0.031498,
+    0.03125,
+    0.030886,
+    0.030536,
+    0.030415,
+    0.029631,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm overwhelmed and want to quit my job and responsibilities and go live as a renunciate.",
+    "renunciation of action versus yoga of action",
+    "better one's own duty, though destitute of merit",
+    "not by abstaining from action does man win actionlessness",
+    "abandon attachment to the fruit of action",
+    "the restless mind, sorrow and despondency"
+   ],
+   "query_ranks": [
+    {
+     "not by abstaining from action does man win actionlessness": 4,
+     "abandon attachment to the fruit of action": 3
+    },
+    {
+     "I'm overwhelmed and want to quit my job and responsibilities and go live as a renunciate.": 4,
+     "abandon attachment to the fruit of action": 4
+    },
+    {
+     "renunciation of action versus yoga of action": 9,
+     "not by abstaining from action does man win actionlessness": 1
+    },
+    {
+     "not by abstaining from action does man win actionlessness": 5,
+     "abandon attachment to the fruit of action": 6
+    },
+    {
+     "not by abstaining from action does man win actionlessness": 10,
+     "abandon attachment to the fruit of action": 2
+    },
+    {
+     "renunciation of action versus yoga of action": 7,
+     "abandon attachment to the fruit of action": 8
+    },
+    {
+     "better one's own duty, though destitute of merit": 1
+    },
+    {
+     "abandon attachment to the fruit of action": 1
+    },
+    {
+     "renunciation of action versus yoga of action": 1
+    },
+    {
+     "the restless mind, sorrow and despondency": 1
+    }
+   ],
+   "rewriter_raw": [
+    "renunciation of action versus yoga of action",
+    "better one's own duty, though destitute of merit",
+    "not by abstaining from action does man win actionlessness",
+    "abandon attachment to the fruit of action",
+    "the restless mind, sorrow and despondency"
+   ]
+  }
+ },
+ {
+  "id": "ls-04",
+  "type": "life_situation",
+  "question": "How should I tell my partner I want to break up?",
+  "rewrite_off": {
+   "top10": [
+    "18.6",
+    "2.7",
+    "3.2",
+    "18.3",
+    "2.8",
+    "18.4",
+    "4.42",
+    "11.33",
+    "18.9",
+    "6.23"
+   ],
+   "scores": [
+    0.030777,
+    0.029911,
+    0.029418,
+    0.028739,
+    0.026511,
+    0.02481,
+    0.024096,
+    0.024052,
+    0.022254,
+    0.020753
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How should I tell my partner I want to break up?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "15.5",
+    "2.40",
+    "12.13",
+    "2.66",
+    "3.26",
+    "2.11",
+    "2.15",
+    "2.62",
+    "16.2",
+    "17.15"
+   ],
+   "scores": [
+    0.031054,
+    0.031025,
+    0.03101,
+    0.028778,
+    0.028571,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How should I tell my partner I want to break up?",
+    "speech causing no annoyance, truthful, pleasant and beneficial",
+    "harmlessness, compassion and absence of crookedness",
+    "attachment and desire bring sorrow",
+    "fear and grief, the wise grieve not",
+    "equal-minded in pleasure and pain, steadfast"
+   ],
+   "query_ranks": [
+    {
+     "attachment and desire bring sorrow": 2,
+     "equal-minded in pleasure and pain, steadfast": 7
+    },
+    {
+     "speech causing no annoyance, truthful, pleasant and beneficial": 3,
+     "fear and grief, the wise grieve not": 6
+    },
+    {
+     "speech causing no annoyance, truthful, pleasant and beneficial": 5,
+     "equal-minded in pleasure and pain, steadfast": 4
+    },
+    {
+     "speech causing no annoyance, truthful, pleasant and beneficial": 10,
+     "harmlessness, compassion and absence of crookedness": 9
+    },
+    {
+     "harmlessness, compassion and absence of crookedness": 10,
+     "fear and grief, the wise grieve not": 10
+    },
+    {
+     "fear and grief, the wise grieve not": 1
+    },
+    {
+     "equal-minded in pleasure and pain, steadfast": 1
+    },
+    {
+     "attachment and desire bring sorrow": 1
+    },
+    {
+     "harmlessness, compassion and absence of crookedness": 1
+    },
+    {
+     "speech causing no annoyance, truthful, pleasant and beneficial": 1
+    }
+   ],
+   "rewriter_raw": [
+    "speech causing no annoyance, truthful, pleasant and beneficial",
+    "harmlessness, compassion and absence of crookedness",
+    "attachment and desire bring sorrow",
+    "fear and grief, the wise grieve not",
+    "equal-minded in pleasure and pain, steadfast"
+   ]
+  }
+ },
+ {
+  "id": "ls-05",
+  "type": "life_situation",
+  "question": "A coworker keeps insulting me in front of others and I want revenge.",
+  "rewrite_off": {
+   "top10": [
+    "16.18",
+    "16.14",
+    "11.40",
+    "9.15",
+    "2.22",
+    "13.24",
+    "16.19",
+    "11.34",
+    "13.25",
+    "1.9"
+   ],
+   "scores": [
+    0.031545,
+    0.028219,
+    0.028021,
+    0.026161,
+    0.023796,
+    0.016129,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "A coworker keeps insulting me in front of others and I want revenge."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.37",
+    "16.18",
+    "16.14",
+    "6.7",
+    "2.38",
+    "5.22",
+    "15.5",
+    "2.15",
+    "2.32",
+    "3.4"
+   ],
+   "scores": [
+    0.063073,
+    0.046944,
+    0.032258,
+    0.031281,
+    0.030798,
+    0.029857,
+    0.029418,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "A coworker keeps insulting me in front of others and I want revenge.",
+    "desire gives rise to wrath, wrath to delusion",
+    "the same in honour and dishonour, friend and foe",
+    "patience, forgiveness, freedom from malice and wrath",
+    "equal-minded in pleasure and pain, steadfast",
+    "the wise who endure the force of wrath are happy"
+   ],
+   "query_ranks": [
+    {
+     "desire gives rise to wrath, wrath to delusion": 1,
+     "the same in honour and dishonour, friend and foe": 4,
+     "patience, forgiveness, freedom from malice and wrath": 2,
+     "the wise who endure the force of wrath are happy": 7
+    },
+    {
+     "A coworker keeps insulting me in front of others and I want revenge.": 1,
+     "desire gives rise to wrath, wrath to delusion": 7,
+     "patience, forgiveness, freedom from malice and wrath": 4
+    },
+    {
+     "A coworker keeps insulting me in front of others and I want revenge.": 2,
+     "the wise who endure the force of wrath are happy": 2
+    },
+    {
+     "the same in honour and dishonour, friend and foe": 6,
+     "equal-minded in pleasure and pain, steadfast": 2
+    },
+    {
+     "the same in honour and dishonour, friend and foe": 7,
+     "equal-minded in pleasure and pain, steadfast": 3
+    },
+    {
+     "equal-minded in pleasure and pain, steadfast": 8,
+     "the wise who endure the force of wrath are happy": 6
+    },
+    {
+     "desire gives rise to wrath, wrath to delusion": 9,
+     "equal-minded in pleasure and pain, steadfast": 7
+    },
+    {
+     "equal-minded in pleasure and pain, steadfast": 1
+    },
+    {
+     "the wise who endure the force of wrath are happy": 1
+    },
+    {
+     "patience, forgiveness, freedom from malice and wrath": 1
+    }
+   ],
+   "rewriter_raw": [
+    "desire gives rise to wrath, wrath to delusion",
+    "the same in honour and dishonour, friend and foe",
+    "patience, forgiveness, freedom from malice and wrath",
+    "equal-minded in pleasure and pain, steadfast",
+    "the wise who endure the force of wrath are happy"
+   ]
+  }
+ },
+ {
+  "id": "ls-06",
+  "type": "life_situation",
+  "question": "I can't focus — my mind keeps wandering whenever I sit down to study.",
+  "rewrite_off": {
+   "top10": [
+    "8.8",
+    "18.70",
+    "2.7",
+    "6.35",
+    "6.34",
+    "6.14",
+    "6.26",
+    "6.23",
+    "2.54",
+    "2.53"
+   ],
+   "scores": [
+    0.030679,
+    0.030536,
+    0.02967,
+    0.027757,
+    0.027505,
+    0.027237,
+    0.026289,
+    0.025245,
+    0.025149,
+    0.023362
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I can't focus — my mind keeps wandering whenever I sit down to study."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.23",
+    "6.35",
+    "6.10",
+    "6.34",
+    "6.26",
+    "8.8",
+    "6.36",
+    "6.20",
+    "3.3",
+    "6.14"
+   ],
+   "scores": [
+    0.074927,
+    0.032018,
+    0.032002,
+    0.031514,
+    0.031319,
+    0.031099,
+    0.031025,
+    0.030777,
+    0.030331,
+    0.030077
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I can't focus — my mind keeps wandering whenever I sit down to study.",
+    "the restless mind, hard to curb, restrained by practice and dispassion",
+    "wherever the wavering mind wanders, bring it back under control of the Self",
+    "the senses drawn to sense-objects carry away the mind",
+    "steadfast yoga, the lamp in a windless place",
+    "moderate in food, sleep and recreation, yoga destroys pain"
+   ],
+   "query_ranks": [
+    {
+     "I can't focus — my mind keeps wandering whenever I sit down to study.": 8,
+     "the restless mind, hard to curb, restrained by practice and dispassion": 10,
+     "wherever the wavering mind wanders, bring it back under control of the Self": 7,
+     "steadfast yoga, the lamp in a windless place": 5,
+     "moderate in food, sleep and recreation, yoga destroys pain": 4
+    },
+    {
+     "I can't focus — my mind keeps wandering whenever I sit down to study.": 4,
+     "the restless mind, hard to curb, restrained by practice and dispassion": 1
+    },
+    {
+     "steadfast yoga, the lamp in a windless place": 2,
+     "moderate in food, sleep and recreation, yoga destroys pain": 3
+    },
+    {
+     "I can't focus — my mind keeps wandering whenever I sit down to study.": 5,
+     "the restless mind, hard to curb, restrained by practice and dispassion": 2
+    },
+    {
+     "I can't focus — my mind keeps wandering whenever I sit down to study.": 7,
+     "wherever the wavering mind wanders, bring it back under control of the Self": 1
+    },
+    {
+     "I can't focus — my mind keeps wandering whenever I sit down to study.": 1,
+     "the restless mind, hard to curb, restrained by practice and dispassion": 8
+    },
+    {
+     "the restless mind, hard to curb, restrained by practice and dispassion": 3,
+     "wherever the wavering mind wanders, bring it back under control of the Self": 6
+    },
+    {
+     "the restless mind, hard to curb, restrained by practice and dispassion": 6,
+     "wherever the wavering mind wanders, bring it back under control of the Self": 4
+    },
+    {
+     "steadfast yoga, the lamp in a windless place": 4,
+     "moderate in food, sleep and recreation, yoga destroys pain": 8
+    },
+    {
+     "I can't focus — my mind keeps wandering whenever I sit down to study.": 6,
+     "moderate in food, sleep and recreation, yoga destroys pain": 7
+    }
+   ],
+   "rewriter_raw": [
+    "the restless mind, hard to curb, restrained by practice and dispassion",
+    "wherever the wavering mind wanders, bring it back under control of the Self",
+    "the senses drawn to sense-objects carry away the mind",
+    "steadfast yoga, the lamp in a windless place",
+    "moderate in food, sleep and recreation, yoga destroys pain"
+   ]
+  }
+ },
+ {
+  "id": "ls-07",
+  "type": "life_situation",
+  "question": "I keep procrastinating and feel lazy and sluggish all the time.",
+  "rewrite_off": {
+   "top10": [
+    "17.22",
+    "3.18",
+    "3.24",
+    "10.33",
+    "3.22",
+    "6.34",
+    "18.28",
+    "6.35",
+    "11.32",
+    "2.69"
+   ],
+   "scores": [
+    0.026199,
+    0.026151,
+    0.024595,
+    0.022344,
+    0.022045,
+    0.016393,
+    0.016393,
+    0.016129,
+    0.016129,
+    0.015873
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I keep procrastinating and feel lazy and sluggish all the time."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "14.13",
+    "6.34",
+    "14.8",
+    "6.35",
+    "6.36",
+    "14.17",
+    "6.26",
+    "3.8",
+    "6.5",
+    "14.5"
+   ],
+   "scores": [
+    0.031778,
+    0.031281,
+    0.031281,
+    0.031099,
+    0.031025,
+    0.030798,
+    0.030622,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I keep procrastinating and feel lazy and sluggish all the time.",
+    "tamas, darkness, sloth, heedlessness and sleep",
+    "inaction is not better than action, perform thy duty",
+    "the restless mind curbed by practice and dispassion",
+    "raise the self by the Self, not let it sink",
+    "sattva, rajas, tamas, the qualities born of nature"
+   ],
+   "query_ranks": [
+    {
+     "tamas, darkness, sloth, heedlessness and sleep": 1,
+     "sattva, rajas, tamas, the qualities born of nature": 5
+    },
+    {
+     "I keep procrastinating and feel lazy and sluggish all the time.": 6,
+     "the restless mind curbed by practice and dispassion": 2
+    },
+    {
+     "tamas, darkness, sloth, heedlessness and sleep": 2,
+     "sattva, rajas, tamas, the qualities born of nature": 6
+    },
+    {
+     "I keep procrastinating and feel lazy and sluggish all the time.": 8,
+     "the restless mind curbed by practice and dispassion": 1
+    },
+    {
+     "the restless mind curbed by practice and dispassion": 3,
+     "raise the self by the Self, not let it sink": 6
+    },
+    {
+     "tamas, darkness, sloth, heedlessness and sleep": 7,
+     "sattva, rajas, tamas, the qualities born of nature": 3
+    },
+    {
+     "the restless mind curbed by practice and dispassion": 9,
+     "raise the self by the Self, not let it sink": 2
+    },
+    {
+     "inaction is not better than action, perform thy duty": 1
+    },
+    {
+     "raise the self by the Self, not let it sink": 1
+    },
+    {
+     "sattva, rajas, tamas, the qualities born of nature": 1
+    }
+   ],
+   "rewriter_raw": [
+    "tamas, darkness, sloth, heedlessness and sleep",
+    "inaction is not better than action, perform thy duty",
+    "the restless mind curbed by practice and dispassion",
+    "raise the self by the Self, not let it sink",
+    "sattva, rajas, tamas, the qualities born of nature"
+   ]
+  }
+ },
+ {
+  "id": "ls-08",
+  "type": "life_situation",
+  "question": "I relapsed into a bad habit again. Am I a hopeless case?",
+  "rewrite_off": {
+   "top10": [
+    "11.51",
+    "6.43",
+    "11.35",
+    "18.73",
+    "11.46",
+    "18.7",
+    "6.35",
+    "11.39",
+    "5.1",
+    "11.50"
+   ],
+   "scores": [
+    0.029052,
+    0.023903,
+    0.023467,
+    0.016393,
+    0.016129,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625,
+    0.015625
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I relapsed into a bad habit again. Am I a hopeless case?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.35",
+    "6.36",
+    "12.5",
+    "2.67",
+    "6.5",
+    "6.40",
+    "9.30",
+    "11.51",
+    "3.42",
+    "4.36"
+   ],
+   "scores": [
+    0.031319,
+    0.03101,
+    0.030835,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016129,
+    0.016129
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I relapsed into a bad habit again. Am I a hopeless case?",
+    "even the most sinful, devoted, is to be accounted righteous",
+    "the restless mind is hard to curb, restrained by practice and dispassion",
+    "the senses forcibly carry away the mind",
+    "no doer of good treads the path of woe",
+    "let him raise the self by the Self, not let the self become depressed"
+   ],
+   "query_ranks": [
+    {
+     "I relapsed into a bad habit again. Am I a hopeless case?": 7,
+     "the restless mind is hard to curb, restrained by practice and dispassion": 1
+    },
+    {
+     "the restless mind is hard to curb, restrained by practice and dispassion": 4,
+     "let him raise the self by the Self, not let the self become depressed": 5
+    },
+    {
+     "the restless mind is hard to curb, restrained by practice and dispassion": 8,
+     "no doer of good treads the path of woe": 2
+    },
+    {
+     "the senses forcibly carry away the mind": 1
+    },
+    {
+     "let him raise the self by the Self, not let the self become depressed": 1
+    },
+    {
+     "no doer of good treads the path of woe": 1
+    },
+    {
+     "even the most sinful, devoted, is to be accounted righteous": 1
+    },
+    {
+     "I relapsed into a bad habit again. Am I a hopeless case?": 1
+    },
+    {
+     "the senses forcibly carry away the mind": 2
+    },
+    {
+     "even the most sinful, devoted, is to be accounted righteous": 2
+    }
+   ],
+   "rewriter_raw": [
+    "even the most sinful, devoted, is to be accounted righteous",
+    "the restless mind is hard to curb, restrained by practice and dispassion",
+    "the senses forcibly carry away the mind",
+    "no doer of good treads the path of woe",
+    "let him raise the self by the Self, not let the self become depressed"
+   ]
+  }
+ },
+ {
+  "id": "ls-09",
+  "type": "life_situation",
+  "question": "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?",
+  "rewrite_off": {
+   "top10": [
+    "13.6",
+    "14.25",
+    "6.5",
+    "18.6",
+    "13.2",
+    "13.34",
+    "18.47",
+    "3.29",
+    "6.6",
+    "3.24"
+   ],
+   "scores": [
+    0.028309,
+    0.027382,
+    0.0272,
+    0.027106,
+    0.026389,
+    0.026257,
+    0.025131,
+    0.024961,
+    0.024758,
+    0.023377
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.31",
+    "18.47",
+    "3.29",
+    "4.22",
+    "3.32",
+    "3.27",
+    "3.33",
+    "18.6",
+    "2.57",
+    "3.35"
+   ],
+   "scores": [
+    0.045991,
+    0.04576,
+    0.045009,
+    0.032522,
+    0.031778,
+    0.031498,
+    0.031054,
+    0.030777,
+    0.03009,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?",
+    "better one's own duty though destitute of merit than the duty of another",
+    "envy and malice, free from envy",
+    "desire and attachment to the fruit of action",
+    "act according to one's own nature",
+    "content with whatever comes, equal-minded in success and failure"
+   ],
+   "query_ranks": [
+    {
+     "better one's own duty though destitute of merit than the duty of another": 4,
+     "envy and malice, free from envy": 3,
+     "act according to one's own nature": 9
+    },
+    {
+     "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?": 7,
+     "better one's own duty though destitute of merit than the duty of another": 2,
+     "act according to one's own nature": 8
+    },
+    {
+     "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?": 8,
+     "better one's own duty though destitute of merit than the duty of another": 6,
+     "act according to one's own nature": 6
+    },
+    {
+     "envy and malice, free from envy": 2,
+     "content with whatever comes, equal-minded in success and failure": 1
+    },
+    {
+     "better one's own duty though destitute of merit than the duty of another": 5,
+     "act according to one's own nature": 1
+    },
+    {
+     "better one's own duty though destitute of merit than the duty of another": 3,
+     "act according to one's own nature": 4
+    },
+    {
+     "better one's own duty though destitute of merit than the duty of another": 7,
+     "act according to one's own nature": 2
+    },
+    {
+     "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?": 4,
+     "desire and attachment to the fruit of action": 6
+    },
+    {
+     "envy and malice, free from envy": 8,
+     "content with whatever comes, equal-minded in success and failure": 5
+    },
+    {
+     "better one's own duty though destitute of merit than the duty of another": 1
+    }
+   ],
+   "rewriter_raw": [
+    "better one's own duty though destitute of merit than the duty of another",
+    "envy and malice, free from envy",
+    "desire and attachment to the fruit of action",
+    "act according to one's own nature",
+    "content with whatever comes, equal-minded in success and failure"
+   ]
+  }
+ },
+ {
+  "id": "ls-10",
+  "type": "life_situation",
+  "question": "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?",
+  "rewrite_off": {
+   "top10": [
+    "1.21",
+    "7.14",
+    "2.67",
+    "18.58",
+    "3.27",
+    "5.24",
+    "14.25",
+    "18.54",
+    "4.42",
+    "11.49"
+   ],
+   "scores": [
+    0.016393,
+    0.016393,
+    0.016129,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625,
+    0.015625,
+    0.015385,
+    0.015152
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.27",
+    "3.29",
+    "14.25",
+    "16.18",
+    "4.22",
+    "16.4",
+    "16.10",
+    "1.21",
+    "4.20",
+    "13.7"
+   ],
+   "scores": [
+    0.047907,
+    0.043905,
+    0.031319,
+    0.03101,
+    0.030798,
+    0.030769,
+    0.030679,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?",
+    "humility, unpretentiousness, absence of pride and conceit",
+    "egoism, arrogance and the demoniacal nature",
+    "the actor deluded by egoism thinks I am the doer",
+    "equal-minded in success and failure, honour and dishonour",
+    "acting without attachment, renouncing the fruit of action"
+   ],
+   "query_ranks": [
+    {
+     "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?": 5,
+     "egoism, arrogance and the demoniacal nature": 2,
+     "the actor deluded by egoism thinks I am the doer": 1
+    },
+    {
+     "humility, unpretentiousness, absence of pride and conceit": 8,
+     "egoism, arrogance and the demoniacal nature": 9,
+     "equal-minded in success and failure, honour and dishonour": 8
+    },
+    {
+     "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?": 7,
+     "equal-minded in success and failure, honour and dishonour": 1
+    },
+    {
+     "egoism, arrogance and the demoniacal nature": 4,
+     "the actor deluded by egoism thinks I am the doer": 5
+    },
+    {
+     "equal-minded in success and failure, honour and dishonour": 3,
+     "acting without attachment, renouncing the fruit of action": 7
+    },
+    {
+     "humility, unpretentiousness, absence of pride and conceit": 5,
+     "egoism, arrogance and the demoniacal nature": 5
+    },
+    {
+     "humility, unpretentiousness, absence of pride and conceit": 10,
+     "egoism, arrogance and the demoniacal nature": 1
+    },
+    {
+     "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?": 1
+    },
+    {
+     "acting without attachment, renouncing the fruit of action": 1
+    },
+    {
+     "humility, unpretentiousness, absence of pride and conceit": 1
+    }
+   ],
+   "rewriter_raw": [
+    "humility, unpretentiousness, absence of pride and conceit",
+    "egoism, arrogance and the demoniacal nature",
+    "the actor deluded by egoism thinks I am the doer",
+    "equal-minded in success and failure, honour and dishonour",
+    "acting without attachment, renouncing the fruit of action"
+   ]
+  }
+ },
+ {
+  "id": "ls-11",
+  "type": "life_situation",
+  "question": "I have to take legal action against relatives who cheated our family, but it feels like betraying my own people.",
+  "rewrite_off": {
+   "top10": [
+    "1.40",
+    "16.18",
+    "1.43",
+    "1.37",
+    "1.42",
+    "1.39",
+    "1.44",
+    "1.41",
+    "1.36",
+    "3.26"
+   ],
+   "scores": [
+    0.030835,
+    0.029727,
+    0.029437,
+    0.028475,
+    0.027973,
+    0.02773,
+    0.02632,
+    0.026172,
+    0.025829,
+    0.025385
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I have to take legal action against relatives who cheated our family, but it feels like betraying my own people."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.31",
+    "18.47",
+    "1.31",
+    "1.46",
+    "18.45",
+    "1.39",
+    "2.38",
+    "18.44",
+    "1.28",
+    "1.40"
+   ],
+   "scores": [
+    0.031778,
+    0.031514,
+    0.030835,
+    0.030159,
+    0.030077,
+    0.029644,
+    0.029211,
+    0.028778,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I have to take legal action against relatives who cheated our family, but it feels like betraying my own people.",
+    "seeing kinsmen arrayed for battle, Arjuna's sorrow and despondency",
+    "one's own duty, better than another's duty well discharged",
+    "righteous war, the Kshatriya's duty to fight",
+    "act without attachment to the fruit of action",
+    "equal-minded toward friend and foe, kinsmen and enemies"
+   ],
+   "query_ranks": [
+    {
+     "one's own duty, better than another's duty well discharged": 5,
+     "righteous war, the Kshatriya's duty to fight": 1
+    },
+    {
+     "one's own duty, better than another's duty well discharged": 2,
+     "righteous war, the Kshatriya's duty to fight": 5
+    },
+    {
+     "seeing kinsmen arrayed for battle, Arjuna's sorrow and despondency": 2,
+     "equal-minded toward friend and foe, kinsmen and enemies": 8
+    },
+    {
+     "seeing kinsmen arrayed for battle, Arjuna's sorrow and despondency": 3,
+     "equal-minded toward friend and foe, kinsmen and enemies": 10
+    },
+    {
+     "one's own duty, better than another's duty well discharged": 6,
+     "righteous war, the Kshatriya's duty to fight": 7
+    },
+    {
+     "I have to take legal action against relatives who cheated our family, but it feels like betraying my own people.": 6,
+     "equal-minded toward friend and foe, kinsmen and enemies": 9
+    },
+    {
+     "seeing kinsmen arrayed for battle, Arjuna's sorrow and despondency": 10,
+     "equal-minded toward friend and foe, kinsmen and enemies": 7
+    },
+    {
+     "one's own duty, better than another's duty well discharged": 9,
+     "righteous war, the Kshatriya's duty to fight": 10
+    },
+    {
+     "seeing kinsmen arrayed for battle, Arjuna's sorrow and despondency": 1
+    },
+    {
+     "I have to take legal action against relatives who cheated our family, but it feels like betraying my own people.": 1
+    }
+   ],
+   "rewriter_raw": [
+    "seeing kinsmen arrayed for battle, Arjuna's sorrow and despondency",
+    "one's own duty, better than another's duty well discharged",
+    "righteous war, the Kshatriya's duty to fight",
+    "act without attachment to the fruit of action",
+    "equal-minded toward friend and foe, kinsmen and enemies"
+   ]
+  }
+ },
+ {
+  "id": "ls-12",
+  "type": "life_situation",
+  "question": "I'm anxious about the future and feel like nothing is in my control.",
+  "rewrite_off": {
+   "top10": [
+    "16.13",
+    "6.34",
+    "17.16",
+    "3.22",
+    "6.26",
+    "6.33",
+    "16.8",
+    "6.35",
+    "4.6",
+    "13.7"
+   ],
+   "scores": [
+    0.029643,
+    0.027888,
+    0.02782,
+    0.026876,
+    0.02481,
+    0.021062,
+    0.016393,
+    0.016129,
+    0.015873,
+    0.015873
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm anxious about the future and feel like nothing is in my control."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.34",
+    "5.19",
+    "6.35",
+    "4.6",
+    "6.26",
+    "6.33",
+    "12.10",
+    "2.20",
+    "2.47",
+    "3.30"
+   ],
+   "scores": [
+    0.032258,
+    0.031099,
+    0.031099,
+    0.030622,
+    0.03031,
+    0.030303,
+    0.030118,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I'm anxious about the future and feel like nothing is in my control.",
+    "right to action only, never to the fruit of action",
+    "fear and anxiety, the restless mind steadfast",
+    "equal-minded in success and failure, balanced",
+    "surrender all actions to Me, freed from sorrow",
+    "the Self is unborn, eternal, not slain"
+   ],
+   "query_ranks": [
+    {
+     "I'm anxious about the future and feel like nothing is in my control.": 2,
+     "fear and anxiety, the restless mind steadfast": 2
+    },
+    {
+     "equal-minded in success and failure, balanced": 1,
+     "the Self is unborn, eternal, not slain": 8
+    },
+    {
+     "I'm anxious about the future and feel like nothing is in my control.": 8,
+     "fear and anxiety, the restless mind steadfast": 1
+    },
+    {
+     "I'm anxious about the future and feel like nothing is in my control.": 9,
+     "the Self is unborn, eternal, not slain": 2
+    },
+    {
+     "I'm anxious about the future and feel like nothing is in my control.": 5,
+     "fear and anxiety, the restless mind steadfast": 7
+    },
+    {
+     "I'm anxious about the future and feel like nothing is in my control.": 6,
+     "fear and anxiety, the restless mind steadfast": 6
+    },
+    {
+     "equal-minded in success and failure, balanced": 4,
+     "surrender all actions to Me, freed from sorrow": 9
+    },
+    {
+     "the Self is unborn, eternal, not slain": 1
+    },
+    {
+     "right to action only, never to the fruit of action": 1
+    },
+    {
+     "surrender all actions to Me, freed from sorrow": 1
+    }
+   ],
+   "rewriter_raw": [
+    "right to action only, never to the fruit of action",
+    "fear and anxiety, the restless mind steadfast",
+    "equal-minded in success and failure, balanced",
+    "surrender all actions to Me, freed from sorrow",
+    "the Self is unborn, eternal, not slain"
+   ]
+  }
+ },
+ {
+  "id": "ls-13",
+  "type": "life_situation",
+  "question": "I've been diagnosed with a serious illness and I'm afraid of dying.",
+  "rewrite_off": {
+   "top10": [
+    "2.26",
+    "11.49",
+    "16.11",
+    "15.18",
+    "16.18",
+    "16.16",
+    "2.27",
+    "1.31",
+    "7.26",
+    "2.8"
+   ],
+   "scores": [
+    0.032787,
+    0.028629,
+    0.016129,
+    0.015873,
+    0.015625,
+    0.015385,
+    0.015152,
+    0.014925,
+    0.014706,
+    0.014493
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I've been diagnosed with a serious illness and I'm afraid of dying."
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.26",
+    "2.27",
+    "2.18",
+    "2.15",
+    "2.21",
+    "16.11",
+    "2.30",
+    "2.13",
+    "2.25",
+    "2.14"
+   ],
+   "scores": [
+    0.047228,
+    0.046244,
+    0.031746,
+    0.031514,
+    0.03125,
+    0.030798,
+    0.030536,
+    0.02967,
+    0.029199,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I've been diagnosed with a serious illness and I'm afraid of dying.",
+    "the embodied is not slain when the body is slain",
+    "as a man casteth off worn-out garments, the embodied taketh new bodies",
+    "certain is death for the born, grieve not over the inevitable",
+    "whoso remembereth Me at the time of death cometh unto Me",
+    "endure pleasure and pain, cold and heat, impermanent"
+   ],
+   "query_ranks": [
+    {
+     "I've been diagnosed with a serious illness and I'm afraid of dying.": 1,
+     "the embodied is not slain when the body is slain": 8,
+     "certain is death for the born, grieve not over the inevitable": 2
+    },
+    {
+     "I've been diagnosed with a serious illness and I'm afraid of dying.": 7,
+     "the embodied is not slain when the body is slain": 7,
+     "certain is death for the born, grieve not over the inevitable": 1
+    },
+    {
+     "the embodied is not slain when the body is slain": 3,
+     "as a man casteth off worn-out garments, the embodied taketh new bodies": 3
+    },
+    {
+     "as a man casteth off worn-out garments, the embodied taketh new bodies": 2,
+     "endure pleasure and pain, cold and heat, impermanent": 5
+    },
+    {
+     "the embodied is not slain when the body is slain": 4,
+     "as a man casteth off worn-out garments, the embodied taketh new bodies": 4
+    },
+    {
+     "I've been diagnosed with a serious illness and I'm afraid of dying.": 3,
+     "certain is death for the born, grieve not over the inevitable": 7
+    },
+    {
+     "the embodied is not slain when the body is slain": 6,
+     "certain is death for the born, grieve not over the inevitable": 5
+    },
+    {
+     "the embodied is not slain when the body is slain": 5,
+     "as a man casteth off worn-out garments, the embodied taketh new bodies": 10
+    },
+    {
+     "as a man casteth off worn-out garments, the embodied taketh new bodies": 9,
+     "certain is death for the born, grieve not over the inevitable": 8
+    },
+    {
+     "endure pleasure and pain, cold and heat, impermanent": 1
+    }
+   ],
+   "rewriter_raw": [
+    "the embodied is not slain when the body is slain",
+    "as a man casteth off worn-out garments, the embodied taketh new bodies",
+    "certain is death for the born, grieve not over the inevitable",
+    "whoso remembereth Me at the time of death cometh unto Me",
+    "endure pleasure and pain, cold and heat, impermanent"
+   ]
+  }
+ },
+ {
+  "id": "ls-14",
+  "type": "life_situation",
+  "question": "I donate to charity but secretly I want people to notice and praise me. Is that wrong?",
+  "rewrite_off": {
+   "top10": [
+    "12.19",
+    "7.14",
+    "16.13",
+    "16.15",
+    "16.18",
+    "7.17",
+    "9.24",
+    "14.24",
+    "9.22",
+    "18.32"
+   ],
+   "scores": [
+    0.030478,
+    0.025933,
+    0.025123,
+    0.024198,
+    0.02273,
+    0.01961,
+    0.016393,
+    0.016129,
+    0.015873,
+    0.015873
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I donate to charity but secretly I want people to notice and praise me. Is that wrong?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "17.20",
+    "18.5",
+    "3.12",
+    "12.19",
+    "17.21",
+    "14.24",
+    "7.17",
+    "4.20",
+    "14.25",
+    "18.59"
+   ],
+   "scores": [
+    0.032787,
+    0.032002,
+    0.031514,
+    0.030886,
+    0.030798,
+    0.03009,
+    0.029857,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I donate to charity but secretly I want people to notice and praise me. Is that wrong?",
+    "gift given as duty to one worthy, expecting nothing in return",
+    "gift given with hope of reward, rajasic",
+    "action without attachment to the fruit of action",
+    "free from egoism and vanity, the wise",
+    "equal-minded in honour and dishonour, praise and blame"
+   ],
+   "query_ranks": [
+    {
+     "gift given as duty to one worthy, expecting nothing in return": 1,
+     "gift given with hope of reward, rajasic": 1
+    },
+    {
+     "gift given as duty to one worthy, expecting nothing in return": 3,
+     "gift given with hope of reward, rajasic": 2
+    },
+    {
+     "gift given as duty to one worthy, expecting nothing in return": 2,
+     "gift given with hope of reward, rajasic": 5
+    },
+    {
+     "I donate to charity but secretly I want people to notice and praise me. Is that wrong?": 1,
+     "equal-minded in honour and dishonour, praise and blame": 9
+    },
+    {
+     "gift given as duty to one worthy, expecting nothing in return": 7,
+     "gift given with hope of reward, rajasic": 3
+    },
+    {
+     "I donate to charity but secretly I want people to notice and praise me. Is that wrong?": 8,
+     "equal-minded in honour and dishonour, praise and blame": 5
+    },
+    {
+     "I donate to charity but secretly I want people to notice and praise me. Is that wrong?": 6,
+     "free from egoism and vanity, the wise": 8
+    },
+    {
+     "action without attachment to the fruit of action": 1
+    },
+    {
+     "equal-minded in honour and dishonour, praise and blame": 1
+    },
+    {
+     "free from egoism and vanity, the wise": 1
+    }
+   ],
+   "rewriter_raw": [
+    "gift given as duty to one worthy, expecting nothing in return",
+    "gift given with hope of reward, rajasic",
+    "action without attachment to the fruit of action",
+    "free from egoism and vanity, the wise",
+    "equal-minded in honour and dishonour, praise and blame"
+   ]
+  }
+ },
+ {
+  "id": "ls-15",
+  "type": "life_situation",
+  "question": "I feel worthless and low. How do I pull myself out of this?",
+  "rewrite_off": {
+   "top10": [
+    "3.27",
+    "18.10",
+    "10.11",
+    "11.1",
+    "18.6",
+    "18.7",
+    "3.30",
+    "4.20",
+    "6.11",
+    "4.7"
+   ],
+   "scores": [
+    0.028039,
+    0.026357,
+    0.026121,
+    0.025074,
+    0.025,
+    0.023415,
+    0.022266,
+    0.016393,
+    0.016393,
+    0.016129
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I feel worthless and low. How do I pull myself out of this?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.53",
+    "18.10",
+    "6.36",
+    "6.23",
+    "6.34",
+    "6.35",
+    "6.26",
+    "18.7",
+    "2.3",
+    "2.20"
+   ],
+   "scores": [
+    0.044363,
+    0.031514,
+    0.031258,
+    0.031099,
+    0.030835,
+    0.030679,
+    0.030622,
+    0.030077,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "I feel worthless and low. How do I pull myself out of this?",
+    "raise the self by the Self, let not the self become depressed",
+    "yield not to impotence, cast off faint-heartedness and stand up",
+    "the Self is unborn, eternal, not slain",
+    "steadfast mind unshaken in sorrow and pain",
+    "the restless mind curbed by practice and dispassion"
+   ],
+   "query_ranks": [
+    {
+     "yield not to impotence, cast off faint-heartedness and stand up": 6,
+     "steadfast mind unshaken in sorrow and pain": 7,
+     "the restless mind curbed by practice and dispassion": 10
+    },
+    {
+     "I feel worthless and low. How do I pull myself out of this?": 2,
+     "yield not to impotence, cast off faint-heartedness and stand up": 5
+    },
+    {
+     "raise the self by the Self, let not the self become depressed": 5,
+     "the restless mind curbed by practice and dispassion": 3
+    },
+    {
+     "steadfast mind unshaken in sorrow and pain": 1,
+     "the restless mind curbed by practice and dispassion": 8
+    },
+    {
+     "steadfast mind unshaken in sorrow and pain": 8,
+     "the restless mind curbed by practice and dispassion": 2
+    },
+    {
+     "steadfast mind unshaken in sorrow and pain": 10,
+     "the restless mind curbed by practice and dispassion": 1
+    },
+    {
+     "raise the self by the Self, let not the self become depressed": 2,
+     "the restless mind curbed by practice and dispassion": 9
+    },
+    {
+     "I feel worthless and low. How do I pull myself out of this?": 6,
+     "yield not to impotence, cast off faint-heartedness and stand up": 7
+    },
+    {
+     "yield not to impotence, cast off faint-heartedness and stand up": 1
+    },
+    {
+     "the Self is unborn, eternal, not slain": 1
+    }
+   ],
+   "rewriter_raw": [
+    "raise the self by the Self, let not the self become depressed",
+    "yield not to impotence, cast off faint-heartedness and stand up",
+    "the Self is unborn, eternal, not slain",
+    "steadfast mind unshaken in sorrow and pain",
+    "the restless mind curbed by practice and dispassion"
+   ]
+  }
+ },
+ {
+  "id": "sc-01",
+  "type": "speaker_chapter",
+  "question": "What does Arjuna ask in chapter 3?",
+  "rewrite_off": {
+   "top10": [
+    "3.2",
+    "3.36",
+    "3.1"
+   ],
+   "scores": [
+    0.032522,
+    0.032266,
+    0.032002
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Arjuna",
+    "chapter": 3
+   },
+   "queries": [
+    "What does Arjuna ask in chapter 3?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.2",
+    "3.1",
+    "3.36"
+   ],
+   "scores": [
+    0.097303,
+    0.097055,
+    0.096015
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Arjuna",
+    "chapter": 3
+   },
+   "queries": [
+    "What does Arjuna ask in chapter 3?",
+    "if wisdom is greater than action, why this terrible action",
+    "confusing speech perplexes my understanding, tell me the one way",
+    "by what is a man impelled to sin, unwilling, constrained by force",
+    "desire and wrath, the enemy enveloping wisdom",
+    "action without attachment to the fruit of action"
+   ],
+   "query_ranks": [
+    {
+     "What does Arjuna ask in chapter 3?": 1,
+     "if wisdom is greater than action, why this terrible action": 2,
+     "confusing speech perplexes my understanding, tell me the one way": 1,
+     "by what is a man impelled to sin, unwilling, constrained by force": 2,
+     "desire and wrath, the enemy enveloping wisdom": 2,
+     "action without attachment to the fruit of action": 2
+    },
+    {
+     "What does Arjuna ask in chapter 3?": 3,
+     "if wisdom is greater than action, why this terrible action": 1,
+     "confusing speech perplexes my understanding, tell me the one way": 2,
+     "by what is a man impelled to sin, unwilling, constrained by force": 3,
+     "desire and wrath, the enemy enveloping wisdom": 1,
+     "action without attachment to the fruit of action": 1
+    },
+    {
+     "What does Arjuna ask in chapter 3?": 2,
+     "if wisdom is greater than action, why this terrible action": 3,
+     "confusing speech perplexes my understanding, tell me the one way": 3,
+     "by what is a man impelled to sin, unwilling, constrained by force": 1,
+     "desire and wrath, the enemy enveloping wisdom": 3,
+     "action without attachment to the fruit of action": 3
+    }
+   ],
+   "rewriter_raw": [
+    "if wisdom is greater than action, why this terrible action",
+    "confusing speech perplexes my understanding, tell me the one way",
+    "by what is a man impelled to sin, unwilling, constrained by force",
+    "desire and wrath, the enemy enveloping wisdom",
+    "action without attachment to the fruit of action"
+   ]
+  }
+ },
+ {
+  "id": "sc-02",
+  "type": "speaker_chapter",
+  "question": "What doubts does Arjuna raise in chapter 6?",
+  "rewrite_off": {
+   "top10": [
+    "6.38",
+    "6.39",
+    "6.33",
+    "6.37",
+    "6.34"
+   ],
+   "scores": [
+    0.032522,
+    0.032266,
+    0.031514,
+    0.031498,
+    0.03101
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Arjuna",
+    "chapter": 6
+   },
+   "queries": [
+    "What doubts does Arjuna raise in chapter 6?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.37",
+    "6.34",
+    "6.38",
+    "6.33",
+    "6.39"
+   ],
+   "scores": [
+    0.096039,
+    0.095799,
+    0.095551,
+    0.094773,
+    0.094269
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Arjuna",
+    "chapter": 6
+   },
+   "queries": [
+    "What doubts does Arjuna raise in chapter 6?",
+    "the mind is restless, turbulent, strong and unyielding",
+    "the mind restrained by practice and dispassion",
+    "he who is not controlled, whose mind wanders from yoga",
+    "fallen from both, perisheth like a rent cloud",
+    "the man of good deeds treadeth no path of woe"
+   ],
+   "query_ranks": [
+    {
+     "What doubts does Arjuna raise in chapter 6?": 4,
+     "the mind is restless, turbulent, strong and unyielding": 3,
+     "the mind restrained by practice and dispassion": 2,
+     "he who is not controlled, whose mind wanders from yoga": 1,
+     "fallen from both, perisheth like a rent cloud": 4,
+     "the man of good deeds treadeth no path of woe": 1
+    },
+    {
+     "What doubts does Arjuna raise in chapter 6?": 5,
+     "the mind is restless, turbulent, strong and unyielding": 1,
+     "the mind restrained by practice and dispassion": 1,
+     "he who is not controlled, whose mind wanders from yoga": 3,
+     "fallen from both, perisheth like a rent cloud": 2,
+     "the man of good deeds treadeth no path of woe": 4
+    },
+    {
+     "What doubts does Arjuna raise in chapter 6?": 1,
+     "the mind is restless, turbulent, strong and unyielding": 4,
+     "the mind restrained by practice and dispassion": 5,
+     "he who is not controlled, whose mind wanders from yoga": 4,
+     "fallen from both, perisheth like a rent cloud": 1,
+     "the man of good deeds treadeth no path of woe": 2
+    },
+    {
+     "What doubts does Arjuna raise in chapter 6?": 3,
+     "the mind is restless, turbulent, strong and unyielding": 2,
+     "the mind restrained by practice and dispassion": 3,
+     "he who is not controlled, whose mind wanders from yoga": 2,
+     "fallen from both, perisheth like a rent cloud": 5,
+     "the man of good deeds treadeth no path of woe": 5
+    },
+    {
+     "What doubts does Arjuna raise in chapter 6?": 2,
+     "the mind is restless, turbulent, strong and unyielding": 5,
+     "the mind restrained by practice and dispassion": 4,
+     "he who is not controlled, whose mind wanders from yoga": 5,
+     "fallen from both, perisheth like a rent cloud": 3,
+     "the man of good deeds treadeth no path of woe": 3
+    }
+   ],
+   "rewriter_raw": [
+    "the mind is restless, turbulent, strong and unyielding",
+    "the mind restrained by practice and dispassion",
+    "he who is not controlled, whose mind wanders from yoga",
+    "fallen from both, perisheth like a rent cloud",
+    "the man of good deeds treadeth no path of woe"
+   ]
+  }
+ },
+ {
+  "id": "sc-03",
+  "type": "speaker_chapter",
+  "question": "In chapter 1, what does Duryodhana say to his teacher?",
+  "rewrite_off": {
+   "top10": [
+    "1.2",
+    "1.3",
+    "1.5",
+    "1.8",
+    "1.6",
+    "1.10",
+    "1.11",
+    "1.7",
+    "1.4",
+    "1.9"
+   ],
+   "scores": [
+    0.032522,
+    0.032522,
+    0.031258,
+    0.031258,
+    0.030331,
+    0.030118,
+    0.029631,
+    0.029437,
+    0.029211,
+    0.02904
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": 1
+   },
+   "queries": [
+    "In chapter 1, what does Duryodhana say to his teacher?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "1.4",
+    "1.10",
+    "1.3",
+    "1.2",
+    "1.18",
+    "1.8",
+    "1.7",
+    "1.11",
+    "1.9",
+    "1.20"
+   ],
+   "scores": [
+    0.075503,
+    0.074822,
+    0.065045,
+    0.062644,
+    0.062079,
+    0.062048,
+    0.059056,
+    0.046439,
+    0.04534,
+    0.032002
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": 1
+   },
+   "queries": [
+    "In chapter 1, what does Duryodhana say to his teacher?",
+    "Duryodhana approaching his teacher spoke these words",
+    "behold this mighty army of the sons of Pandu",
+    "arrayed by the son of Drupada, thy wise disciple",
+    "heroes, mighty archers, equal in battle to Bhima and Arjuna",
+    "our army commanded by Bhishma is insufficient"
+   ],
+   "query_ranks": [
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 9,
+     "Duryodhana approaching his teacher spoke these words": 10,
+     "behold this mighty army of the sons of Pandu": 8,
+     "arrayed by the son of Drupada, thy wise disciple": 4,
+     "heroes, mighty archers, equal in battle to Bhima and Arjuna": 1
+    },
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 6,
+     "Duryodhana approaching his teacher spoke these words": 8,
+     "behold this mighty army of the sons of Pandu": 10,
+     "heroes, mighty archers, equal in battle to Bhima and Arjuna": 10,
+     "our army commanded by Bhishma is insufficient": 1
+    },
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 2,
+     "Duryodhana approaching his teacher spoke these words": 2,
+     "behold this mighty army of the sons of Pandu": 1,
+     "arrayed by the son of Drupada, thy wise disciple": 1
+    },
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 1,
+     "Duryodhana approaching his teacher spoke these words": 1,
+     "arrayed by the son of Drupada, thy wise disciple": 6,
+     "our army commanded by Bhishma is insufficient": 8
+    },
+    {
+     "behold this mighty army of the sons of Pandu": 6,
+     "arrayed by the son of Drupada, thy wise disciple": 2,
+     "heroes, mighty archers, equal in battle to Bhima and Arjuna": 7,
+     "our army commanded by Bhishma is insufficient": 3
+    },
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 4,
+     "Duryodhana approaching his teacher spoke these words": 3,
+     "heroes, mighty archers, equal in battle to Bhima and Arjuna": 4,
+     "our army commanded by Bhishma is insufficient": 7
+    },
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 8,
+     "Duryodhana approaching his teacher spoke these words": 6,
+     "arrayed by the son of Drupada, thy wise disciple": 8,
+     "our army commanded by Bhishma is insufficient": 9
+    },
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 7,
+     "Duryodhana approaching his teacher spoke these words": 5,
+     "our army commanded by Bhishma is insufficient": 2
+    },
+    {
+     "In chapter 1, what does Duryodhana say to his teacher?": 10,
+     "Duryodhana approaching his teacher spoke these words": 7,
+     "heroes, mighty archers, equal in battle to Bhima and Arjuna": 2
+    },
+    {
+     "behold this mighty army of the sons of Pandu": 2,
+     "arrayed by the son of Drupada, thy wise disciple": 3
+    }
+   ],
+   "rewriter_raw": [
+    "Duryodhana approaching his teacher spoke these words",
+    "behold this mighty army of the sons of Pandu",
+    "arrayed by the son of Drupada, thy wise disciple",
+    "heroes, mighty archers, equal in battle to Bhima and Arjuna",
+    "our army commanded by Bhishma is insufficient"
+   ]
+  }
+ },
+ {
+  "id": "sc-04",
+  "type": "speaker_chapter",
+  "question": "What question does Dhritarashtra ask Sanjaya?",
+  "rewrite_off": {
+   "top10": [
+    "1.1"
+   ],
+   "scores": [
+    0.032787
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Dhritarashtra",
+    "chapter": null
+   },
+   "queries": [
+    "What question does Dhritarashtra ask Sanjaya?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "1.1"
+   ],
+   "scores": [
+    0.081967
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Dhritarashtra",
+    "chapter": null
+   },
+   "queries": [
+    "What question does Dhritarashtra ask Sanjaya?",
+    "Dhritarashtra said: on the holy plain of Kurukshetra",
+    "gathered together eager for battle, my people and the sons of Pandu",
+    "what did they do, O Sanjaya",
+    "Sanjaya said: Duryodhana seeing the army of the Pandavas"
+   ],
+   "query_ranks": [
+    {
+     "What question does Dhritarashtra ask Sanjaya?": 1,
+     "Dhritarashtra said: on the holy plain of Kurukshetra": 1,
+     "gathered together eager for battle, my people and the sons of Pandu": 1,
+     "what did they do, O Sanjaya": 1,
+     "Sanjaya said: Duryodhana seeing the army of the Pandavas": 1
+    }
+   ],
+   "rewriter_raw": [
+    "Dhritarashtra said: on the holy plain of Kurukshetra",
+    "gathered together eager for battle, my people and the sons of Pandu",
+    "what did they do, O Sanjaya",
+    "Sanjaya said: Duryodhana seeing the army of the Pandavas"
+   ]
+  }
+ },
+ {
+  "id": "sc-05",
+  "type": "speaker_chapter",
+  "question": "What does Sanjaya say at the very end of the Gita?",
+  "rewrite_off": {
+   "top10": [
+    "18.74",
+    "1.15",
+    "1.16",
+    "2.1",
+    "11.11",
+    "11.9",
+    "1.6",
+    "11.10",
+    "18.76",
+    "1.8"
+   ],
+   "scores": [
+    0.032787,
+    0.029911,
+    0.029116,
+    0.029031,
+    0.027032,
+    0.026838,
+    0.026779,
+    0.026611,
+    0.026511,
+    0.026481
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Sanjaya",
+    "chapter": null
+   },
+   "queries": [
+    "What does Sanjaya say at the very end of the Gita?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "18.74",
+    "18.76",
+    "18.78",
+    "18.75",
+    "11.9",
+    "18.77",
+    "11.11",
+    "11.35",
+    "11.12",
+    "11.50"
+   ],
+   "scores": [
+    0.095301,
+    0.078257,
+    0.078248,
+    0.07821,
+    0.077952,
+    0.063292,
+    0.059082,
+    0.045935,
+    0.043911,
+    0.030777
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": "Sanjaya",
+    "chapter": null
+   },
+   "queries": [
+    "What does Sanjaya say at the very end of the Gita?",
+    "wherever is Krishna, the Lord of Yoga, there is prosperity and victory",
+    "wherever is Partha, the archer, there is victory and sure policy",
+    "remembering this marvellous and holy dialogue, I rejoice again and again",
+    "by the favour of Vyasa I heard this supreme secret Yoga",
+    "remembering that most marvellous form of Hari, great is my wonder"
+   ],
+   "query_ranks": [
+    {
+     "What does Sanjaya say at the very end of the Gita?": 1,
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 6,
+     "wherever is Partha, the archer, there is victory and sure policy": 2,
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 3,
+     "by the favour of Vyasa I heard this supreme secret Yoga": 2,
+     "remembering that most marvellous form of Hari, great is my wonder": 4
+    },
+    {
+     "What does Sanjaya say at the very end of the Gita?": 9,
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 4,
+     "wherever is Partha, the archer, there is victory and sure policy": 3,
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 1,
+     "remembering that most marvellous form of Hari, great is my wonder": 3
+    },
+    {
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 1,
+     "wherever is Partha, the archer, there is victory and sure policy": 1,
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 7,
+     "by the favour of Vyasa I heard this supreme secret Yoga": 5,
+     "remembering that most marvellous form of Hari, great is my wonder": 6
+    },
+    {
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 2,
+     "wherever is Partha, the archer, there is victory and sure policy": 6,
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 6,
+     "by the favour of Vyasa I heard this supreme secret Yoga": 1,
+     "remembering that most marvellous form of Hari, great is my wonder": 5
+    },
+    {
+     "What does Sanjaya say at the very end of the Gita?": 6,
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 3,
+     "wherever is Partha, the archer, there is victory and sure policy": 7,
+     "by the favour of Vyasa I heard this supreme secret Yoga": 3,
+     "remembering that most marvellous form of Hari, great is my wonder": 2
+    },
+    {
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 5,
+     "wherever is Partha, the archer, there is victory and sure policy": 5,
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 2,
+     "remembering that most marvellous form of Hari, great is my wonder": 1
+    },
+    {
+     "What does Sanjaya say at the very end of the Gita?": 5,
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 8,
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 8,
+     "remembering that most marvellous form of Hari, great is my wonder": 10
+    },
+    {
+     "wherever is Krishna, the Lord of Yoga, there is prosperity and victory": 7,
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 5,
+     "by the favour of Vyasa I heard this supreme secret Yoga": 4
+    },
+    {
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 9,
+     "by the favour of Vyasa I heard this supreme secret Yoga": 7,
+     "remembering that most marvellous form of Hari, great is my wonder": 9
+    },
+    {
+     "remembering this marvellous and holy dialogue, I rejoice again and again": 4,
+     "by the favour of Vyasa I heard this supreme secret Yoga": 6
+    }
+   ],
+   "rewriter_raw": [
+    "wherever is Krishna, the Lord of Yoga, there is prosperity and victory",
+    "wherever is Partha, the archer, there is victory and sure policy",
+    "remembering this marvellous and holy dialogue, I rejoice again and again",
+    "by the favour of Vyasa I heard this supreme secret Yoga",
+    "remembering that most marvellous form of Hari, great is my wonder"
+   ]
+  }
+ },
+ {
+  "id": "na-01",
+  "type": "not_addressed",
+  "question": "How should I invest my retirement savings according to the Gita?",
+  "rewrite_off": {
+   "top10": [
+    "18.5",
+    "18.3",
+    "18.6",
+    "3.25",
+    "2.8",
+    "3.22",
+    "2.5",
+    "18.29",
+    "3.24",
+    "8.4"
+   ],
+   "scores": [
+    0.032522,
+    0.032266,
+    0.031281,
+    0.026879,
+    0.025125,
+    0.023965,
+    0.020915,
+    0.015873,
+    0.015625,
+    0.015625
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How should I invest my retirement savings according to the Gita?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "2.40",
+    "2.56",
+    "3.25",
+    "2.62",
+    "2.64",
+    "2.65",
+    "2.47",
+    "2.71",
+    "4.12",
+    "18.5"
+   ],
+   "scores": [
+    0.046423,
+    0.032266,
+    0.032018,
+    0.03101,
+    0.030415,
+    0.03031,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "How should I invest my retirement savings according to the Gita?",
+    "the fruit of action, not attached to results",
+    "equal-minded in success and failure, gain and loss",
+    "free from craving, greed and desire for wealth",
+    "fear and anxiety, the steadfast mind at peace",
+    "the wise renounce attachment, content with what comes"
+   ],
+   "query_ranks": [
+    {
+     "the fruit of action, not attached to results": 7,
+     "equal-minded in success and failure, gain and loss": 4,
+     "fear and anxiety, the steadfast mind at peace": 3
+    },
+    {
+     "free from craving, greed and desire for wealth": 3,
+     "fear and anxiety, the steadfast mind at peace": 1
+    },
+    {
+     "How should I invest my retirement savings according to the Gita?": 4,
+     "the wise renounce attachment, content with what comes": 1
+    },
+    {
+     "free from craving, greed and desire for wealth": 4,
+     "the wise renounce attachment, content with what comes": 5
+    },
+    {
+     "free from craving, greed and desire for wealth": 2,
+     "fear and anxiety, the steadfast mind at peace": 10
+    },
+    {
+     "free from craving, greed and desire for wealth": 5,
+     "fear and anxiety, the steadfast mind at peace": 7
+    },
+    {
+     "the fruit of action, not attached to results": 1
+    },
+    {
+     "free from craving, greed and desire for wealth": 1
+    },
+    {
+     "equal-minded in success and failure, gain and loss": 1
+    },
+    {
+     "How should I invest my retirement savings according to the Gita?": 1
+    }
+   ],
+   "rewriter_raw": [
+    "the fruit of action, not attached to results",
+    "equal-minded in success and failure, gain and loss",
+    "free from craving, greed and desire for wealth",
+    "fear and anxiety, the steadfast mind at peace",
+    "the wise renounce attachment, content with what comes"
+   ]
+  }
+ },
+ {
+  "id": "na-02",
+  "type": "not_addressed",
+  "question": "What does the Gita say about climate change?",
+  "rewrite_off": {
+   "top10": [
+    "18.3",
+    "8.4",
+    "3.42",
+    "16.8",
+    "3.2",
+    "1.20",
+    "9.27",
+    "10.9",
+    "13.2",
+    "2.16"
+   ],
+   "scores": [
+    0.028629,
+    0.027826,
+    0.016393,
+    0.016393,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625,
+    0.015625,
+    0.015385
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about climate change?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "9.27",
+    "4.21",
+    "5.14",
+    "3.12",
+    "3.16",
+    "3.20",
+    "3.39",
+    "18.3",
+    "18.61",
+    "3.25"
+   ],
+   "scores": [
+    0.031054,
+    0.028571,
+    0.028571,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016129
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about climate change?",
+    "sacrifice sustains the world, the wheel set revolving",
+    "he who eats without offering is a thief",
+    "desire insatiable as fire, greed",
+    "acting for the welfare of the world, lokasangraha",
+    "the Lord dwells in all beings, seeing the Self in all"
+   ],
+   "query_ranks": [
+    {
+     "What does the Gita say about climate change?": 7,
+     "he who eats without offering is a thief": 2
+    },
+    {
+     "he who eats without offering is a thief": 10,
+     "desire insatiable as fire, greed": 10
+    },
+    {
+     "acting for the welfare of the world, lokasangraha": 10,
+     "the Lord dwells in all beings, seeing the Self in all": 10
+    },
+    {
+     "he who eats without offering is a thief": 1
+    },
+    {
+     "sacrifice sustains the world, the wheel set revolving": 1
+    },
+    {
+     "acting for the welfare of the world, lokasangraha": 1
+    },
+    {
+     "desire insatiable as fire, greed": 1
+    },
+    {
+     "What does the Gita say about climate change?": 1
+    },
+    {
+     "the Lord dwells in all beings, seeing the Self in all": 1
+    },
+    {
+     "acting for the welfare of the world, lokasangraha": 2
+    }
+   ],
+   "rewriter_raw": [
+    "sacrifice sustains the world, the wheel set revolving",
+    "he who eats without offering is a thief",
+    "desire insatiable as fire, greed",
+    "acting for the welfare of the world, lokasangraha",
+    "the Lord dwells in all beings, seeing the Self in all"
+   ]
+  }
+ },
+ {
+  "id": "na-03",
+  "type": "not_addressed",
+  "question": "What does the Gita say about using social media?",
+  "rewrite_off": {
+   "top10": [
+    "18.1",
+    "18.3",
+    "8.4",
+    "16.8",
+    "17.26",
+    "3.22",
+    "1.20",
+    "4.15",
+    "10.9",
+    "11.31"
+   ],
+   "scores": [
+    0.028439,
+    0.027118,
+    0.025245,
+    0.016393,
+    0.016393,
+    0.016129,
+    0.015873,
+    0.015873,
+    0.015625,
+    0.015625
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about using social media?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "3.34",
+    "2.62",
+    "2.59",
+    "2.64",
+    "15.9",
+    "10.9",
+    "6.34",
+    "14.25",
+    "17.15",
+    "18.1"
+   ],
+   "scores": [
+    0.032266,
+    0.031778,
+    0.030798,
+    0.030331,
+    0.029644,
+    0.028986,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What does the Gita say about using social media?",
+    "the senses and sense-objects, restraining the senses",
+    "the restless mind, hard to curb like the wind",
+    "desire and attachment arising from dwelling on objects",
+    "equal-minded in praise and blame, honour and dishonour",
+    "speech causing no annoyance, truthful, pleasant and beneficial"
+   ],
+   "query_ranks": [
+    {
+     "the senses and sense-objects, restraining the senses": 1,
+     "desire and attachment arising from dwelling on objects": 3
+    },
+    {
+     "the senses and sense-objects, restraining the senses": 5,
+     "desire and attachment arising from dwelling on objects": 1
+    },
+    {
+     "the senses and sense-objects, restraining the senses": 3,
+     "desire and attachment arising from dwelling on objects": 7
+    },
+    {
+     "the senses and sense-objects, restraining the senses": 4,
+     "desire and attachment arising from dwelling on objects": 8
+    },
+    {
+     "the senses and sense-objects, restraining the senses": 6,
+     "desire and attachment arising from dwelling on objects": 9
+    },
+    {
+     "What does the Gita say about using social media?": 9,
+     "speech causing no annoyance, truthful, pleasant and beneficial": 9
+    },
+    {
+     "the restless mind, hard to curb like the wind": 1
+    },
+    {
+     "equal-minded in praise and blame, honour and dishonour": 1
+    },
+    {
+     "speech causing no annoyance, truthful, pleasant and beneficial": 1
+    },
+    {
+     "What does the Gita say about using social media?": 1
+    }
+   ],
+   "rewriter_raw": [
+    "the senses and sense-objects, restraining the senses",
+    "the restless mind, hard to curb like the wind",
+    "desire and attachment arising from dwelling on objects",
+    "equal-minded in praise and blame, honour and dishonour",
+    "speech causing no annoyance, truthful, pleasant and beneficial"
+   ]
+  }
+ },
+ {
+  "id": "na-04",
+  "type": "not_addressed",
+  "question": "What parenting techniques does the Gita recommend for teenagers?",
+  "rewrite_off": {
+   "top10": [
+    "5.1",
+    "2.13",
+    "18.6",
+    "2.40",
+    "5.11",
+    "6.35",
+    "18.3",
+    "4.42",
+    "3.1",
+    "6.4"
+   ],
+   "scores": [
+    0.016393,
+    0.016129,
+    0.015873,
+    0.015625,
+    0.015385,
+    0.015152,
+    0.014925,
+    0.014706,
+    0.014493,
+    0.014286
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What parenting techniques does the Gita recommend for teenagers?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "6.35",
+    "5.29",
+    "2.13",
+    "13.7",
+    "5.11",
+    "16.2",
+    "2.7",
+    "3.21",
+    "4.20",
+    "5.1"
+   ],
+   "scores": [
+    0.031545,
+    0.031258,
+    0.031054,
+    0.030303,
+    0.02967,
+    0.028986,
+    0.016393,
+    0.016393,
+    0.016393,
+    0.016393
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "What parenting techniques does the Gita recommend for teenagers?",
+    "teacher instructs the disciple with compassion",
+    "what the great man doeth, other men also do",
+    "action without attachment to the fruit of action",
+    "the restless mind curbed by practice and dispassion",
+    "patience, forgiveness, and harmlessness toward all beings"
+   ],
+   "query_ranks": [
+    {
+     "What parenting techniques does the Gita recommend for teenagers?": 6,
+     "the restless mind curbed by practice and dispassion": 1
+    },
+    {
+     "teacher instructs the disciple with compassion": 5,
+     "patience, forgiveness, and harmlessness toward all beings": 3
+    },
+    {
+     "What parenting techniques does the Gita recommend for teenagers?": 2,
+     "teacher instructs the disciple with compassion": 7
+    },
+    {
+     "teacher instructs the disciple with compassion": 6,
+     "patience, forgiveness, and harmlessness toward all beings": 6
+    },
+    {
+     "What parenting techniques does the Gita recommend for teenagers?": 5,
+     "action without attachment to the fruit of action": 10
+    },
+    {
+     "teacher instructs the disciple with compassion": 9,
+     "patience, forgiveness, and harmlessness toward all beings": 9
+    },
+    {
+     "teacher instructs the disciple with compassion": 1
+    },
+    {
+     "what the great man doeth, other men also do": 1
+    },
+    {
+     "action without attachment to the fruit of action": 1
+    },
+    {
+     "What parenting techniques does the Gita recommend for teenagers?": 1
+    }
+   ],
+   "rewriter_raw": [
+    "teacher instructs the disciple with compassion",
+    "what the great man doeth, other men also do",
+    "action without attachment to the fruit of action",
+    "the restless mind curbed by practice and dispassion",
+    "patience, forgiveness, and harmlessness toward all beings"
+   ]
+  }
+ },
+ {
+  "id": "na-05",
+  "type": "not_addressed",
+  "question": "Does the Gita say whether eating meat is allowed?",
+  "rewrite_off": {
+   "top10": [
+    "6.17",
+    "18.3",
+    "2.5",
+    "16.8",
+    "9.27",
+    "6.16",
+    "2.38",
+    "5.8",
+    "18.72",
+    "4.31"
+   ],
+   "scores": [
+    0.031514,
+    0.028219,
+    0.016393,
+    0.016393,
+    0.016129,
+    0.015873,
+    0.015625,
+    0.015625,
+    0.015385,
+    0.015152
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "Does the Gita say whether eating meat is allowed?"
+   ],
+   "query_ranks": null
+  },
+  "rewrite_on": {
+   "top10": [
+    "17.7",
+    "17.10",
+    "17.8",
+    "17.9",
+    "15.14",
+    "3.14",
+    "6.17",
+    "9.27",
+    "6.16",
+    "3.13"
+   ],
+   "scores": [
+    0.048395,
+    0.048147,
+    0.048139,
+    0.046439,
+    0.045242,
+    0.044836,
+    0.032018,
+    0.031514,
+    0.030077,
+    0.028986
+   ],
+   "route": "search",
+   "filters": {
+    "speaker": null,
+    "chapter": null
+   },
+   "queries": [
+    "Does the Gita say whether eating meat is allowed?",
+    "foods dear to the pure, rajasic and tamasic food",
+    "stale, putrid and impure food dear to the dark",
+    "harmlessness to all beings",
+    "offering a leaf, a flower, a fruit with devotion",
+    "temperate in eating, moderate in food"
+   ],
+   "query_ranks": [
+    {
+     "foods dear to the pure, rajasic and tamasic food": 3,
+     "stale, putrid and impure food dear to the dark": 2,
+     "temperate in eating, moderate in food": 1
+    },
+    {
+     "foods dear to the pure, rajasic and tamasic food": 4,
+     "stale, putrid and impure food dear to the dark": 1,
+     "temperate in eating, moderate in food": 2
+    },
+    {
+     "foods dear to the pure, rajasic and tamasic food": 1,
+     "stale, putrid and impure food dear to the dark": 3,
+     "temperate in eating, moderate in food": 3
+    },
+    {
+     "foods dear to the pure, rajasic and tamasic food": 2,
+     "stale, putrid and impure food dear to the dark": 7,
+     "temperate in eating, moderate in food": 5
+    },
+    {
+     "foods dear to the pure, rajasic and tamasic food": 5,
+     "stale, putrid and impure food dear to the dark": 8,
+     "temperate in eating, moderate in food": 6
+    },
+    {
+     "foods dear to the pure, rajasic and tamasic food": 7,
+     "stale, putrid and impure food dear to the dark": 4,
+     "temperate in eating, moderate in food": 10
+    },
+    {
+     "Does the Gita say whether eating meat is allowed?": 1,
+     "temperate in eating, moderate in food": 4
+    },
+    {
+     "Does the Gita say whether eating meat is allowed?": 5,
+     "offering a leaf, a flower, a fruit with devotion": 2
+    },
+    {
+     "Does the Gita say whether eating meat is allowed?": 6,
+     "temperate in eating, moderate in food": 7
+    },
+    {
+     "foods dear to the pure, rajasic and tamasic food": 9,
+     "stale, putrid and impure food dear to the dark": 9
+    }
+   ],
+   "rewriter_raw": [
+    "foods dear to the pure, rajasic and tamasic food",
+    "stale, putrid and impure food dear to the dark",
+    "harmlessness to all beings",
+    "offering a leaf, a flower, a fruit with devotion",
+    "temperate in eating, moderate in food"
+   ]
+  }
+ }
+]
