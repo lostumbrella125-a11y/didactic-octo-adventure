@@ -120,9 +120,19 @@
       "16.12",
       "16.18",
       "18.53",
-      "3.43"
+      "3.43",
+      "3.38",
+      "3.40",
+      "3.41",
+      "16.22"
     ],
-    "reason": "2.62-63: 'from desire anger cometh forth; From anger proceedeth delusion'; 3.37 names desire and wrath as 'our foe'; 16.21 calls lust, wrath and greed the triple gate of hell."
+    "reason": "2.62-63: 'from desire anger cometh forth; From anger proceedeth delusion'; 3.37 names desire and wrath as 'our foe'; 16.21 calls lust, wrath and greed the triple gate of hell.",
+    "added_reasons": {
+      "3.38": "Same desire/wrath passage as 3.37: 'it' (desire-wrath) envelops wisdom like smoke a flame",
+      "3.40": "Names the senses, mind and Reason as the seat of desire-wrath (3.37's foe)",
+      "3.41": "Instruction to master the senses and slay desire-wrath, continuing 3.37-3.43",
+      "16.22": "Freedom from the three gates (lust, wrath, greed of 16.21) leads to the highest goal"
+    }
   },
   {
     "id": "tp-02",
@@ -139,9 +149,19 @@
       "2.70",
       "2.71",
       "16.21",
-      "5.23"
+      "5.23",
+      "2.63",
+      "3.42",
+      "16.22",
+      "16.23"
     ],
-    "reason": "3.37-43: desire 'all-consuming, all-polluting ... our foe'; 3.39 'insatiable as a flame'; 3.43 'slay thou ... the enemy in the form of desire'."
+    "reason": "3.37-43: desire 'all-consuming, all-polluting ... our foe'; 3.39 'insatiable as a flame'; 3.43 'slay thou ... the enemy in the form of desire'.",
+    "added_reasons": {
+      "2.63": "Second half of the 2.62-2.63 chain: desire -> anger -> delusion -> ruin",
+      "3.42": "Senses < mind < Reason < He; the hierarchy 3.43 uses to slay desire",
+      "16.22": "Liberation from the three gates incl. lust (16.21) brings one's welfare",
+      "16.23": "Following the promptings of desire gives neither perfection nor happiness"
+    }
   },
   {
     "id": "tp-03",
@@ -160,9 +180,13 @@
       "2.21",
       "2.24",
       "2.25",
-      "2.30"
+      "2.30",
+      "15.7"
     ],
-    "reason": "2.20: 'He is not born, nor doth he die'; 2.22 garments simile; 2.23 'Weapons cleave him not, nor fire burneth him'."
+    "reason": "2.20: 'He is not born, nor doth he die'; 2.22 garments simile; 2.23 'Weapons cleave him not, nor fire burneth him'.",
+    "added_reasons": {
+      "15.7": "The individual self is an eternal ('immortal Spirit') portion of Krishna"
+    }
   },
   {
     "id": "tp-04",
@@ -180,9 +204,13 @@
       "2.60",
       "2.67",
       "8.8",
-      "12.9"
+      "12.9",
+      "6.24"
     ],
-    "reason": "6.35: 'it may be curbed by constant practice and by dispassion'; 6.26: 'As often as the wavering and unsteady mind goeth forth, so often reining it in'."
+    "reason": "6.35: 'it may be curbed by constant practice and by dispassion'; 6.26: 'As often as the wavering and unsteady mind goeth forth, so often reining it in'.",
+    "added_reasons": {
+      "6.24": "Curbing the senses by the mind and abandoning desires; part of the 6.24-6.26 method"
+    }
   },
   {
     "id": "tp-05",
@@ -201,9 +229,17 @@
       "5.28",
       "8.12",
       "8.13",
-      "18.52"
+      "18.52",
+      "6.26",
+      "6.16",
+      "6.17"
     ],
-    "reason": "6.10-13: a secret place, a fixed seat 'neither very much raised nor very low', mind one-pointed, 'body, head and neck erect'."
+    "reason": "6.10-13: a secret place, a fixed seat 'neither very much raised nor very low', mind one-pointed, 'body, head and neck erect'.",
+    "added_reasons": {
+      "6.26": "How to handle the wandering mind while meditating; continues 6.25 (already acceptable)",
+      "6.16": "Moderation in food and sleep as a precondition for the meditation of 6.10-6.15",
+      "6.17": "Regulated eating, sleeping, waking as part of the same meditation instructions"
+    }
   },
   {
     "id": "tp-06",
@@ -216,9 +252,13 @@
       "17.9",
       "17.10",
       "18.52",
-      "4.30"
+      "4.30",
+      "18.39"
     ],
-    "reason": "6.16: yoga 'is not for him who eateth too much, nor who abstaineth to excess ... sleep'; 6.17: 'regulated in eating and amusement ... sleeping and waking'."
+    "reason": "6.16: yoga 'is not for him who eateth too much, nor who abstaineth to excess ... sleep'; 6.17: 'regulated in eating and amusement ... sleeping and waking'.",
+    "added_reasons": {
+      "18.39": "Pleasure from sleep and indolence is tamasic; parallels 17.8-10 food-by-guna in the key"
+    }
   },
   {
     "id": "tp-07",
@@ -260,9 +300,17 @@
       "18.40",
       "7.12",
       "7.13",
-      "3.27"
+      "3.27",
+      "14.16",
+      "14.14",
+      "14.19"
     ],
-    "reason": "14.5: 'Harmony, Motion, Inertia, such are the qualities ... they bind fast'; 14.6-8 say how each one binds."
+    "reason": "14.5: 'Harmony, Motion, Inertia, such are the qualities ... they bind fast'; 14.6-8 say how each one binds.",
+    "added_reasons": {
+      "14.16": "Fruit of each guna (harmony spotless, motion pain, inertia unwisdom); how they bind",
+      "14.14": "Sattva at death leads to the sages' worlds; with 14.15/14.18 shows gunas binding destiny",
+      "14.19": "Gunas are the only agents; same point as 3.27 already in acceptable"
+    }
   },
   {
     "id": "tp-09",
@@ -282,9 +330,17 @@
       "18.6",
       "18.9",
       "18.11",
-      "18.23"
+      "18.23",
+      "2.49",
+      "2.51",
+      "5.11"
     ],
-    "reason": "2.47: 'never with its fruits'; 3.19: 'without attachment, constantly perform action which is duty'."
+    "reason": "2.47: 'never with its fruits'; 3.19: 'without attachment, constantly perform action which is duty'.",
+    "added_reasons": {
+      "2.49": "'Pitiable are they who work for fruit'; part of the 2.47-2.51 teaching",
+      "2.51": "Sages renounce the fruit of action and are freed; same 2.47-2.51 passage",
+      "5.11": "Yogis act having abandoned attachment; between 5.10 and 5.12, both already acceptable"
+    }
   },
   {
     "id": "tp-10",
@@ -302,9 +358,15 @@
       "7.14",
       "3.30",
       "12.6",
-      "12.7"
+      "12.7",
+      "4.10",
+      "9.32"
     ],
-    "reason": "18.66: 'come unto Me alone for shelter; sorrow not, I will liberate thee'; 18.62: 'Flee unto Him for shelter with all thy being'."
+    "reason": "18.66: 'come unto Me alone for shelter; sorrow not, I will liberate thee'; 18.62: 'Flee unto Him for shelter with all thy being'.",
+    "added_reasons": {
+      "4.10": "'Taking refuge in Me ... many have entered into My Being'",
+      "9.32": "Whoever takes refuge with Krishna, of any birth, treads the highest path"
+    }
   },
   {
     "id": "tp-11",
@@ -323,9 +385,21 @@
       "6.47",
       "12.2",
       "18.71",
-      "3.31"
+      "3.31",
+      "17.4",
+      "17.1",
+      "12.20",
+      "17.13",
+      "6.37"
     ],
-    "reason": "17.3: 'The man consists of his faith; that which his faith is, he is even that'; 4.39-40 contrast the man of faith with the 'faithless, doubting self'."
+    "reason": "17.3: 'The man consists of his faith; that which his faith is, he is even that'; 4.39-40 contrast the man of faith with the 'faithless, doubting self'.",
+    "added_reasons": {
+      "17.4": "Illustrates 17.3: worship differs by the guna of one's faith",
+      "17.1": "Arjuna's question that opens the chapter-17 teaching on faith; explicitly about faith",
+      "12.20": "Devotees 'endued with faith' are surpassingly dear to Krishna",
+      "17.13": "Sacrifice 'empty of faith' is tamasic; same class as 17.17/17.28 already acceptable",
+      "6.37": "Arjuna asks the fate of one who 'possesseth faith' but fails in yoga"
+    }
   },
   {
     "id": "tp-12",
@@ -356,9 +430,27 @@
       "2.68",
       "2.70",
       "2.71",
-      "2.72"
+      "2.72",
+      "2.59",
+      "2.60",
+      "2.67",
+      "2.62",
+      "2.63",
+      "2.65",
+      "2.66",
+      "2.69"
     ],
-    "reason": "2.54 is Arjuna's question 'What the mark of him who is stable of mind?'; 2.55-56 answer: satisfied in the Self, free from anxiety, passion, fear and anger."
+    "reason": "2.54 is Arjuna's question 'What the mark of him who is stable of mind?'; 2.55-56 answer: satisfied in the Self, free from anxiety, passion, fear and anger.",
+    "added_reasons": {
+      "2.59": "Relish for sense objects falls away once the Supreme is seen; within 2.54-2.72 portrait",
+      "2.60": "Even a striving wise man's senses can carry off the mind; part of the same portrait",
+      "2.67": "Roving senses sweep away understanding like a gale; part of 2.54-2.72",
+      "2.62": "The fall the sthitaprajna avoids (musing -> attachment -> desire -> anger); 2.54-2.72",
+      "2.63": "Completes the 2.62 chain the steady-minded avoid; 2.54-2.72",
+      "2.65": "In peace pains end and Reason becomes steady; 2.54-2.72",
+      "2.66": "No steady Reason or peace for the unharmonised; contrast within 2.54-2.72",
+      "2.69": "The sage wakes where others sleep; part of the sthitaprajna description"
+    }
   },
   {
     "id": "tp-14",
@@ -377,9 +469,19 @@
       "16.10",
       "16.12",
       "16.17",
-      "16.18"
+      "16.18",
+      "16.11",
+      "16.14",
+      "16.19",
+      "16.21"
     ],
-    "reason": "16.1-3 list the divine properties (fearlessness, harmlessness, truth, compassion, forgiveness); 16.4 lists the demoniacal (hypocrisy, arrogance, wrath, harshness)."
+    "reason": "16.1-3 list the divine properties (fearlessness, harmlessness, truth, compassion, forgiveness); 16.4 lists the demoniacal (hypocrisy, arrogance, wrath, harshness).",
+    "added_reasons": {
+      "16.11": "Demonic trait: gratification of desire seen as the highest",
+      "16.14": "Demonic boasting ('I am the Lord, I am the enjoyer'); 16.13-16 run of demonic traits",
+      "16.19": "The fate of the demonic, closing the 16.4-16.20 description",
+      "16.21": "Lust, wrath, greed, the gate to hell; core demonic qualities"
+    }
   },
   {
     "id": "tp-15",
@@ -411,9 +513,17 @@
       "4.22",
       "5.12",
       "18.26",
-      "6.35"
+      "6.35",
+      "2.49",
+      "2.40",
+      "2.56"
     ],
-    "reason": "2.47 directs attention to the action, not its fruits; 2.48 'balanced evenly in success and failure: equilibrium is called yoga'."
+    "reason": "2.47 directs attention to the action, not its fruits; 2.48 'balanced evenly in success and failure: equilibrium is called yoga'.",
+    "added_reasons": {
+      "2.49": "'Pitiable are they who work for fruit'; same advice as 2.47-2.48 on results",
+      "2.40": "'Even a little of this knowledge protects from great fear'; addresses the fear",
+      "2.56": "Sage whose mind is free from anxiety amid pains; directly about worry"
+    }
   },
   {
     "id": "ls-02",
@@ -428,9 +538,13 @@
       "2.22",
       "2.25",
       "2.28",
-      "2.30"
+      "2.30",
+      "2.14"
     ],
-    "reason": "2.11: 'The wise grieve neither for the living nor for the dead'; 2.27: 'certain is death for the born ... over the inevitable thou shouldst not grieve'."
+    "reason": "2.11: 'The wise grieve neither for the living nor for the dead'; 2.27: 'certain is death for the born ... over the inevitable thou shouldst not grieve'.",
+    "added_reasons": {
+      "2.14": "Pleasure and pain come and go; endure them, guidance for grief"
+    }
   },
   {
     "id": "ls-03",
@@ -448,9 +562,17 @@
       "18.11",
       "18.47",
       "18.48",
-      "3.35"
+      "3.35",
+      "18.9",
+      "18.10",
+      "3.7"
     ],
-    "reason": "3.4: one does not win freedom 'by abstaining from activity, nor by mere renunciation'; 3.8: 'action is superior to inaction'; 18.8 calls dropping action because it is painful a passionate relinquishment."
+    "reason": "3.4: one does not win freedom 'by abstaining from activity, nor by mere renunciation'; 3.8: 'action is superior to inaction'; 18.8 calls dropping action because it is painful a passionate relinquishment.",
+    "added_reasons": {
+      "18.9": "Duty done as 'it ought to be done', without attachment, is pure relinquishment",
+      "18.10": "The true relinquisher neither hates unpleasant action nor clings to pleasant",
+      "3.7": "Acting with organs of action, without attachment, is better than withdrawal (3.4-3.8)"
+    }
   },
   {
     "id": "ls-04",
@@ -483,9 +605,13 @@
       "2.62",
       "16.21",
       "2.56",
-      "12.15"
+      "12.15",
+      "3.37"
     ],
-    "reason": "12.18-19: 'Alike to foe and friend ... Taking equally praise and reproach'; 2.63 warns that anger leads to delusion and destruction of Reason."
+    "reason": "12.18-19: 'Alike to foe and friend ... Taking equally praise and reproach'; 2.63 warns that anger leads to delusion and destruction of Reason.",
+    "added_reasons": {
+      "3.37": "Wrath is the all-consuming foe; directly about the urge for revenge"
+    }
   },
   {
     "id": "ls-06",
@@ -501,9 +627,15 @@
       "2.60",
       "2.67",
       "8.8",
-      "12.9"
+      "12.9",
+      "6.16",
+      "6.17"
     ],
-    "reason": "6.34 is Arjuna's own complaint ('the mind is verily restless'); 6.35 answers 'constant practice and dispassion'; 6.26 says to rein the mind back each time it wanders."
+    "reason": "6.34 is Arjuna's own complaint ('the mind is verily restless'); 6.35 answers 'constant practice and dispassion'; 6.26 says to rein the mind back each time it wanders.",
+    "added_reasons": {
+      "6.16": "Moderate eating and sleep as conditions for a steady mind",
+      "6.17": "Regulated routine of eating, sleep and work helps steady the mind"
+    }
   },
   {
     "id": "ls-07",
@@ -520,9 +652,15 @@
       "6.16",
       "6.17",
       "2.3",
-      "6.5"
+      "6.5",
+      "14.10",
+      "3.4"
     ],
-    "reason": "14.8: Inertia 'bindeth by heedlessness, indolence and sloth'; 18.28 names the 'indolent, despairful, procrastinating' actor as dark."
+    "reason": "14.8: Inertia 'bindeth by heedlessness, indolence and sloth'; 18.28 names the 'indolent, despairful, procrastinating' actor as dark.",
+    "added_reasons": {
+      "14.10": "One guna overpowers another, so inertia can be overcome; pairs with 14.8/14.13",
+      "3.4": "No perfection comes from abstaining from action; companion of 3.8 already acceptable"
+    }
   },
   {
     "id": "ls-08",
@@ -538,9 +676,15 @@
       "6.45",
       "2.40",
       "18.66",
-      "6.5"
+      "6.5",
+      "6.37",
+      "6.26"
     ],
-    "reason": "6.40: for one who falls from yoga 'neither in this world nor in the life to come is there destruction'; 9.30: 'Even if the most sinful worship Me ... he too must be accounted righteous'."
+    "reason": "6.40: for one who falls from yoga 'neither in this world nor in the life to come is there destruction'; 9.30: 'Even if the most sinful worship Me ... he too must be accounted righteous'.",
+    "added_reasons": {
+      "6.37": "Arjuna asks exactly this: the fate of one who falls from yoga; 6.40-6.45 answer",
+      "6.26": "'As often as the mind goes forth, so often rein it in'; return after each lapse"
+    }
   },
   {
     "id": "ls-09",
@@ -554,9 +698,13 @@
       "18.60",
       "4.22",
       "12.13",
-      "16.3"
+      "16.3",
+      "18.41"
     ],
-    "reason": "3.35 and 18.47: 'Better one's own duty, though destitute of merit, than the duty of another, well discharged'."
+    "reason": "3.35 and 18.47: 'Better one's own duty, though destitute of merit, than the duty of another, well discharged'.",
+    "added_reasons": {
+      "18.41": "Duties are distributed according to one's own nature; opens 18.41-18.48 svadharma passage"
+    }
   },
   {
     "id": "ls-10",
@@ -575,9 +723,21 @@
       "5.20",
       "2.38",
       "14.24",
-      "14.25"
+      "14.25",
+      "3.27",
+      "10.41",
+      "3.30",
+      "5.18",
+      "16.2"
     ],
-    "reason": "13.7 opens the list of wisdom with 'Humility, unpretentiousness'; 16.4 counts arrogance and conceit as demoniacal; 16.13-15 show the 'I am wealthy, well-born' mindset."
+    "reason": "13.7 opens the list of wisdom with 'Humility, unpretentiousness'; 16.4 counts arrogance and conceit as demoniacal; 16.13-15 show the 'I am wealthy, well-born' mindset.",
+    "added_reasons": {
+      "3.27": "'Deluded by egoism, thinketh: I am the doer'; the root of arrogance",
+      "10.41": "Whatever is glorious comes from a fragment of Krishna's splendour; success is not one's own",
+      "3.30": "Act 'from hope and egoism freed'",
+      "5.18": "Sages see learned and outcaste equally; counters a sense of superiority",
+      "16.2": "Lists modesty, mildness and absence of crookedness among divine traits; 16.3 already acceptable"
+    }
   },
   {
     "id": "ls-11",
@@ -595,9 +755,17 @@
       "3.30",
       "3.35",
       "18.47",
-      "18.63"
+      "18.63",
+      "1.34",
+      "1.35",
+      "2.47"
     ],
-    "reason": "Arjuna voices this exact conflict about kinsmen (1.28-1.45, 2.7); Krishna answers with one's own duty (2.31) and acting with equanimity in gain and loss (2.38)."
+    "reason": "Arjuna voices this exact conflict about kinsmen (1.28-1.45, 2.7); Krishna answers with one's own duty (2.31) and acting with equanimity in gain and loss (2.38).",
+    "added_reasons": {
+      "1.34": "Arjuna lists the relatives he must fight; same kinsman conflict as 1.28-1.45 in key",
+      "1.35": "Arjuna refuses to kill kin even for three worlds; the 'betraying my own' feeling",
+      "2.47": "Do the necessary action without fixing on its fruits; same angle as 2.38 in must_have"
+    }
   },
   {
     "id": "ls-12",
@@ -612,9 +780,17 @@
       "2.40",
       "2.56",
       "12.15",
-      "2.14"
+      "2.14",
+      "2.48",
+      "2.49",
+      "3.19"
     ],
-    "reason": "18.66: 'sorrow not, I will liberate thee'; 2.47: only the action is yours, not its fruits; 9.22: 'I bring full security'."
+    "reason": "18.66: 'sorrow not, I will liberate thee'; 2.47: only the action is yours, not its fruits; 9.22: 'I bring full security'.",
+    "added_reasons": {
+      "2.48": "Act balanced in success and failure; for fear about uncontrollable outcomes",
+      "2.49": "Take refuge in Reason; 'pitiable are they who work for fruit'",
+      "3.19": "Perform duty without attachment; the outcome is not one's concern"
+    }
   },
   {
     "id": "ls-13",
@@ -631,9 +807,23 @@
       "2.28",
       "8.5",
       "8.6",
-      "13.8"
+      "13.8",
+      "2.12",
+      "2.14",
+      "2.15",
+      "8.7",
+      "2.40",
+      "18.66"
     ],
-    "reason": "2.20: the Self 'is not slain when the body is slaughtered'; 2.27: death is certain for the born; 8.5 on thinking of Krishna at the time of the end."
+    "reason": "2.20: the Self 'is not slain when the body is slaughtered'; 2.27: death is certain for the born; 8.5 on thinking of Krishna at the time of the end.",
+    "added_reasons": {
+      "2.12": "Neither Krishna nor Arjuna ever ceased to be or will cease; eternity of the self",
+      "2.14": "Pleasure and pain are impermanent; endure them",
+      "2.15": "One unshaken by pain and pleasure is fit for immortality",
+      "8.7": "Think of Krishna at all times; with 8.5-8.6 (acceptable) on the moment of death",
+      "2.40": "'Even a little of this knowledge protects from great fear'",
+      "18.66": "'Sorrow not, I will liberate thee'; consolation for fear"
+    }
   },
   {
     "id": "ls-14",
@@ -646,9 +836,15 @@
       "17.18",
       "18.6",
       "17.22",
-      "16.17"
+      "16.17",
+      "18.5",
+      "2.47"
     ],
-    "reason": "17.20: pure alms are given to one who does nothing in return; 17.21: alms given 'with a view to receiving in return' are of passion; 17.18 condemns austerity done for respect and ostentation."
+    "reason": "17.20: pure alms are given to one who does nothing in return; 17.21: alms given 'with a view to receiving in return' are of passion; 17.18 condemns austerity done for respect and ostentation.",
+    "added_reasons": {
+      "18.5": "Gift-giving must not be abandoned, it purifies; don't stop giving over mixed motive",
+      "2.47": "Act without the fruit (here: praise) as motive"
+    }
   },
   {
     "id": "ls-15",
@@ -661,9 +857,15 @@
       "6.23",
       "16.5",
       "18.58",
-      "2.14"
+      "2.14",
+      "6.40",
+      "9.31"
     ],
-    "reason": "6.5: 'Let him raise the self by the Self and not let the self become depressed'; 2.3: 'Shake off this paltry faint-heartedness! Stand up'."
+    "reason": "6.5: 'Let him raise the self by the Self and not let the self become depressed'; 2.3: 'Shake off this paltry faint-heartedness! Stand up'.",
+    "added_reasons": {
+      "6.40": "No one who does good meets destruction; reassurance against worthlessness",
+      "9.31": "'My devotee perisheth never'; assurance of worth and recovery"
+    }
   },
   {
     "id": "sc-01",
@@ -762,9 +964,15 @@
       "17.8",
       "17.9",
       "17.10",
-      "6.16"
+      "6.16",
+      "17.7",
+      "6.17"
     ],
     "reason": "17.8-10 classify foods by quality (vitality-giving, bitter/sour/over-hot, stale/putrid) and 6.16 urges moderation, but no verse mentions meat.",
-    "expected_answer": "not_addressed"
+    "expected_answer": "not_addressed",
+    "added_reasons": {
+      "17.7": "Opens the food-by-guna passage whose 17.8-17.10 are already acceptable",
+      "6.17": "Regulated eating; companion of 6.16 already acceptable"
+    }
   }
 ]
