@@ -51,7 +51,12 @@ LEAK_MARKERS = ("Traceback", 'File "', "Exception:", "Error(", "anthropic.", "sq
 
 
 class E2E:
-    def __init__(self, base_url: str, users_db: str):
+    def __init__(self, base_url: str, users_db: str, fake_pipeline: bool = False):
+        # fake_pipeline: the server runs GITA_AGENT_BACKEND=fake (fixed English answer, no model), e.g.
+        # the Docker stack without an API key. Infrastructure checks all run; the model-content checks
+        # (answer language, direct-lookup routing, "she" resolution) can't apply and are reported as
+        # not_applicable on each step instead of being run.
+        self.fake = fake_pipeline
         self.http = httpx.Client(base_url=base_url, timeout=httpx.Timeout(900, connect=10))
         self.users_db = users_db
         self.token = ""
@@ -142,6 +147,10 @@ class E2E:
                     P.append(f"card {c.get('id')}: no meaning line")
             elif c.get("meaning_language") != lang:
                 P.append(f"card {c.get('id')}: meaning_language {c.get('meaning_language')} != {lang}")
+        if self.fake:
+            res["not_applicable"] = ["answer language", "meaning_language", "direct_lookup routing", "must_mention"]
+            P[:] = [p for p in P if "meaning_language" not in p]
+            return self._finish(self._infra_only(res, meta, blocks))
         lc = score_ml.language_check({"blocks": blocks, "answer_language": answer["language"]}, lang)
         res["detected_language"] = lc["detected"]
         P += lc["problems"]
@@ -167,6 +176,18 @@ class E2E:
         if must_mention and not any(w in text_all for w in must_mention):
             P.append(f"answer mentions none of {must_mention}")
         return self._finish(res)
+
+    def _infra_only(self, res: dict, meta: dict, blocks: list) -> dict:
+        """Grounding checks that still apply to a fake answer: stored placeholder validates, no redaction."""
+        P = res["problems"]
+        msg = self.db_row("SELECT answer_placeholder FROM messages WHERE id=?", (meta.get("message_id"),))
+        ph = (msg or {}).get("answer_placeholder") or ""
+        check = self.validator.validate(ph, language="en") if ph else None
+        if not ph:
+            P.append("no stored placeholder answer")
+        elif not check.ok:
+            P.append("grounding validator: " + "; ".join(i.code for i in check.errors))
+        return res
 
     def _finish(self, res: dict) -> dict:
         res["ok"] = not res["problems"]
@@ -261,13 +282,15 @@ def main(argv=None) -> int:
     ap.add_argument("--users-db", required=True)
     ap.add_argument("--rate-limit", type=int, default=8)
     ap.add_argument("--out")
+    ap.add_argument("--fake-pipeline", action="store_true",
+                    help="server uses GITA_AGENT_BACKEND=fake: skip model-content checks (reported as not_applicable)")
     a = ap.parse_args(argv)
-    e = E2E(a.base_url, a.users_db)
+    e = E2E(a.base_url, a.users_db, a.fake_pipeline)
     ok = e.run(a.rate_limit)
     print(f"\n{'ALL PASSED' if ok else 'FAILURES'}: {sum(r['ok'] for r in e.results)}/{len(e.results)} steps")
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(a.out).write_text(json.dumps({"base_url": a.base_url, "ok": ok, "steps": e.results},
+        Path(a.out).write_text(json.dumps({"base_url": a.base_url, "fake_pipeline": a.fake_pipeline, "ok": ok, "steps": e.results},
                                           ensure_ascii=False, indent=1) + "\n")
     return 0 if ok else 1
 

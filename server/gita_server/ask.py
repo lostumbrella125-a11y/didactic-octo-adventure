@@ -153,6 +153,7 @@ class AskTurn:
         threading.Thread(target=worker, name=f"pipeline-{self.message_id}", daemon=True).start()
         deadline = loop.time() + self.timeout_s
         answer_started = False
+        last_status: tuple[str, str | None] = ("understanding", None)  # sent before the pipeline started
         while True:
             remaining = deadline - loop.time()
             if remaining <= 0:
@@ -171,9 +172,10 @@ class AskTurn:
                 return _Failure("pipeline_failed", internal="pipeline ended without Done or PipelineError")
             ev = payload
             if isinstance(ev, Status):
-                if not answer_started and ev.stage in STAGES:
-                    self._emit("status", {"stage": ev.stage,
-                                          "detail": ev.detail if isinstance(ev.detail, str) else None})
+                detail = ev.detail if isinstance(ev.detail, str) else None
+                if not answer_started and ev.stage in STAGES and (ev.stage, detail) != last_status:
+                    last_status = (ev.stage, detail)
+                    self._emit("status", {"stage": ev.stage, "detail": detail})
             elif isinstance(ev, TextDelta):
                 if isinstance(ev.text, str) and ev.text:
                     answer_started = True
