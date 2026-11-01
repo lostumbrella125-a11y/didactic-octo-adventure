@@ -1,0 +1,4010 @@
+{
+  "selection": [
+    "dl-01",
+    "dl-03",
+    "dl-04",
+    "dl-09",
+    "tp-01",
+    "tp-03",
+    "tp-04",
+    "tp-08",
+    "tp-10",
+    "tp-13",
+    "ls-01",
+    "ls-02",
+    "ls-05",
+    "ls-07",
+    "ls-12",
+    "ls-13",
+    "sc-01",
+    "sc-05",
+    "na-02",
+    "na-05"
+  ],
+  "english": {
+    "recall": 0.9444,
+    "missing": [],
+    "n": 20,
+    "grounding_failures_score_py": 0,
+    "citation_precision": 0.8542,
+    "run_id": "api-2026-11-01-en"
+  },
+  "pass_bar": {
+    "grounding_failures": 0,
+    "correct_language": "every answer",
+    "recall_margin_vs_english": 0.1
+  },
+  "languages": [
+    {
+      "language": "hi",
+      "api_language": "hi",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.8685,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 99,
+      "avg_seconds": 20.8695,
+      "avg_cost_usd": 0.0683,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [
+        {
+          "check": "sanskrit_exact",
+          "detail": "Sanskrit/IAST text does not match 18.18 (sanskrit) exactly",
+          "quoted": "ज्ञान का और कर्म का",
+          "stored": "ज्ञानं ज्ञेयं परिज्ञाता त्रिविधा कर्मचोदना । करणं कर्म कर्तेति त्रिविधः कर्मसङ्ग्रहः ॥",
+          "verse": "18.18",
+          "kind": "wording",
+          "qid": "sc-01",
+          "type": "speaker_chapter",
+          "severity": "CRITICAL"
+        },
+        {
+          "check": "verse_text_outside_placeholder",
+          "verse": "18.18",
+          "quoted": "ज्ञान का और कर्म का",
+          "kind": "outside_placeholder",
+          "detail": "verse text written into the answer prose; verse text must come only from {{verse:…}} / {{quote:…|…}} placeholders",
+          "qid": "sc-01",
+          "type": "speaker_chapter",
+          "severity": "CRITICAL"
+        }
+      ],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 15.115,
+          "cost_usd": 0.037462
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 13.913,
+          "cost_usd": 0.039187
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 10.419,
+          "cost_usd": 0.044012
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 14.325,
+          "cost_usd": 0.038846
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 22.235,
+          "cost_usd": 0.101085
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.699,
+          "cost_usd": 0.062504
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.997,
+          "cost_usd": 0.054302
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.75,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.537,
+          "cost_usd": 0.06648
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.625,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.319,
+          "cost_usd": 0.09941
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.264,
+          "cost_usd": 0.067777
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.75,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.005,
+          "cost_usd": 0.066912
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 18.348,
+          "cost_usd": 0.066074
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.835,
+          "cost_usd": 0.074449
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.524,
+          "cost_usd": 0.077543
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 18.574,
+          "cost_usd": 0.071267
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.27"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.852,
+          "cost_usd": 0.076315
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.375,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 17.81,
+          "cost_usd": 0.058101
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 17.784,
+          "cost_usd": 0.048084
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 32.792,
+          "cost_usd": 0.123809
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 9,
+          "language": {
+            "ok": true,
+            "detected": "hi",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.043,
+          "cost_usd": 0.092544
+        }
+      ]
+    },
+    {
+      "language": "hi-Latn",
+      "api_language": "hi",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.8873,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 101,
+      "avg_seconds": 28.6342,
+      "avg_cost_usd": 0.0731,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.058,
+          "cost_usd": 0.036241
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.817,
+          "cost_usd": 0.036257
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 13.903,
+          "cost_usd": 0.041812
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.738,
+          "cost_usd": 0.036779
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.141,
+          "cost_usd": 0.099595
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.265,
+          "cost_usd": 0.058614
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.367,
+          "cost_usd": 0.063813
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8889,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 34.625,
+          "cost_usd": 0.058597
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.625,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.436,
+          "cost_usd": 0.094553
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 10,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 31.213,
+          "cost_usd": 0.067646
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 34.08,
+          "cost_usd": 0.086133
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.677,
+          "cost_usd": 0.062857
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "12.18"
+          ],
+          "citation_precision": 0.8571,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 36.256,
+          "cost_usd": 0.141337
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 44.002,
+          "cost_usd": 0.131099
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 29.385,
+          "cost_usd": 0.071549
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.369,
+          "cost_usd": 0.071229
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.3,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.32,
+          "cost_usd": 0.058569
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.891,
+          "cost_usd": 0.045737
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.824,
+          "cost_usd": 0.120803
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "hi-Latn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.317,
+          "cost_usd": 0.0784
+        }
+      ]
+    },
+    {
+      "language": "ta",
+      "api_language": "ta",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.8389,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 103,
+      "avg_seconds": 27.6217,
+      "avg_cost_usd": 0.0777,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 22.075,
+          "cost_usd": 0.042757
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.643,
+          "cost_usd": 0.045716
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 14.355,
+          "cost_usd": 0.02837
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.558,
+          "cost_usd": 0.044206
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 35.58,
+          "cost_usd": 0.112936
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.6842,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.951,
+          "cost_usd": 0.070307
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.546,
+          "cost_usd": 0.058307
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.7143,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.218,
+          "cost_usd": 0.079348
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.6364,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 9,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 39.103,
+          "cost_usd": 0.129604
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 11,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.523,
+          "cost_usd": 0.076487
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.599,
+          "cost_usd": 0.070333
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.0,
+          "missing_must_have": [
+            "2.11",
+            "2.27"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.84,
+          "cost_usd": 0.073381
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.87,
+          "cost_usd": 0.081092
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8571,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 40.889,
+          "cost_usd": 0.139804
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.786,
+          "cost_usd": 0.070766
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.785,
+          "cost_usd": 0.085019
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.375,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 22.189,
+          "cost_usd": 0.065081
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.574,
+          "cost_usd": 0.059253
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 32.433,
+          "cost_usd": 0.127174
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 9,
+          "language": {
+            "ok": true,
+            "detected": "ta",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.917,
+          "cost_usd": 0.093354
+        }
+      ]
+    },
+    {
+      "language": "te",
+      "api_language": "te",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.9022,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 104,
+      "avg_seconds": 24.2742,
+      "avg_cost_usd": 0.0765,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 17.538,
+          "cost_usd": 0.060012
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 11.975,
+          "cost_usd": 0.046332
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 12.41,
+          "cost_usd": 0.046312
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.111,
+          "cost_usd": 0.066142
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 29.61,
+          "cost_usd": 0.112624
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.605,
+          "cost_usd": 0.067585
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.269,
+          "cost_usd": 0.060666
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8571,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.0,
+          "cost_usd": 0.072189
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 29.579,
+          "cost_usd": 0.125618
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 11,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.064,
+          "cost_usd": 0.071479
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.886,
+          "cost_usd": 0.067617
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.583,
+          "cost_usd": 0.072511
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.875,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 27.192,
+          "cost_usd": 0.082555
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.711,
+          "cost_usd": 0.089689
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.623,
+          "cost_usd": 0.084667
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.27"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.001,
+          "cost_usd": 0.099598
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.375,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.654,
+          "cost_usd": 0.054043
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.006,
+          "cost_usd": 0.056321
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 32.62,
+          "cost_usd": 0.088885
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 9,
+          "language": {
+            "ok": true,
+            "detected": "te",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 34.047,
+          "cost_usd": 0.105443
+        }
+      ]
+    },
+    {
+      "language": "kn",
+      "api_language": "kn",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.8902,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 100,
+      "avg_seconds": 31.4735,
+      "avg_cost_usd": 0.1026,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.933,
+          "cost_usd": 0.079825
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.24,
+          "cost_usd": 0.08004
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 16.492,
+          "cost_usd": 0.057812
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.939,
+          "cost_usd": 0.081117
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 34.22,
+          "cost_usd": 0.1307
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.19,
+          "cost_usd": 0.097111
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 31.074,
+          "cost_usd": 0.088205
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.893,
+          "cost_usd": 0.09754
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 42.472,
+          "cost_usd": 0.158537
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 11,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.916,
+          "cost_usd": 0.105457
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 27.614,
+          "cost_usd": 0.091433
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.928,
+          "cost_usd": 0.095808
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8571,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 38.367,
+          "cost_usd": 0.120158
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 40.451,
+          "cost_usd": 0.14107
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 29.324,
+          "cost_usd": 0.095006
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.27"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 43.987,
+          "cost_usd": 0.145664
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.37,
+          "cost_usd": 0.079376
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.345,
+          "cost_usd": 0.073329
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 37.409,
+          "cost_usd": 0.121407
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "kn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.305,
+          "cost_usd": 0.113002
+        }
+      ]
+    },
+    {
+      "language": "ml",
+      "api_language": "ml",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.9028,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 101,
+      "avg_seconds": 27.2674,
+      "avg_cost_usd": 0.0863,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.6667,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 17.825,
+          "cost_usd": 0.068087
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 14.327,
+          "cost_usd": 0.052484
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 13.709,
+          "cost_usd": 0.05236
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.75,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.53,
+          "cost_usd": 0.071408
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 31.465,
+          "cost_usd": 0.12348
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.883,
+          "cost_usd": 0.080687
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.197,
+          "cost_usd": 0.068968
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.63,
+          "cost_usd": 0.081229
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 31.833,
+          "cost_usd": 0.109958
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 11,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 27.467,
+          "cost_usd": 0.087239
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.75,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 27.37,
+          "cost_usd": 0.080928
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.284,
+          "cost_usd": 0.081543
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.815,
+          "cost_usd": 0.08989
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 31.765,
+          "cost_usd": 0.10802
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.6667,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.988,
+          "cost_usd": 0.100312
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.27"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.442,
+          "cost_usd": 0.095003
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.75,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 32.755,
+          "cost_usd": 0.089912
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.145,
+          "cost_usd": 0.06459
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 35.479,
+          "cost_usd": 0.105475
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "ml",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.438,
+          "cost_usd": 0.114985
+        }
+      ]
+    },
+    {
+      "language": "mr",
+      "api_language": "mr",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9722,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0278,
+      "citation_precision": 0.8751,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 95,
+      "avg_seconds": 23.2748,
+      "avg_cost_usd": 0.0744,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 17.082,
+          "cost_usd": 0.057025
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.25,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 15.641,
+          "cost_usd": 0.061561
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 11.641,
+          "cost_usd": 0.045028
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 17.266,
+          "cost_usd": 0.064207
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.702,
+          "cost_usd": 0.103616
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.875,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 22.516,
+          "cost_usd": 0.066624
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.473,
+          "cost_usd": 0.058054
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8571,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 22.219,
+          "cost_usd": 0.067552
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 32.3,
+          "cost_usd": 0.099856
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 22.418,
+          "cost_usd": 0.066065
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.42,
+          "cost_usd": 0.091723
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.376,
+          "cost_usd": 0.068028
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.875,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.611,
+          "cost_usd": 0.089297
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 31.682,
+          "cost_usd": 0.125618
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 25.462,
+          "cost_usd": 0.075402
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.022,
+          "cost_usd": 0.075663
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.4286,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.495,
+          "cost_usd": 0.055479
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 16.014,
+          "cost_usd": 0.046695
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.666,
+          "cost_usd": 0.075432
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "mr",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 33.49,
+          "cost_usd": 0.09598
+        }
+      ]
+    },
+    {
+      "language": "bn",
+      "api_language": "bn",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.902,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 101,
+      "avg_seconds": 41.8954,
+      "avg_cost_usd": 0.1589,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 37.645,
+          "cost_usd": 0.120678
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.5,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 30.002,
+          "cost_usd": 0.112682
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.757,
+          "cost_usd": 0.084019
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 38.352,
+          "cost_usd": 0.123094
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 47.661,
+          "cost_usd": 0.168955
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 40.056,
+          "cost_usd": 0.159817
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 37.072,
+          "cost_usd": 0.120013
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 51.081,
+          "cost_usd": 0.184399
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.7778,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 50.841,
+          "cost_usd": 0.180573
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 11,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 45.934,
+          "cost_usd": 0.176314
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.75,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 41.418,
+          "cost_usd": 0.155535
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 41.541,
+          "cost_usd": 0.164736
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 43.717,
+          "cost_usd": 0.174736
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 48.191,
+          "cost_usd": 0.194797
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 48.09,
+          "cost_usd": 0.192693
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.27"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 44.19,
+          "cost_usd": 0.172994
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.375,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 37.057,
+          "cost_usd": 0.136301
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 38.165,
+          "cost_usd": 0.186408
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 43.929,
+          "cost_usd": 0.172755
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 9,
+          "language": {
+            "ok": true,
+            "detected": "bn",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 49.208,
+          "cost_usd": 0.196795
+        }
+      ]
+    },
+    {
+      "language": "gu",
+      "api_language": "gu",
+      "ready": true,
+      "reasons": [],
+      "n": 20,
+      "missing": [],
+      "errors": 0,
+      "recall": 0.9444,
+      "en_recall": 0.9444,
+      "recall_delta": 0.0,
+      "citation_precision": 0.9204,
+      "not_addressed_correct": "0/2",
+      "not_addressed_note": "eval/score.py's not_addressed check matches English wording only; not meaningful for this language and not part of the pass bar",
+      "correct_language": "20/20",
+      "wrong_language": [],
+      "grounding_failures": 0,
+      "grounding_failures_score_py": 0,
+      "card_failures": 0,
+      "user_script_text_failures": 0,
+      "cards_checked": 100,
+      "avg_seconds": 22.9216,
+      "avg_cost_usd": 0.0747,
+      "failures": {
+        "score_py": [],
+        "cards": [],
+        "user_script_text": []
+      },
+      "reclassified_as_prose": [],
+      "questions": [
+        {
+          "id": "dl-01",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 13.477,
+          "cost_usd": 0.057345
+        },
+        {
+          "id": "dl-03",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.6667,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 13.195,
+          "cost_usd": 0.059444
+        },
+        {
+          "id": "dl-04",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 1,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 12.451,
+          "cost_usd": 0.045972
+        },
+        {
+          "id": "dl-09",
+          "type": "direct_lookup",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 2,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.719,
+          "cost_usd": 0.063503
+        },
+        {
+          "id": "tp-01",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 29.144,
+          "cost_usd": 0.108461
+        },
+        {
+          "id": "tp-03",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.193,
+          "cost_usd": 0.066258
+        },
+        {
+          "id": "tp-04",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 24.177,
+          "cost_usd": 0.068674
+        },
+        {
+          "id": "tp-08",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 28.234,
+          "cost_usd": 0.086023
+        },
+        {
+          "id": "tp-10",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.652,
+          "cost_usd": 0.069718
+        },
+        {
+          "id": "tp-13",
+          "type": "topic",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 11,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.74,
+          "cost_usd": 0.072917
+        },
+        {
+          "id": "ls-01",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 32.842,
+          "cost_usd": 0.095671
+        },
+        {
+          "id": "ls-02",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.11"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 4,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 21.832,
+          "cost_usd": 0.066634
+        },
+        {
+          "id": "ls-05",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 8,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 32.926,
+          "cost_usd": 0.134952
+        },
+        {
+          "id": "ls-07",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.3,
+          "cost_usd": 0.084405
+        },
+        {
+          "id": "ls-12",
+          "type": "life_situation",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 26.262,
+          "cost_usd": 0.077437
+        },
+        {
+          "id": "ls-13",
+          "type": "life_situation",
+          "must_have_recall": 0.5,
+          "missing_must_have": [
+            "2.27"
+          ],
+          "citation_precision": 1.0,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 6,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.288,
+          "cost_usd": 0.081941
+        },
+        {
+          "id": "sc-01",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.6,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 3,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 22.129,
+          "cost_usd": 0.056504
+        },
+        {
+          "id": "sc-05",
+          "type": "speaker_chapter",
+          "must_have_recall": 1.0,
+          "missing_must_have": [],
+          "citation_precision": 0.8333,
+          "not_addressed_correct": null,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 5,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 16.333,
+          "cost_usd": 0.050928
+        },
+        {
+          "id": "na-02",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 23.836,
+          "cost_usd": 0.075675
+        },
+        {
+          "id": "na-05",
+          "type": "not_addressed",
+          "must_have_recall": null,
+          "missing_must_have": [],
+          "citation_precision": null,
+          "not_addressed_correct": false,
+          "grounding_failures_score_py": 0,
+          "card_failures": 0,
+          "user_script_text_failures": 0,
+          "cards": 7,
+          "language": {
+            "ok": true,
+            "detected": "gu",
+            "problems": []
+          },
+          "error": null,
+          "seconds": 20.703,
+          "cost_usd": 0.071379
+        }
+      ]
+    }
+  ],
+  "ready": [
+    "hi",
+    "hi-Latn",
+    "ta",
+    "te",
+    "kn",
+    "ml",
+    "mr",
+    "bn",
+    "gu"
+  ],
+  "not_ready": [],
+  "ignored_runs": [],
+  "inputs": {
+    "en": "eval/results/run-api-2026-11-01/run-api-en.json",
+    "runs": {
+      "hi": "eval/results/run-api-2026-11-01/ml/run-hi.json",
+      "hi-Latn": "eval/results/run-api-2026-11-01/ml/run-hi-Latn.json",
+      "ta": "eval/results/run-api-2026-11-01/ml/run-ta.json",
+      "te": "eval/results/run-api-2026-11-01/ml/run-te.json",
+      "kn": "eval/results/run-api-2026-11-01/ml/run-kn.json",
+      "ml": "eval/results/run-api-2026-11-01/ml/run-ml.json",
+      "mr": "eval/results/run-api-2026-11-01/ml/run-mr.json",
+      "bn": "eval/results/run-api-2026-11-01/ml/run-bn.json",
+      "gu": "eval/results/run-api-2026-11-01/ml/run-gu.json"
+    },
+    "answer_key": "/tmp/claude-0/answer_key.json"
+  }
+}

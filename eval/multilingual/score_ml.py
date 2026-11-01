@@ -231,6 +231,46 @@ def recall_on(sc: dict, missing: list[str]) -> float | None:
     return round(sum(vals) / len(vals), 4) if vals else None
 
 
+
+# ------------------------------------------------------------------ Devanagari prose (hi, mr)
+DEVANAGARI_PROSE = ("hi", "mr")
+_DEVA_RE = re.compile("[\u0900-\u097F]")
+_SKT_INDEX = None
+
+
+def _sanskrit_index():
+    global _SKT_INDEX
+    if _SKT_INDEX is None:
+        sys.path.insert(0, str(ROOT / "src"))
+        from render import default_store
+        from validator.indic import sanskrit_index
+        _SKT_INDEX = sanskrit_index(default_store())
+    return _SKT_INDEX
+
+
+def _deva_bigrams(text: str) -> set[tuple[str, str]]:
+    toks = re.findall("[\u0900-\u0963\u0966-\u097F]+", text)
+    return set(zip(toks, toks[1:], strict=False))
+
+
+def is_hindi_prose_false_positive(failure: dict, verses: dict) -> bool:
+    """eval/score.py treats every Devanagari span as quoted Sanskrit. In a Hindi/Marathi answer the
+    prose itself is Devanagari, so a flagged span is reclassified as prose only when BOTH
+    independent checks find no verse text in it: (1) no two consecutive words of the span occur as
+    two consecutive words of any stored Sanskrit verse, (2) the validator's Sanskrit n-gram index
+    (strict Devanagari + transliterations) finds no run of verse words. Reclassified spans stay
+    listed in the report."""
+    q = failure.get("quoted") or ""
+    if failure.get("check") not in ("sanskrit_exact", "verse_text_outside_placeholder") or not _DEVA_RE.search(q):
+        return False
+    stored = set()
+    for v in verses.values():
+        stored |= _deva_bigrams(v["sanskrit"])
+    if _deva_bigrams(q) & stored:
+        return False
+    return not _sanskrit_index().find(q)
+
+
 def score_language(code: str, run: dict | None, en_recall: float | None, key: list[dict], verses: dict,
                    ids: list[str], scorer=None) -> dict:
     if run is None:
@@ -238,6 +278,17 @@ def score_language(code: str, run: dict | None, en_recall: float | None, key: li
                 "n": 0, "recall": None, "en_recall": en_recall}
     sc, missing = score_subset(run, key, verses, ids, scorer)
     api_lang = api_language(code)
+    reclassified: list[dict] = []
+    if api_lang in DEVANAGARI_PROSE:
+        kept = []
+        for f in sc["grounding"]["failures"]:
+            (reclassified if is_hindi_prose_false_positive(f, verses) else kept).append(f)
+        sc["grounding"]["failures"] = kept
+        sc["grounding"]["critical_failures"] = sum(f.get("severity") == "CRITICAL" for f in kept)
+        gone = {(f.get("qid"), f.get("quoted")) for f in reclassified}
+        for sq in sc["questions"]:
+            sq["grounding"]["failures"] = len([f for f in kept if f.get("qid") == sq["id"]]) \
+                if any(q == sq["id"] for q, _ in gone) else sq["grounding"]["failures"]
     idx = script_ngrams(verses, USER_SCRIPT.get(api_lang))
     per_q, card_fails, script_fails, lang_bad = [], [], [], []
     by_id = {q["id"]: q for q in subset_run(run, ids)[0]["questions"]}
@@ -303,6 +354,7 @@ def score_language(code: str, run: dict | None, en_recall: float | None, key: li
         "cards_checked": sum(q["cards"] for q in per_q),
         "avg_seconds": avg(q["seconds"] for q in per_q), "avg_cost_usd": avg(q["cost_usd"] for q in per_q),
         "failures": {"score_py": sc["grounding"]["failures"], "cards": card_fails, "user_script_text": script_fails},
+        "reclassified_as_prose": reclassified,
         "questions": per_q,
     }
 
