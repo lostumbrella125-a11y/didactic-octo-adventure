@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "2.47 mein kya kaha gaya hai?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Chapter 4 ka shlok 7 kya hai?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Gita 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Mujhe chapter 2 ke shlok 62 aur 63 padhkar sunao.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Krishna gusse ke baare mein kya kehte hain?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Gita aatma ke amar hone ke baare mein kya kehti hai?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Krishna ke hisaab se chanchal mann ko kaise control kiya ja sakta hai?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Teen gun kaun se hain aur woh humein kaise baandhte hain?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Krishna apni sharan mein aane ke baare mein kya kehte hain?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Gita sthitapragya insaan ka varnan kaise karti hai?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Mujhe exam mein fail hone ka bahut darr hai aur main result ki tension lena band hi nahi kar pa raha.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Pichhle mahine mere papa guzar gaye aur main is dukh se nikal nahi pa raha hoon.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Ek colleague sabke saamne baar baar meri insult karta hai aur mujhe usse badla lena hai.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Main har kaam taalta rehta hoon aur hamesha aalsi aur sust feel karta hoon.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Mujhe future ki bahut chinta hoti hai aur lagta hai kuch bhi mere control mein nahi hai.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Mujhe ek serious bimari ka pata chala hai aur mujhe marne se darr lagta hai.",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Chapter 3 mein Arjun kya poochte hain?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Gita ke bilkul end mein Sanjay kya kehte hain?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Climate change ke baare mein Gita kya kehti hai?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "hi",
+    "eval_language": "hi-Latn",
+    "question": "Kya Gita mein likha hai ki meat khana sahi hai ya nahi?",
+    "type": "not_addressed"
+  }
+]

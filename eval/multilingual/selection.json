@@ -1,0 +1,26 @@
+{
+  "base_questions_file": "eval/questions.json",
+  "count": 20,
+  "ids": [
+    "dl-01",
+    "dl-03",
+    "dl-04",
+    "dl-09",
+    "tp-01",
+    "tp-03",
+    "tp-04",
+    "tp-08",
+    "tp-10",
+    "tp-13",
+    "ls-01",
+    "ls-02",
+    "ls-05",
+    "ls-07",
+    "ls-12",
+    "ls-13",
+    "sc-01",
+    "sc-05",
+    "na-02",
+    "na-05"
+  ]
+}

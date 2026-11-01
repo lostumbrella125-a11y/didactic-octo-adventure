@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "2.47 என்ன சொல்கிறது?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "அத்தியாயம் 4, ஸ்லோகம் 7 — அது என்ன?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "கீதை 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "அத்தியாயம் 2-இன் ஸ்லோகங்கள் 62, 63-ஐ எனக்குப் படித்துக் காட்டுங்கள்.",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "கோபத்தைப் பற்றி கிருஷ்ணர் என்ன சொல்கிறார்?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "ஆத்மா நித்தியமானது என்பதைப் பற்றி கீதை என்ன சொல்கிறது?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "அலைபாயும் மனதை எப்படி அடக்கலாம் என்று கிருஷ்ணர் சொல்கிறார்?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "மூன்று குணங்கள் எவை, அவை நம்மை எப்படிக் கட்டிப்போடுகின்றன?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "தன்னிடம் சரணடைவதைப் பற்றி கிருஷ்ணர் என்ன சொல்கிறார்?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "ஸ்திதப்பிரக்ஞன் (நிலையான அறிவுடையவன்) பற்றி கீதை எப்படி விவரிக்கிறது?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "தேர்வில் தோற்றுவிடுவேனோ என்று எனக்கு மிகவும் பயமாக இருக்கிறது, முடிவுகளைப் பற்றிக் கவலைப்படுவதை நிறுத்தவே முடியவில்லை.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "என் அப்பா போன மாதம் இறந்துவிட்டார், என் துக்கத்திலிருந்து மீளவே முடியவில்லை.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "ஒரு சக ஊழியர் எல்லோர் முன்னிலையிலும் என்னைத் தொடர்ந்து அவமானப்படுத்துகிறார், நான் பழிவாங்க விரும்புகிறேன்.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "நான் எல்லா வேலைகளையும் தள்ளிப்போட்டுக்கொண்டே இருக்கிறேன், எப்போதும் சோம்பலாகவும் மந்தமாகவும் உணர்கிறேன்.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "எதிர்காலத்தைப் பற்றி எனக்குப் பதற்றமாக இருக்கிறது, எதுவுமே என் கட்டுப்பாட்டில் இல்லை என்று தோன்றுகிறது.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "எனக்குக் கடுமையான நோய் இருப்பதாகக் கண்டறியப்பட்டுள்ளது, சாவதற்கு பயமாக இருக்கிறது.",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "அத்தியாயம் 3-இல் அர்ஜுனன் என்ன கேட்கிறான்?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "கீதையின் கடைசியில் சஞ்சயன் என்ன சொல்கிறான்?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "காலநிலை மாற்றத்தைப் பற்றி கீதை என்ன சொல்கிறது?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "ta",
+    "eval_language": "ta",
+    "question": "இறைச்சி சாப்பிடலாமா கூடாதா என்று கீதை ஏதாவது சொல்கிறதா?",
+    "type": "not_addressed"
+  }
+]

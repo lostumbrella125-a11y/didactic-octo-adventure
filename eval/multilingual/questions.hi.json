@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "2.47 में क्या कहा गया है?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "अध्याय 4 का श्लोक 7 क्या है?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "गीता 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "मुझे अध्याय 2 के श्लोक 62 और 63 पढ़कर सुनाइए।",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "क्रोध के बारे में कृष्ण क्या कहते हैं?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "आत्मा के अमर होने के बारे में गीता क्या कहती है?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "कृष्ण के अनुसार चंचल मन को कैसे वश में किया जा सकता है?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "तीन गुण कौन-से हैं और वे हमें कैसे बाँधते हैं?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "अपनी शरण में आने के बारे में कृष्ण क्या कहते हैं?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "गीता स्थितप्रज्ञ व्यक्ति का वर्णन कैसे करती है?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "मुझे परीक्षा में फेल होने का बहुत डर है और मैं नतीजों की चिंता करना बंद नहीं कर पा रहा हूँ।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "पिछले महीने मेरे पिताजी का देहांत हो गया और मैं इस दुख से उबर नहीं पा रहा हूँ।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "एक सहकर्मी सबके सामने बार-बार मेरा अपमान करता है और मैं उससे बदला लेना चाहता हूँ।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "मैं हर काम टालता रहता हूँ और हर समय आलस और सुस्ती महसूस करता हूँ।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "मुझे भविष्य की चिंता सताती है और लगता है कि कुछ भी मेरे बस में नहीं है।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "मुझे एक गंभीर बीमारी का पता चला है और मुझे मरने से डर लगता है।",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "अध्याय 3 में अर्जुन क्या पूछते हैं?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "गीता के बिल्कुल अंत में संजय क्या कहते हैं?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "जलवायु परिवर्तन के बारे में गीता क्या कहती है?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "hi",
+    "eval_language": "hi",
+    "question": "क्या गीता में बताया गया है कि मांस खाना उचित है या नहीं?",
+    "type": "not_addressed"
+  }
+]

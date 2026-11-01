@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "2.47-এ কী বলা হয়েছে?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "অধ্যায় 4-এর শ্লোক 7 কী?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "গীতা 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "আমাকে অধ্যায় 2-এর 62 আর 63 নম্বর শ্লোক পড়ে শোনান।",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "রাগ সম্পর্কে কৃষ্ণ কী বলেন?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "আত্মা যে চিরন্তন, সে সম্পর্কে গীতা কী বলে?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "চঞ্চল মনকে কীভাবে বশে আনা যায় বলে কৃষ্ণ বলেন?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "তিনটি গুণ কী কী, আর সেগুলো আমাদের কীভাবে বেঁধে রাখে?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "তাঁর শরণাগত হওয়া নিয়ে কৃষ্ণ কী বলেন?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "গীতা স্থিতপ্রজ্ঞ মানুষের বর্ণনা কীভাবে দেয়?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "পরীক্ষায় ফেল করার ভয়ে আমি ভীষণ আতঙ্কিত, ফলাফল নিয়ে দুশ্চিন্তা কিছুতেই থামাতে পারছি না।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "গত মাসে আমার বাবা মারা গেছেন, আমি শোক কাটিয়ে উঠতে পারছি না।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "একজন সহকর্মী সবার সামনে বারবার আমাকে অপমান করে, আমি প্রতিশোধ নিতে চাই।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "আমি সব কাজ ফেলে রাখি, সারাক্ষণ অলস আর ঝিমিয়ে থাকা মনে হয়।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "ভবিষ্যৎ নিয়ে আমি উদ্বিগ্ন, মনে হয় কিছুই আমার নিয়ন্ত্রণে নেই।",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "আমার একটা গুরুতর অসুখ ধরা পড়েছে, আর আমি মৃত্যুকে ভয় পাচ্ছি।",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "অধ্যায় 3-এ অর্জুন কী জিজ্ঞাসা করেন?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "গীতার একেবারে শেষে সঞ্জয় কী বলেন?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "জলবায়ু পরিবর্তন নিয়ে গীতা কী বলে?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "bn",
+    "eval_language": "bn",
+    "question": "মাংস খাওয়া যাবে কি না, সে বিষয়ে গীতা কি কিছু বলে?",
+    "type": "not_addressed"
+  }
+]
