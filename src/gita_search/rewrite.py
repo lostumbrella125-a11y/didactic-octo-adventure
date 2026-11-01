@@ -1,0 +1,139 @@
+"""LLM query rewriting: a life situation -> 3-5 Gita concepts phrased the way Besant's 1922
+translation phrases them.
+
+"I'm angry at my mom" shares few words with "wrath", "speech causing no annoyance" or "equal-minded",
+so neither keyword nor embedding search finds those verses well. `ClaudeRewriter` asks Claude for
+those phrasings; `GitaSearch.hybrid_search(..., rewrite=True)` searches each one plus the original
+question and fuses the results.
+
+Any callable `str -> list[str]` can stand in for `ClaudeRewriter` (tests use a stub).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import threading
+
+from .core import GitaError
+
+DEFAULT_MODEL = os.environ.get("GITA_REWRITE_MODEL", "claude-opus-5-5")
+MAX_REWRITES = 5
+
+SYSTEM_PROMPT = """\
+You turn a person's question or life situation into search queries for the Bhagavad Gita in Annie \
+Besant's 1922 English translation.
+
+Write 3 to 5 short queries (3-12 words each). Each names one Gita concept that bears on the \
+situation, phrased in the vocabulary Besant uses, so the words will appear in her translation. \
+Prefer her words to modern ones: "wrath" not "rage", "desire" and "attachment", "the fruit of \
+action", "duty" or "one's own duty", "equal-minded" or "balanced", "pleasure and pain", "the \
+senses" and "sense-objects", "the Self", "the embodied", "the wise", "renunciation", "devotion", \
+"steadfast", "the restless mind", "delusion", "sorrow", "fear". Cover different angles of the \
+situation instead of rephrasing one idea. Do not quote verses, cite verse numbers or answer the \
+question.
+
+Example
+Situation: I'm angry at my mom
+Queries:
+- anger and wrath, the gate of hell
+- speech causing no annoyance, truthful, pleasant and beneficial
+- duty to family and one's own duty
+- equal-minded in pleasure and pain, friend and foe
+- desire gives rise to wrath, wrath to delusion"""
+
+_SCHEMA = {
+    "type": "object",
+    "properties": {"queries": {"type": "array", "items": {"type": "string"}}},
+    "required": ["queries"],
+    "additionalProperties": False,
+}
+
+
+class RewriteError(GitaError, RuntimeError):
+    """The rewriting step failed (no credentials, API error, refusal, unusable output)."""
+
+
+def clean_rewrites(original: str, rewrites: list[str]) -> list[str]:
+    """Strip, drop empties and duplicates (including the original question), keep at most 5."""
+    seen = {original.strip().lower()}
+    out: list[str] = []
+    for q in rewrites:
+        if not isinstance(q, str):
+            continue
+        q = q.strip().lstrip("-*• ").strip()
+        if q and q.lower() not in seen:
+            seen.add(q.lower())
+            out.append(q)
+    return out[:MAX_REWRITES]
+
+
+class ClaudeRewriter:
+    """Rewrites a query with the Claude API. Results are cached per query string."""
+
+    def __init__(self, client=None, model: str = DEFAULT_MODEL):
+        self._client = client
+        self.model = model
+        self._cache: dict[str, list[str]] = {}
+        self._lock = threading.Lock()
+
+    @property
+    def client(self):
+        if self._client is None:
+            try:
+                import anthropic
+            except ImportError as e:  # pragma: no cover - depends on environment
+                raise RewriteError(
+                    "query rewriting needs the anthropic package; run `pip install -r requirements.txt`"
+                ) from e
+            self._client = anthropic.Anthropic()
+        return self._client
+
+    def __call__(self, query: str) -> list[str]:
+        with self._lock:
+            if query in self._cache:
+                return list(self._cache[query])
+        rewrites = clean_rewrites(query, self._request(query))
+        if not rewrites:
+            raise RewriteError(f"query rewriting returned no usable queries for {query!r}")
+        with self._lock:
+            self._cache[query] = rewrites
+        return list(rewrites)
+
+    def _request(self, query: str) -> list[str]:
+        try:
+            import anthropic
+        except ImportError:  # pragma: no cover
+            anthropic = None
+        try:
+            response = self.client.beta.messages.create(
+                model=self.model,
+                max_tokens=2048,
+                system=SYSTEM_PROMPT,
+                messages=[{"role": "user", "content": f"Situation: {query}"}],
+                output_config={
+                    "effort": "low",
+                    "format": {"type": "json_schema", "schema": _SCHEMA},
+                },
+                # If a safety classifier declines, the API retries on a fallback model.
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+            )
+        except Exception as e:
+            # TypeError: the SDK found no credentials (ANTHROPIC_API_KEY or `ant auth login`)
+            api_error = anthropic is not None and isinstance(e, anthropic.AnthropicError)
+            if not (api_error or isinstance(e, TypeError)):
+                raise
+            raise RewriteError(
+                f"query rewriting failed ({e}); set ANTHROPIC_API_KEY, or search with rewrite=False"
+            ) from e
+        if response.stop_reason == "refusal":
+            raise RewriteError(f"query rewriting was declined for {query!r}")
+        text = "".join(b.text for b in response.content if getattr(b, "type", None) == "text")
+        try:
+            queries = json.loads(text)["queries"]
+        except (ValueError, KeyError, TypeError) as e:
+            raise RewriteError(f"query rewriting returned unparseable output: {text[:200]!r}") from e
+        if not isinstance(queries, list):
+            raise RewriteError("query rewriting returned no list of queries")
+        return queries

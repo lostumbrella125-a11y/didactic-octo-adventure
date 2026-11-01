@@ -245,6 +245,56 @@ ids, out-of-range arguments, missing or stale index detection, and calls through
 client. Semantic and hybrid tests are skipped, with the reason shown, if the embedding model can't be
 loaded.
 
+### Search flow (`hybrid_search`)
+
+`hybrid_search` reads the question before it searches. The steps run in this order:
+
+1. **Verse references go straight to a lookup.** `"2.47"`, `"2:47"`, `"BG 2.22"`, `"Gita 6:5"`,
+   `"chapter 4 verse 7"`, `"verse 7 of the fourth chapter"`, `"verses 62 and 63 of chapter 2"`,
+   `"2.62-64"` and `"2.47 and 3.19"` are answered with `get_verse` / `get_range`, and no search
+   runs. Each result has `"route": "reference"` and score 1.0. All the named verses are returned
+   (up to 50), whatever `limit` is. A reference to a verse that doesn't exist (`"2.73"`) raises the
+   same error `get_verse` does. Chapter numbers above 18 and verse 0 don't count as references, so
+   `"20.5%"` or `"version 2.0"` are searched as text.
+2. **A named speaker or chapter becomes a filter.** A speaker counts only when they're the one
+   speaking: "what does Arjuna ask", "Krishna says", "Arjuna's question", "according to the Lord".
+   "A devotee dear to Krishna" doesn't count. A chapter counts when the question names exactly one
+   ("in chapter 3", "the sixth chapter", "the last chapter"). A `speaker` or `chapter` you pass
+   yourself always wins. If the detected filters match no verse, the search runs again without them.
+3. **Optional query rewriting** (`rewrite=True`). Claude (`claude-opus-5-5`, low effort, JSON
+   output) turns the question into 3–5 Gita concepts, worded the way Besant's 1922 translation
+   words them. For example, "I'm angry at my mom" becomes anger and wrath, speech causing no
+   annoyance, one's own duty, and being equal-minded. The original question and each rewrite are
+   searched separately (keyword + semantic, as before), with the same filters. Each one's top 10
+   are fused by reciprocal rank fusion (k = 60), and the top `limit` (default 10) are returned.
+   With rewriting on, each result also has `query_ranks`: the rank each query gave the verse.
+
+Rewriting is **off by default**. Turn it on per call with `rewrite=True`, per instance with
+`GitaSearch(rewrite=True)`, or for the process (including the MCP server) with `GITA_REWRITE=1`.
+It needs Anthropic API credentials (`ANTHROPIC_API_KEY`). If the call fails, it raises
+`RewriteError` rather than quietly searching without the rewrites. Set `GITA_REWRITE_MODEL` to use a
+different model. You can pass any `str -> list[str]` callable as `rewriter=`; the tests use a stub.
+`route=False` and `detect_filters=False` turn steps 1 and 2 off.
+
+To compare the two modes, or to see the plan (route, references, filters, queries) without
+searching:
+
+```bash
+PYTHONPATH=src python3 -m gita_search.cli "I'm angry at my mom" --no-rewrite
+```
+
+```bash
+PYTHONPATH=src python3 -m gita_search.cli "I'm angry at my mom" --rewrite
+```
+
+```python
+gita.plan("What does Arjuna ask in chapter 3?")
+# {'route': 'search', 'speaker': 'Arjuna', 'chapter': 3, 'detected': {...}, 'queries': [...], ...}
+```
+
+The tests are in `tests/test_query.py` (every reference, speaker and chapter form) and
+`tests/test_search_flow.py` (routing, filters, rewriting on and off).
+
 ## Web tools (MCP servers)
 
 `.mcp.json` also sets up five web-tool MCP servers for Claude Code (besides `gita`, above). All of them use the Chromium at `/opt/pw-browsers`.
