@@ -15,6 +15,7 @@ public-domain sources by scripts in this repo.
 | `sources/raw/` | Snapshot of the downloaded source files (SHA-256 in `MANIFEST.sha256`) |
 | `scripts/` | `fetch_sources.py`, `build.py`, `validate.py`; parsers in `scripts/gita/` |
 | `src/gita_search/` | Search tools (Python module + MCP server) over `data/gita.sqlite`, see [Search tools](#search-tools-mcp-server) |
+| `src/agent/`, `src/validator/`, `src/render/` | Answering agent that can't misquote: placeholders, validator, renderer, see [Answering agent](#answering-agent-no-misquotes) |
 
 **License of the data:** CC BY-NC-SA 4.0, because the IAST transliteration comes from GRETIL under
 that license. Sanskrit and English are public domain. Details are in `SOURCES.md`.
@@ -294,6 +295,58 @@ gita.plan("What does Arjuna ask in chapter 3?")
 
 The tests are in `tests/test_query.py` (every reference, speaker and chapter form) and
 `tests/test_search_flow.py` (routing, filters, rewriting on and off).
+
+## Answering agent (no misquotes)
+
+The agent never types verse text. It cites verses with placeholders, and the renderer fills them
+in from `data/gita.sqlite`, so all verse text in a final answer is the stored text.
+
+| Placeholder | Renders as |
+|---|---|
+| `{{verse:2.47}}` | Full verse card: Sanskrit, transliteration, Besant translation, speaker |
+| `{{verse:2.62-2.63}}` | One card per verse in the range (same chapter, every verse must exist) |
+| `{{quote:16.21\|Triple is the gate of this hell}}` | `“Triple is the gate of this hell” (16.21)` |
+
+Pipeline (`src/agent/runner.py`): **question → agent → validator → renderer → answer**.
+
+1. **Agent** (`src/agent/`): `claude -p` with only the gita MCP server and the system prompt in
+   `src/agent/prompt.py`. The prompt has three rules: cite only through placeholders, never "correct" stored text
+   (say it looks wrong, keep it as stored), and use the same answer structure every time: one line on
+   whether the Gita directly addresses the question, then the relevant verses, then an application marked
+   **Interpretation (not scripture)**.
+2. **Validator** (`src/validator/`): checks everything outside placeholders. These are errors:
+   Devanagari; IAST words; 3+ words of a stored transliteration typed without diacritics; a quoted span
+   mostly made of translation wording (exact or not); a quote in scriptural English
+   (thee/thou/-eth) that matches no verse; 6+ consecutive words of a translation, even unquoted; an
+   unclosed placeholder. Bad placeholders and a missing interpretation section are warnings. If an answer
+   fails, the agent gets one retry with the list of problems. If the retry also fails, every offending span is
+   replaced with `[removed: unverified verse text]`.
+3. **Renderer** (`src/render/`): replaces placeholders with stored text. A `{{quote}}` is shown only if
+   its text is an exact substring of that verse's stored translation; otherwise the full verse card is shown
+   instead. Invalid ids, invalid ranges and malformed placeholders are removed. The renderer never guesses which verse was meant.
+   All of these are logged (logger `gita.render`, plus `RunResult.render_events`).
+
+```bash
+PYTHONPATH=src python3 -m agent "A coworker keeps insulting me and I want revenge."
+```
+
+```bash
+PYTHONPATH=src python3 -m agent -v --log-file answers.jsonl "What is 2.47 about?"
+```
+
+```bash
+PYTHONPATH=src python3 -m agent --render-only draft.md
+```
+
+`--log-file` appends one JSON line per question with every attempt, validator issue and render event.
+`--render-only` validates and renders a file you wrote, with no agent call. The model defaults to
+`claude-opus-5-5` (`--model` or `GITA_AGENT_MODEL` to change it), and it needs the Claude Code CLI.
+
+Tests: `tests/test_render.py`, `tests/test_validator.py`, `tests/test_runner.py`. They need no network (the
+runner tests use a fake agent). `tests/fixtures/eval_misquotes_2026-11-01.json` holds the four answers
+that failed grounding in the 2026-11-01 eval, copied verbatim: 18.66 (transliteration "corrected"),
+2.22 (sandhi changed), 16.21 ("triple gate of this hell") and 6.38 ("is destroyed like a rent cloud").
+The validator rejects all four. After redaction, none of their errors remain.
 
 ## Web tools (MCP servers)
 
