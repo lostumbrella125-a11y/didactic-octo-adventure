@@ -34,3 +34,5 @@ local.properties
 var/
 backups/
 data/issues.jsonl
+# model-comparison runner: per-question records (the assembled run-*.json keeps everything)
+eval/results/model-compare-*/**/*.parts/

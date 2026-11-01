@@ -41,14 +41,22 @@ def _attr(obj: Any, name: str, default: Any = None) -> Any:
     return getattr(obj, name, default)
 
 
+def supports_fallbacks(model: str) -> bool:
+    """Server-side refusal fallbacks are not available on Haiku models."""
+    return not model.startswith("claude-haiku")
+
+
 class ApiBackend:
     name = "api"
 
     def __init__(self, model: str, search: GitaSearch, client: Any = None,
                  client_factory: Callable[[], Any] | None = None, effort: str = "medium",
                  direct_effort: str = "low", max_tokens: int = 16000, rewrite: bool | None = None,
-                 fallbacks: bool = True, rewriter: Any = None):
+                 fallbacks: bool = True, rewriter: Any = None, rewrite_model: str | None = None,
+                 direct_model: str | None = None):
         self.model = model
+        self.rewrite_model = rewrite_model or model  # query rewriting
+        self.direct_model = direct_model or model  # direct-lookup call and its retry
         self.search = search
         self._client = client
         self._client_factory = client_factory
@@ -78,7 +86,7 @@ class ApiBackend:
             return self._client
 
     def rewriter(self) -> Any:
-        """The query rewriter (Claude API, same client and model), shared across requests."""
+        """The query rewriter (Claude API, same client; model `rewrite_model`), shared across requests."""
         if not self.rewrite:
             return None
         if self._rewriter is None:
@@ -86,7 +94,7 @@ class ApiBackend:
             client = self.client  # the same (lazily created) client as the agent
             with self._lock:
                 if self._rewriter is None:
-                    self._rewriter = ClaudeRewriter(client=client, model=self.model)
+                    self._rewriter = ClaudeRewriter(client=client, model=self.rewrite_model)
         return self._rewriter
 
     def session(self, ctx: RequestContext) -> ApiSession:
@@ -127,8 +135,9 @@ class ApiSession:
     def _request(self, *, tools: bool, final: bool = False) -> Any:
         remaining = self._check()
         b = self.b
+        model = b.direct_model if self.direct_mode else b.model
         kwargs: dict[str, Any] = {
-            "model": b.model,
+            "model": model,
             "max_tokens": b.max_tokens,
             "system": [
                 {"type": "text", "text": CORE_PROMPT, "cache_control": {"type": "ephemeral"}},
@@ -143,7 +152,7 @@ class ApiSession:
             kwargs["tools"] = cached_tools()
             if final:
                 kwargs["tool_choice"] = {"type": "none"}
-        if b.fallbacks:
+        if b.fallbacks and supports_fallbacks(model):
             kwargs["betas"] = [FALLBACK_BETA]
             kwargs["fallbacks"] = "default"
         writing = False
@@ -156,9 +165,9 @@ class ApiSession:
                     writing = True
                     self._emit("writing")
             msg = stream.get_final_message()
-        served = _attr(msg, "model") or b.model
+        served = _attr(msg, "model") or model
         self.ctx.usage.add_api(served, _attr(msg, "usage"))
-        if served != b.model:
+        if served != model:
             self.ctx.model = served
         if _attr(msg, "stop_reason") == "refusal":
             details = _attr(msg, "stop_details")

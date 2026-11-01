@@ -29,7 +29,9 @@ def _resolve_db(path: str | None) -> str:
 @dataclass
 class PipelineConfig:
     backend: str = "api"  # api | cli | fake
-    model: str = "claude-opus-5-5"
+    model: str = "claude-opus-5-5"  # the agent loop (and its validator retries)
+    rewrite_model: str | None = None  # query rewriting in hybrid_search; None: same as `model`
+    direct_model: str | None = None  # the direct-lookup shortcut (and its retry); None: same as `model`
     db_path: str = str(DEFAULT_DB)
     timeout_s: float = 120.0
     history_turns: int = 10
@@ -46,6 +48,8 @@ class PipelineConfig:
         return cls(
             backend=(e.get("GITA_AGENT_BACKEND") or "api").strip().lower(),
             model=(e.get("GITA_AGENT_MODEL") or "claude-opus-5-5").strip(),
+            rewrite_model=(e.get("GITA_REWRITE_MODEL") or "").strip() or None,
+            direct_model=(e.get("GITA_DIRECT_MODEL") or "").strip() or None,
             db_path=_resolve_db(e.get("GITA_DB_PATH") or e.get("GITA_DB")),
             timeout_s=float(e.get("PIPELINE_TIMEOUT_S") or 120),
             history_turns=int(e.get("HISTORY_TURNS") or 10),

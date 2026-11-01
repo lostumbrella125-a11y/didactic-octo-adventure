@@ -217,14 +217,16 @@ def _ensure_placeholders(raw: str, placeholders: list[str], lang: Lang, renderer
 def make_backend(config: PipelineConfig, store: VerseStore) -> Backend:
     if config.backend == "cli":
         from .cli_backend import CliBackend
-        return CliBackend(config.model, config.db_path, claude_bin=config.claude_bin, rewrite=config.rewrite)
+        return CliBackend(config.model, config.db_path, claude_bin=config.claude_bin, rewrite=config.rewrite,
+                          rewrite_model=config.rewrite_model, direct_model=config.direct_model)
     if config.backend == "api":
         from gita_search import GitaSearch
 
         from .api_backend import ApiBackend
         search = GitaSearch(config.db_path, rewrite=config.rewrite)
         return ApiBackend(config.model, search, effort=config.effort, direct_effort=config.direct_effort,
-                          max_tokens=config.max_tokens)
+                          max_tokens=config.max_tokens, rewrite_model=config.rewrite_model,
+                          direct_model=config.direct_model)
     raise ValueError(f"unknown GITA_AGENT_BACKEND {config.backend!r} (expected api or cli)")
 
 

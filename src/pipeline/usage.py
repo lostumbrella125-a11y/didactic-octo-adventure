@@ -55,6 +55,32 @@ def tokens_from_api(usage: Any) -> dict[str, int]:
     return {k: get(api) for k, api in API_FIELDS.items()}
 
 
+def _merge(acc: dict[str, dict[str, int]], add: dict[str, dict[str, int]]) -> None:
+    for model, toks in add.items():
+        a = acc.setdefault(model, {})
+        for k, v in toks.items():
+            a[k] = a.get(k, 0) + int(v or 0)
+
+
+def estimate_cost(tokens_by_model: dict[str, dict[str, int]], cache_write_ttl: str = "5m") -> dict[str, Any]:
+    """API list-price estimate for {model: tokens}. Cache writes are priced at the 5-minute rate
+    (1.25x input) with cache_write_ttl="5m", or at the TTL each token was written with ("as_used":
+    `cache_creation_1h` tokens at 2x input, the rest at 1.25x). Haiku 5.5 is priced at its
+    <=100K-token prompt rate. Returns {"usd", "by_model": {model: usd}, "unpriced": [models]}."""
+    total, per, unpriced = 0.0, {}, []
+    for model, t in tokens_by_model.items():
+        if model not in PRICES:
+            unpriced.append(model)
+        inp, out, read = PRICES.get(model, PRICES[DEFAULT_PRICE_MODEL])
+        write = int(t.get("cache_creation", 0))
+        w1h = min(write, int(t.get("cache_creation_1h", 0))) if cache_write_ttl == "as_used" else 0
+        usd = (int(t.get("input", 0)) * inp + int(t.get("output", 0)) * out + int(t.get("cache_read", 0)) * read
+               + (write - w1h) * inp * CACHE_WRITE_FACTOR + w1h * inp * 2.0) / 1e6
+        per[model] = round(usd, 6)
+        total += usd
+    return {"usd": round(total, 6), "by_model": per, "unpriced": unpriced}
+
+
 @dataclass
 class Usage:
     """Accumulates usage over every model call of one answer (agent, retries, query rewriting)."""
@@ -63,11 +89,25 @@ class Usage:
     calls: int = 0
     unknown_models: set[str] = field(default_factory=set)
     rewrite_calls: int = 0
+    # tokens per model actually called ({model: {input, output, cache_read, cache_creation,
+    # cache_creation_1h}}), and the query-rewriting share of them
+    by_model: dict[str, dict[str, int]] = field(default_factory=dict)
+    rewrite_by_model: dict[str, dict[str, int]] = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def add(self, model: str, tokens: dict[str, int], cost_usd: float | None = None,
-            rewrite: bool = False) -> None:
+            rewrite: bool = False, by_model: dict[str, dict[str, int]] | None = None,
+            rewrite_by_model: dict[str, dict[str, int]] | None = None) -> None:
+        """`tokens` are this call's totals. `by_model` splits them by the model that used them (the
+        CLI reports this); without it they are counted under `model` (and as rewriting when
+        `rewrite`). `rewrite_by_model` is the query-rewriting part of `by_model`."""
+        if by_model is None:
+            by_model = {model: {k: int(tokens.get(k, 0)) for k in TOKEN_FIELDS}}
+            if rewrite:
+                rewrite_by_model = by_model
         with self._lock:
+            _merge(self.by_model, by_model)
+            _merge(self.rewrite_by_model, rewrite_by_model or {})
             for k in TOKEN_FIELDS:
                 self.tokens[k] += int(tokens.get(k, 0))
             if cost_usd is None:
@@ -84,7 +124,9 @@ class Usage:
 
     def metrics(self) -> dict[str, Any]:
         out: dict[str, Any] = {"tokens": dict(self.tokens), "cost_usd": round(self.cost_usd, 6),
-                               "model_calls": self.calls, "rewrite_calls": self.rewrite_calls}
+                               "model_calls": self.calls, "rewrite_calls": self.rewrite_calls,
+                               "tokens_by_model": {m: dict(t) for m, t in self.by_model.items()},
+                               "rewrite_tokens_by_model": {m: dict(t) for m, t in self.rewrite_by_model.items()}}
         if self.unknown_models:
             out["cost_estimated_with"] = DEFAULT_PRICE_MODEL
         return out

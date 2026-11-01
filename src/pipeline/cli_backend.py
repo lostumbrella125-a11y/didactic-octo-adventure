@@ -8,6 +8,10 @@
   database) and GITA_REWRITE_CONTEXT (recent messages, for query rewriting).
 - Progress: stream-json lines are parsed as they arrive and turned into Status events.
 - Direct lookup: one `claude -p` call with no tools.
+- Models: every call is its own `claude -p --model ...` process, so each step can use its own model:
+  `model` for the agent loop and its retries, `rewrite_model` for query rewriting (passed to the MCP
+  server as GITA_REWRITE_MODEL), `direct_model` for the direct-lookup call and its retry. Both
+  default to `model`. Token usage is recorded per model from the CLI's `modelUsage`.
 """
 
 from __future__ import annotations
@@ -20,7 +24,7 @@ import tempfile
 import time
 from typing import Any
 
-from agent.claude_cli import TOKEN_KEYS, AgentError, ClaudeCLIAgent
+from agent.claude_cli import TOKEN_KEYS, AgentError, ClaudeCLIAgent, model_tokens
 
 from .backend import Cancelled, RequestContext
 from .errors import AgentFailure
@@ -52,8 +56,11 @@ class CliBackend:
         """Cheap configuration check: the Claude Code CLI binary can be found."""
         return shutil.which(self.claude_bin) is not None
 
-    def __init__(self, model: str, db_path: str, claude_bin: str = "claude", rewrite: bool | None = None):
+    def __init__(self, model: str, db_path: str, claude_bin: str = "claude", rewrite: bool | None = None,
+                 rewrite_model: str | None = None, direct_model: str | None = None):
         self.model = model
+        self.rewrite_model = rewrite_model or model
+        self.direct_model = direct_model or model
         self.db_path = db_path
         self.claude_bin = claude_bin
         self.rewrite = rewrite
@@ -104,6 +111,7 @@ class CliSession:
 
     def _agent(self) -> ClaudeCLIAgent:
         env = {"GITA_LEAN_RESULTS": "1", "GITA_DB": str(self.b.db_path),
+               "GITA_REWRITE_MODEL": self.b.rewrite_model,
                "GITA_REWRITE_CONTEXT": json.dumps(self.ctx.rewrite_context + [f"User: {self.ctx.question}"],
                                                   ensure_ascii=False)}
         if self.b.rewrite is not None:
@@ -129,7 +137,9 @@ class CliSession:
                 self.ctx.tool_rounds += int(st.get("tool_rounds") or 0)
                 self.ctx.forced_final_answer |= bool(st.get("forced_final_answer"))
                 self.ctx.usage.add(self.b.model, _tokens(st.get("tokens") or {}),
-                                   cost_usd=float(st.get("cost_usd") or 0.0))
+                                   cost_usd=float(st.get("cost_usd") or 0.0),
+                                   by_model=st.get("model_tokens") or None,
+                                   rewrite_by_model=(st.get("rewrite") or {}).get("model_tokens") or None)
                 self.ctx.usage.rewrite_calls += int((st.get("rewrite") or {}).get("calls") or 0)
 
     def answer(self) -> str:
@@ -154,7 +164,7 @@ class CliSession:
         """One model call with no tools."""
         timeout = self._remaining()
         self._emit("writing")
-        cmd = [self.b.claude_bin, "-p", prompt, "--model", self.b.model, "--system-prompt", self.system,
+        cmd = [self.b.claude_bin, "-p", prompt, "--model", self.b.direct_model, "--system-prompt", self.system,
                "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--max-turns", "1",
                "--output-format", "json", "--no-session-persistence"]
         with tempfile.TemporaryDirectory(prefix="gita-direct-") as tmp:
@@ -170,8 +180,9 @@ class CliSession:
         except ValueError as e:
             raise AgentFailure("pipeline_failed",
                                f"CLI returned no JSON (exit {p.returncode}): {p.stderr[-1000:]}") from e
-        self.ctx.usage.add(self.b.model, _tokens(out.get("usage") or {}),
-                           cost_usd=float(out.get("total_cost_usd") or 0.0))
+        self.ctx.usage.add(self.b.direct_model, _tokens(out.get("usage") or {}),
+                           cost_usd=float(out.get("total_cost_usd") or 0.0),
+                           by_model=model_tokens(out.get("modelUsage")) or None)
         text = out.get("result")
         if out.get("is_error") or not isinstance(text, str) or not text.strip():
             raise AgentFailure("pipeline_failed", f"CLI direct call failed: {out.get('subtype')}: {str(text)[:500]}")

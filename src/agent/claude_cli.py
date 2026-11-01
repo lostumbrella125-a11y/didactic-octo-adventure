@@ -33,6 +33,32 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 GITA_MCP_SCRIPT = REPO_ROOT / "scripts" / "mcp" / "gita.sh"
 DEFAULT_MODEL = os.environ.get("GITA_AGENT_MODEL", "claude-opus-5-5")
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+# The CLI's per-model usage (result["modelUsage"]) -> our names. cache_creation_1h is the part of
+# cache_creation written with the 1-hour TTL (priced 2x input instead of 1.25x).
+_MODEL_USAGE_KEYS = {"inputTokens": "input", "outputTokens": "output", "cacheReadInputTokens": "cache_read",
+                     "cacheCreationInputTokens": "cache_creation",
+                     "cacheCreationEphemeral1hInputTokens": "cache_creation_1h"}
+MODEL_TOKEN_KEYS = tuple(_MODEL_USAGE_KEYS.values())
+
+
+def model_tokens(model_usage: dict | None) -> dict[str, dict[str, int]]:
+    """CLI `modelUsage` ({model: {inputTokens, ...}}) -> {model: {input, output, cache_read,
+    cache_creation, cache_creation_1h}}. Every model the CLI process called is listed."""
+    out: dict[str, dict[str, int]] = {}
+    for model, u in (model_usage or {}).items():
+        if isinstance(u, dict):
+            out[str(model)] = {ours: int(u.get(theirs) or 0) for theirs, ours in _MODEL_USAGE_KEYS.items()}
+    return out
+
+
+def merge_model_tokens(*parts: dict[str, dict[str, int]]) -> dict[str, dict[str, int]]:
+    out: dict[str, dict[str, int]] = {}
+    for part in parts:
+        for model, toks in (part or {}).items():
+            acc = out.setdefault(model, dict.fromkeys(MODEL_TOKEN_KEYS, 0))
+            for k in MODEL_TOKEN_KEYS:
+                acc[k] += int(toks.get(k) or 0)
+    return out
 
 
 class AgentError(RuntimeError):
@@ -63,13 +89,15 @@ def parse_stream(stdout: str) -> dict:
         "tokens": {k: int(usage.get(k) or 0) for k in TOKEN_KEYS},
         "cost_usd": float((result or {}).get("total_cost_usd") or 0.0),
         "api_ms": int((result or {}).get("duration_api_ms") or 0),
+        "model_tokens": model_tokens((result or {}).get("modelUsage")),
         "result": result,
     }
 
 
 def _read_usage(path: Path) -> dict:
     """Sum the query-rewriting usage lines the MCP server wrote during this call."""
-    out: dict[str, Any] = {"calls": 0, "cost_usd": 0.0, "tokens": dict.fromkeys(TOKEN_KEYS, 0), "cost_unknown": 0}
+    out: dict[str, Any] = {"calls": 0, "cost_usd": 0.0, "tokens": dict.fromkeys(TOKEN_KEYS, 0), "cost_unknown": 0,
+                           "model_tokens": {}}
     if not path.exists():
         return out
     for line in path.read_text().splitlines():
@@ -84,6 +112,15 @@ def _read_usage(path: Path) -> dict:
             out["cost_usd"] += float(d["cost_usd"])
         for k in TOKEN_KEYS:
             out["tokens"][k] += int((d.get("tokens") or {}).get(k) or 0)
+        if d.get("model_usage"):
+            per_model = model_tokens(d["model_usage"])
+        else:  # older lines: attribute the tokens to the line's model
+            t = d.get("tokens") or {}
+            per_model = {str(d.get("model") or "unknown"): {
+                "input": int(t.get("input_tokens") or 0), "output": int(t.get("output_tokens") or 0),
+                "cache_read": int(t.get("cache_read_input_tokens") or 0),
+                "cache_creation": int(t.get("cache_creation_input_tokens") or 0), "cache_creation_1h": 0}}
+        out["model_tokens"] = merge_model_tokens(out["model_tokens"], per_model)
     out["cost_usd"] = round(out["cost_usd"], 6)
     return out
 
@@ -211,6 +248,9 @@ class ClaudeCLIAgent:
             "agent_cost_usd": round(sum(p["cost_usd"] for p in parts), 6),
             "rewrite": rewrites,
             "model": self.model,
+            # tokens per model actually called: the agent process(es) and query rewriting
+            "agent_model_tokens": merge_model_tokens(*(p["model_tokens"] for p in parts)),
+            "model_tokens": merge_model_tokens(*(p["model_tokens"] for p in parts), rewrites["model_tokens"]),
         }
         if res.get("is_error") or res.get("subtype") != "success" or not res.get("result"):
             raise AgentError(f"agent failed: {res.get('subtype')}: {str(res.get('result'))[:2000]}")

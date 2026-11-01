@@ -168,9 +168,10 @@ class ClaudeRewriter:
                     "effort": "low",
                     "format": {"type": "json_schema", "schema": _SCHEMA},
                 },
-                # If a safety classifier declines, the API retries on a fallback model.
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
+                # If a safety classifier declines, the API retries on a fallback model
+                # (not available on Haiku models).
+                **({} if self.model.startswith("claude-haiku") else
+                   {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}),
             )
         except Exception as e:
             # TypeError: the SDK found no credentials (ANTHROPIC_API_KEY or `ant auth login`)
@@ -237,6 +238,7 @@ class CLIRewriter:
                 u = out.get("usage") or {}
                 log_usage("rewrite", backend="cli", model=self.model, cost_usd=cost,
                           seconds=round((out.get("duration_ms") or 0) / 1000, 2),
+                          model_usage=out.get("modelUsage"),
                           tokens={k: int(u.get(k) or 0) for k in
                                   ("input_tokens", "output_tokens", "cache_read_input_tokens",
                                    "cache_creation_input_tokens")})

@@ -14,7 +14,9 @@ for ev in pipe.stream(AnswerRequest("How do I deal with anger?", Profile(languag
 |---|---|---|
 | `GITA_AGENT_BACKEND` | `api` | `api` (Anthropic SDK, production), `cli` (Claude Code CLI + MCP, local dev/eval), `fake` (FakePipeline) |
 | `ANTHROPIC_API_KEY` | | api backend; missing -> `service_unavailable` on the first request (create_pipeline never fails for it) |
-| `GITA_AGENT_MODEL` | `claude-opus-5-5` | agent, direct lookup and query-rewrite model |
+| `GITA_AGENT_MODEL` | `claude-opus-5-5` | agent loop model (and its validator retries); also the default for the two below |
+| `GITA_REWRITE_MODEL` | `GITA_AGENT_MODEL` | query rewriting inside `hybrid_search` |
+| `GITA_DIRECT_MODEL` | `GITA_AGENT_MODEL` | the direct-lookup call (and its retry) |
 | `GITA_DB_PATH` (or `GITA_DB`) | `data/gita.sqlite` | verse database |
 | `PIPELINE_TIMEOUT_S` | `120` | per answer; the cli backend needs more (live tests use 600) |
 | `HISTORY_TURNS` | `10` | prior turns used |
@@ -40,3 +42,11 @@ not repeated in the text blocks.
 
 Tests: `python3 -m pytest tests/pipeline` (no network). Live: `GITA_AGENT_BACKEND=cli python3 -m
 pytest -m live tests/pipeline/test_live.py -s` (api when `ANTHROPIC_API_KEY` is set).
+
+Models per call: each of the three kinds of model call can use its own model, on both backends
+(`model`, `rewrite_model`, `direct_model` in `PipelineConfig`). The `cli` backend runs every call as
+its own `claude -p --model ...` process and passes the rewrite model to the MCP server as
+`GITA_REWRITE_MODEL`. `Done.metrics` has `tokens_by_model` and `rewrite_tokens_by_model` (the CLI's
+`modelUsage`; the API's `usage` per response), and `pipeline.usage.estimate_cost()` prices them.
+Haiku has no server-side refusal fallback, so the `api` backend and `ClaudeRewriter` don't send
+`fallbacks` for Haiku models. Comparison of model configurations: `eval/model_compare/README.md`.
