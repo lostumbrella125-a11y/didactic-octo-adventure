@@ -1,0 +1,10 @@
+{
+ "error": {
+  "code": "rate_limited",
+  "message": "Daily question limit reached.",
+  "details": {
+   "limit": 30,
+   "resets_at": "2026-11-02T00:00:00Z"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "token": "eyJhbGciOiJIUzI1NiJ9.e30.sig",
+ "user": {
+  "id": "u_6f1c",
+  "email": "meena@example.com",
+  "created_at": "2026-11-01T18:30:00Z",
+  "profile": {
+   "language": "ta",
+   "name": "Meena",
+   "age_range": "35_44",
+   "occupation": "Teacher",
+   "life_stage": "parent",
+   "answer_length": "short",
+   "about_me": "I teach primary school and look after my parents.",
+   "updated_at": "2026-11-01T18:30:00Z"
+  },
+  "usage": {
+   "questions_today": 4,
+   "daily_limit": 30,
+   "resets_at": "2026-11-02T00:00:00Z"
+  }
+ }
+}
