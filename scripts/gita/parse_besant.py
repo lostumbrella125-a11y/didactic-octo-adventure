@@ -162,6 +162,10 @@ def parse_discourse(page_html, chapter):
                 log.append({"source": "besant", "type": "odd_verse_marker", "id": f"{chapter}", "detail": text})
                 continue
             printed = int(m.group(1))
+            if text and not re.fullmatch(r"\(\d+\)", text):
+                log.append({"source": "besant", "type": "english_marker_malformed", "id": f"{chapter}.{last_sa}",
+                            "detail": f"English verse marker printed as {text!r} in the transcription (expected '(N)'); "
+                                      f"read as {printed} and removed from the translation"})
             # The English rendering always follows its Sanskrit verse, so it is paired
             # with the preceding Sanskrit number; the printed "(N)" is only checked.
             n = last_sa

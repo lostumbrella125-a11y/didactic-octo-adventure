@@ -4,7 +4,8 @@
 Checks:
   * 18 chapters with the standard verse counts (700 in total), ids unique and in order
   * no empty fields
-  * every verse has a speaker (and addressee) from the allowed set
+  * every verse has a speaker (and addressee) from the allowed set; speaker totals are the
+    conventional 574 / 84 / 41 / 1; speaker_secondary appears only on the split verses 1.21, 1.28
   * context is flagged as generated
   * sanskrit is Devanagari, transliteration is Latin (IAST)
   * the SQLite table holds exactly the same records as the JSON file
@@ -20,6 +21,8 @@ EXPECTED = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 
 FIELDS = ["id", "chapter", "verse", "sanskrit", "transliteration", "translation", "translator",
           "speaker", "addressee", "context"]
 PEOPLE = {"Krishna", "Arjuna", "Sanjaya", "Dhritarashtra"}
+SPEAKER_TOTALS = {"Krishna": 574, "Arjuna": 84, "Sanjaya": 41, "Dhritarashtra": 1}
+SPLIT_VERSES = {"1.21": ("Arjuna", "Sanjaya"), "1.28": ("Sanjaya", "Arjuna")}  # id -> (speaker, speaker_secondary)
 DEVA = re.compile(r"[ऀ-ॿ]")
 
 
@@ -61,6 +64,12 @@ def main():
             err(f"{rid}: missing or unknown addressee {r.get('addressee')!r}")
         if r.get("addressee") == r.get("speaker"):
             err(f"{rid}: addressee equals speaker")
+        if rid in SPLIT_VERSES:
+            if (r.get("speaker"), r.get("speaker_secondary")) != SPLIT_VERSES[rid]:
+                err(f"{rid}: expected speaker/speaker_secondary {SPLIT_VERSES[rid]}, "
+                    f"found {(r.get('speaker'), r.get('speaker_secondary'))}")
+        elif "speaker_secondary" in r:
+            err(f"{rid}: speaker_secondary set on a verse without a mid-verse speaker change")
         if r.get("context_generated") is not True:
             err(f"{rid}: context not flagged as generated")
         if not DEVA.search(r.get("sanskrit") or ""):
@@ -81,18 +90,21 @@ def main():
         err("data/gita.sqlite missing")
     else:
         con = sqlite3.connect(db)
-        rows = con.execute(f"SELECT {', '.join(FIELDS)} FROM verses ORDER BY chapter, verse").fetchall()
+        rows = con.execute(f"SELECT {', '.join(FIELDS)}, speaker_secondary FROM verses "
+                           "ORDER BY chapter, verse").fetchall()
         con.close()
         if len(rows) != len(recs):
             err(f"sqlite has {len(rows)} rows, json has {len(recs)}")
         for row, r in zip(rows, recs):
-            if list(row) != [r[k] for k in FIELDS]:
+            if list(row) != [r[k] for k in FIELDS] + [r.get("speaker_secondary")]:
                 err(f"{r['id']}: sqlite row differs from json")
                 break
 
     by_speaker = {}
     for r in recs:
         by_speaker[r.get("speaker")] = by_speaker.get(r.get("speaker"), 0) + 1
+    if by_speaker != SPEAKER_TOTALS:
+        err(f"speaker totals {by_speaker} differ from the expected {SPEAKER_TOTALS}")
     print(f"{len(recs)} verses in {len(chapters)} chapters; speakers: "
           + ", ".join(f"{k} {v}" for k, v in sorted(by_speaker.items(), key=lambda x: -x[1])))
     if errors:

@@ -11,10 +11,11 @@ and fetch results in `sources/raw/fetch_log.json`.
 | | |
 |---|---|
 | Fields | `sanskrit`, `translation`, plus the speaker lines (*X uvāca*) used to derive `speaker` |
-| Edition | Annie Besant, *The Bhagavad-Gita or The Lord's Song*, 4th edition, Theosophical Publishing House, 1922. Sanskrit text with English translation, every verse numbered. |
+| Edition | Annie Besant, *The Bhagavad-Gita or The Lord's Song, with the Text in Devanagari and an English Translation*, Fourth Edition (5,000 copies), G. A. Natesan & Co., Madras, 1922 (title page: Oct. 1922; imprint on the last page: Nov. 1922). Earlier editions: Nov. 1907, Dec. 1908, June 1911. Sanskrit text with English translation, every verse numbered. |
+| Translator | **Annie Besant alone.** The title page reads "by Annie Besant", and Natesan's note to the first edition says Besant granted the use of "her English translation". This is **not** the joint Besant & Bhagavan Das edition (*The Bhagavad-Gita, with Samskrit Text, Free Translation into English, a Word-for-Word Translation…*, Theosophical Publishing House, 1905). Besant's preface does say: "In the third and fourth editions I have also been much helped by Bâbu Bhagavân Dâs, to whom I add my cordial thanks." He is acknowledged as a helper, not credited as a translator. |
 | URL | https://en.wikisource.org/wiki/Bhagavad-Gita_(Besant_4th) (pages `/Discourse_1` … `/Discourse_18`, fetched as rendered HTML through the MediaWiki API `action=parse`) |
-| Scan | `Bhagavad Gita - Annie Besant 4th edition.djvu` on Wikisource; most pages proofread |
-| License | **Public domain.** The Sanskrit original is public domain (ancient text). The translation was published in 1922, so it is public domain in the US (published before 1929). Besant died in 1933, so it is also public domain in countries with life + 70 years or shorter. Wikisource tags the work `{{translation-license|original={{PD-old}}|translation={{PD/US|1933}}}}`. Wikisource's own site text is CC BY-SA 4.0; we take only the transcribed book text. |
+| Scan | Wikisource index of the scanned book: https://en.wikisource.org/wiki/Index:Bhagavad_Gita_-_Annie_Besant_4th_edition.djvu (file `Bhagavad Gita - Annie Besant 4th edition.djvu`; most pages proofread). Internet Archive copy: https://archive.org/details/bhagavadgitaorlo00besa |
+| License | **Public domain.** The Sanskrit original is public domain (ancient text). The translation was published in 1922, so it is public domain in the US (published before 1929). Besant died in 1933, so it is also public domain in countries with life + 70 years or shorter. Wikisource tags the work `{{translation-license|original={{PD-old}}|translation={{PD/US|1933}}}}`. Wikisource's own site text is CC BY-SA 4.0; we take only the transcribed book text. **Bhagavan Das:** even if his help with the 3rd and 4th editions were treated as co-authorship, the text stays public domain in the US (published 1922, before 1931) and in India (life + 60; he died in 1958). The only residual risk is in life + 70 countries, where a co-author who died in 1958 would be protected until 1 January 2029. Since he is credited only as a helper, we treat the translation as Besant's alone. |
 | Snapshot | `sources/raw/besant/discourse_NN.json` (page revision ids are recorded in each record's `sources` field) |
 
 ### 2. IAST transliteration: GRETIL, *Bhagavadgītā with the commentaries of Śrīdhara, Madhusūdana, Viśvanātha and Baladeva*
@@ -32,6 +33,10 @@ and fetch results in `sources/raw/fetch_log.json`.
 > with the attribution above, and not for commercial use. To make the database public domain, rebuild
 > it without GRETIL. The build already has a fallback that transliterates Besant's Devanagari
 > mechanically (`scripts/gita/translit.py`).
+>
+> **Decision (Nov 2026):** the GRETIL transliteration is kept and the database is released under
+> **CC BY-NC-SA 4.0** (attribution as above; no commercial use; share-alike). The Sanskrit and English
+> fields on their own remain public domain.
 
 ### 3. Verse-count cross-check only: `gita/gita`
 

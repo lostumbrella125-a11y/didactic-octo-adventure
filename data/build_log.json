@@ -61,6 +61,12 @@
  },
  {
   "source": "besant",
+  "type": "english_marker_malformed",
+  "id": "3.42",
+  "detail": "English verse marker printed as '(42' in the transcription (expected '(N)'); read as 42 and removed from the translation"
+ },
+ {
+  "source": "besant",
   "type": "sic",
   "id": "4",
   "detail": "Wikisource flags a printed reading in this chapter as [sic] (suggested reading: 'स्वामधिष्ठाय'); printed text kept"
@@ -115,6 +121,12 @@
  },
  {
   "source": "besant",
+  "type": "english_marker_malformed",
+  "id": "6.23",
+  "detail": "English verse marker printed as '(23' in the transcription (expected '(N)'); read as 23 and removed from the translation"
+ },
+ {
+  "source": "besant",
   "type": "sic",
   "id": "8",
   "detail": "Wikisource flags a printed reading in this chapter as [sic] (suggested reading: '(20)'); printed text kept"
@@ -127,9 +139,21 @@
  },
  {
   "source": "besant",
+  "type": "english_marker_malformed",
+  "id": "8.20",
+  "detail": "English verse marker printed as '(20' in the transcription (expected '(N)'); read as 20 and removed from the translation"
+ },
+ {
+  "source": "besant",
   "type": "sic",
   "id": "9",
   "detail": "Wikisource flags a printed reading in this chapter as [sic] (suggested reading: '(14)'); printed text kept"
+ },
+ {
+  "source": "besant",
+  "type": "english_marker_malformed",
+  "id": "9.14",
+  "detail": "English verse marker printed as '(14' in the transcription (expected '(N)'); read as 14 and removed from the translation"
  },
  {
   "source": "besant",
@@ -262,6 +286,12 @@
   "type": "english_marker_mismatch",
   "id": "18.14",
   "detail": "English rendering printed with marker (15) but follows Sanskrit verse 14; paired with 14"
+ },
+ {
+  "source": "besant",
+  "type": "english_marker_malformed",
+  "id": "18.32",
+  "detail": "English verse marker printed as '32)' in the transcription (expected '(N)'); read as 32 and removed from the translation"
  },
  {
   "source": "gretil",
@@ -525,7 +555,7 @@
   "source": "speaker",
   "type": "mid_verse_speaker_change",
   "id": "1.21",
-  "detail": "'अर्जुन उवाच ।' occurs inside the verse; verse assigned to Sanjaya (speaker at its start); Arjuna speaks from the next verse on"
+  "detail": "'अर्जुन उवाच ।' occurs inside the verse; verse assigned to Arjuna (speaker after the line, by the conventional attribution), speaker_secondary = Sanjaya; Arjuna speaks from the next verse on"
  },
  {
   "source": "speaker",
@@ -537,7 +567,7 @@
   "source": "speaker",
   "type": "mid_verse_speaker_change",
   "id": "1.28",
-  "detail": "'अर्जुन उवाच ।' occurs inside the verse; verse assigned to Sanjaya (speaker at its start); Arjuna speaks from the next verse on"
+  "detail": "'अर्जुन उवाच ।' occurs inside the verse; verse assigned to Sanjaya (speaker at its start, by the conventional attribution), speaker_secondary = Arjuna; Arjuna speaks from the next verse on"
  },
  {
   "source": "besant",

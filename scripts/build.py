@@ -52,6 +52,12 @@ ENGLISH_SPEAKERS = {
     "Dhritarâshtra said:": "Dhritarashtra", "Sanjaya said:": "Sanjaya",
     "Arjuna said:": "Arjuna", "The Blessed Lord said:": "Krishna",
 }
+# Verses where Besant prints a speaker line (X uvāca) in the middle of the verse.
+# "after": the verse is assigned to the speaker who starts mid-verse; "before": to the
+# speaker at its start. The other one goes in `speaker_secondary`. This follows the
+# conventional attribution behind the usual 574 / 84 / 41 / 1 tally: 1.21 opens Arjuna's
+# request (continued in 1.22-23), while 1.28 is mostly Sanjaya's narration.
+SPLIT_VERSE_PRIMARY = {"1.21": "after", "1.28": "before"}
 # Who each speaker is talking to in the frame dialogue of the Gita.
 ADDRESSEE = {"Dhritarashtra": "Sanjaya", "Sanjaya": "Dhritarashtra", "Arjuna": "Krishna", "Krishna": "Arjuna"}
 
@@ -266,12 +272,23 @@ def main():
             sanskrit_lines = [ln for ln in b["devanagari"].split("\n")]
             basis = f"speaker line {basis_at}" if basis_at.endswith(f"before {vid} (Besant)") \
                 else f"continues from speaker line {basis_at}"
+            secondary = None
             if mid:
                 newwho = SPEAKERS[DEVA_UVACA_LINE.match(mid[0].strip()).group("who")]
+                rule = SPLIT_VERSE_PRIMARY.get(vid)
+                if rule is None:
+                    raise SystemExit(f"{vid}: mid-verse speaker line with no rule in SPLIT_VERSE_PRIMARY")
+                if rule == "after":
+                    speaker, secondary = newwho, speaker
+                else:
+                    secondary = newwho
                 note("speaker", "mid_verse_speaker_change", vid,
-                     f"'{mid[0].strip()}' occurs inside the verse; verse assigned to {speaker} (speaker at its start); "
+                     f"'{mid[0].strip()}' occurs inside the verse; verse assigned to {speaker} "
+                     f"({'speaker after the line' if rule == 'after' else 'speaker at its start'}, by the "
+                     f"conventional attribution), speaker_secondary = {secondary}; "
                      f"{newwho} speaks from the next verse on")
-                basis += f"; '{mid[0].strip()}' occurs mid-verse"
+                basis += (f"; '{mid[0].strip()}' occurs mid-verse; primary speaker = "
+                          f"{'the one after' if rule == 'after' else 'the one before'} that line by convention")
                 current, basis_at = newwho, f"'{mid[0].strip()}' inside {vid} (Besant)"
             tl = translit_by_verse.get((ch, v))
             if tl is None:
@@ -283,7 +300,7 @@ def main():
                 note("besant", "non_devanagari_char", vid,
                      f"Sanskrit transcription contains {odd} (e.g. ASCII ':' typed for visarga 'ः'); left as transcribed")
             ctx = contexts.context_for(ch, v)
-            records.append({
+            rec = {
                 "id": vid,
                 "chapter": ch,
                 "verse": v,
@@ -301,7 +318,11 @@ def main():
                     "transliteration": tl[1],
                     "translation": f"Besant 1922 (Wikisource rev {b['revid']}), printed as {b['besant_number']}",
                 },
-            })
+            }
+            if secondary:
+                # Only on verses whose speaker changes mid-verse (1.21, 1.28).
+                rec["speaker_secondary"] = secondary
+            records.append(rec)
 
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "gita.json"), "w", encoding="utf-8") as f:
@@ -325,17 +346,18 @@ def main():
             translator TEXT NOT NULL, speaker TEXT NOT NULL, addressee TEXT NOT NULL,
             context TEXT NOT NULL, context_generated INTEGER NOT NULL, speaker_basis TEXT NOT NULL,
             source_sanskrit TEXT NOT NULL, source_transliteration TEXT NOT NULL, source_translation TEXT NOT NULL,
+            speaker_secondary TEXT,
             UNIQUE (chapter, verse));
         CREATE TABLE extra_verses (chapter INTEGER, besant_number TEXT, speaker_line TEXT,
             sanskrit TEXT, translation TEXT, translator TEXT, note TEXT);
         CREATE TABLE build_log (source TEXT, type TEXT, id TEXT, detail TEXT);
     """)
     con.executemany(
-        "INSERT INTO verses VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO verses VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         [(r["id"], r["chapter"], r["verse"], r["sanskrit"], r["transliteration"], r["translation"],
           r["translator"], r["speaker"], r["addressee"], r["context"], int(r["context_generated"]),
           r["speaker_basis"], r["sources"]["sanskrit"], r["sources"]["transliteration"],
-          r["sources"]["translation"]) for r in records])
+          r["sources"]["translation"], r.get("speaker_secondary")) for r in records])
     con.executemany("INSERT INTO extra_verses VALUES (?,?,?,?,?,?,?)",
                     [(e["chapter"], e["besant_number"], e["speaker_line"], e["sanskrit"], e["translation"],
                       e["translator"], e["note"]) for e in extra])

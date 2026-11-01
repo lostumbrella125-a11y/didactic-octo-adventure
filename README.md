@@ -39,15 +39,22 @@ that license. Sanskrit and English are public domain. Details are in `SOURCES.md
 - **sanskrit / translation**: Besant 1922 (Wikisource transcription). **transliteration**: GRETIL root text.
   Text is copied as found. The only changes: the printed verse number at the end of a verse (`॥ ४७ ॥`,
   `||47||`) is removed (the danda is kept), footnote markers are dropped, and an opening speaker
-  line (*X uvāca*) is moved out of the verse text into `speaker`.
+  line (*X uvāca*) is moved out of the verse text into `speaker`. A speaker line that falls **inside**
+  a verse (only 1.21 and 1.28) stays in the text where Besant prints it: `अर्जुन उवाच ।` as its own
+  line in `sanskrit`, and "Arjuna said:" mid-sentence in `translation`.
 - **speaker**: from the *uvāca* lines in the Sanskrit. A line like `अर्जुन उवाच` sets the speaker
   for that verse and every following verse until the next *uvāca* line. `श्रीभगवानुवाच` ("the Blessed
   Lord said") is recorded as `Krishna`. `speaker_basis` names the line each verse relies on. GRETIL's
   speaker lines and Besant's English "X said:" lines are used as cross-checks; differences are in the log.
+- **speaker_secondary**: present only on 1.21 and 1.28, the two verses where the speaker changes
+  mid-verse. `speaker` follows the conventional attribution (1.21 → Arjuna, 1.28 → Sanjaya, giving the
+  usual totals Krishna 574, Arjuna 84, Sanjaya 41, Dhritarashtra 1); `speaker_secondary` names the
+  other voice in the verse. The rule is `SPLIT_VERSE_PRIMARY` in `scripts/build.py`. In SQLite the
+  column is NULL on all other verses.
 - **addressee**: follows from the speaker by the Gita's frame dialogue: Dhritarashtra↔Sanjaya,
   Arjuna↔Krishna.
 - **context**: **generated** for this database (`context_generated: true`), not source text. It is
-  one neutral sentence per passage (106 passages, in `scripts/gita/contexts.py`), so neighbouring
+  one neutral sentence per passage (107 passages, in `scripts/gita/contexts.py`), so neighbouring
   verses of the same passage share a sentence.
 - Numbering is the standard 700-verse count: 47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78.
 
@@ -73,13 +80,14 @@ python3 scripts/fetch_sources.py --refresh
 
 `validate.py` checks that there are 18 chapters with the standard verse counts (700 total), that ids
 are unique and in order, that no field is empty, that every verse has a speaker and addressee from
-{Krishna, Arjuna, Sanjaya, Dhritarashtra}, that context is flagged as generated, that the scripts
+{Krishna, Arjuna, Sanjaya, Dhritarashtra}, that the speaker totals are 574 / 84 / 41 / 1 and
+`speaker_secondary` appears only on 1.21 and 1.28, that context is flagged as generated, that the scripts
 are right (Devanagari in `sanskrit`, none in `transliteration`), and that SQLite matches the JSON.
-Current result: `700 verses in 18 chapters; speakers: Krishna 574, Arjuna 83, Sanjaya 42, Dhritarashtra 1` and `OK: all checks passed`.
+Current result: `700 verses in 18 chapters; speakers: Krishna 574, Arjuna 84, Sanjaya 41, Dhritarashtra 1` and `OK: all checks passed`.
 
 ## Gaps and issues found
 
-Everything below is recorded item by item in `data/build_log.json` (98 entries; also in the SQLite
+Everything below is recorded item by item in `data/build_log.json` (103 entries; also in the SQLite
 `build_log` table).
 
 **1. The translation is Besant's (1922), not Telang's (1882).** Telang was preferred, but it can't be
@@ -108,14 +116,15 @@ with every verse numbered, and supplies both `sanskrit` and `translation`. See `
 **3. Besant transcription issues (text kept as printed)**
 - Wikisource flags 39 printed readings as [sic]. We keep the printed text; the suggested readings are in the log.
 - English verse markers: blank at 10.31 and 11.8, misprinted at 17.19 (printed "(20)") and 18.14
-  (printed "(15)"). English is paired with the Sanskrit verse it follows, not with the printed marker.
+  (printed "(15)"); malformed at 3.42, 6.23, 8.20, 9.14 (printed "(42" etc.) and 18.32 (printed "32)").
+  English is paired with the Sanskrit verse it follows, not with the printed marker.
 - 2.6: the transcription has an ASCII `:` where the visarga `ः` belongs. Left as transcribed.
 - The invocation "ॐ" / "Aum." printed above 1.1 is not part of verse 1.1.
 
 **4. Speakers**
 - A speaker change falls mid-verse at 1.21 and 1.28: Besant prints `अर्जुन उवाच` inside the verse.
-  Both verses are assigned to Sanjaya (the speaker at the start of the verse); Arjuna speaks from the
-  next verse on.
+  By the conventional attribution, 1.21 is assigned to Arjuna and 1.28 to Sanjaya; the other voice is
+  in `speaker_secondary`. Arjuna speaks from 1.22 and 1.29 on.
 - Quoted speech inside narration keeps the narrator as speaker, since speakers come only from
   *uvāca* lines. For example, 1.3–1.11 are Duryodhana's words to Drona inside Sanjaya's report, and
   are recorded as Sanjaya → Dhritarashtra. The context sentence says so.

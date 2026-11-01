@@ -370,7 +370,7 @@
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Sanjaya",
   "addressee": "Dhritarashtra",
-  "context": "Sanjaya relates how Arjuna lifts his bow and begins to ask Krishna to place his chariot between the two armies.",
+  "context": "Sanjaya relates how Arjuna, seeing Dhritarashtra's sons drawn up, lifts his bow as the fighting is about to begin.",
   "context_generated": true,
   "speaker_basis": "continues from speaker line 'सञ्जय उवाच' before 1.2 (Besant)",
   "sources": {
@@ -387,16 +387,17 @@
   "transliteration": "hṛṣīkeśaṃ tadā vākyam idam āha mahīpate |\nsenayor ubhayor madhye rathaṃ sthāpaya me 'cyuta ||",
   "translation": "And spake this word to Hrishîkesha, O Lord of Earth: Arjuna said: In the midst, between the two armies, stay my chariot, O Achyuta,",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
-  "speaker": "Sanjaya",
-  "addressee": "Dhritarashtra",
-  "context": "Sanjaya relates how Arjuna lifts his bow and begins to ask Krishna to place his chariot between the two armies.",
+  "speaker": "Arjuna",
+  "addressee": "Krishna",
+  "context": "Sanjaya says Arjuna turns to Krishna, and Arjuna asks him to place his chariot between the two armies.",
   "context_generated": true,
-  "speaker_basis": "continues from speaker line 'सञ्जय उवाच' before 1.2 (Besant); 'अर्जुन उवाच ।' occurs mid-verse",
+  "speaker_basis": "continues from speaker line 'सञ्जय उवाच' before 1.2 (Besant); 'अर्जुन उवाच ।' occurs mid-verse; primary speaker = the one after that line by convention",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9204505), printed as 1.21",
    "transliteration": "GRETIL BhG 1.21",
    "translation": "Besant 1922 (Wikisource rev 9204505), printed as 1.21"
-  }
+  },
+  "speaker_secondary": "Sanjaya"
  },
  {
   "id": "1.22",
@@ -524,12 +525,13 @@
   "addressee": "Dhritarashtra",
   "context": "Sanjaya says that Arjuna, overcome by pity, begins to speak about seeing his kinsmen ready for battle.",
   "context_generated": true,
-  "speaker_basis": "continues from speaker line 'सञ्जय उवाच' before 1.24 (Besant); 'अर्जुन उवाच ।' occurs mid-verse",
+  "speaker_basis": "continues from speaker line 'सञ्जय उवाच' before 1.24 (Besant); 'अर्जुन उवाच ।' occurs mid-verse; primary speaker = the one before that line by convention",
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9204505), printed as 1.28",
    "transliteration": "GRETIL BhG 1.27, BhG 1.28",
    "translation": "Besant 1922 (Wikisource rev 9204505), printed as 1.28"
-  }
+  },
+  "speaker_secondary": "Arjuna"
  },
  {
   "id": "1.29",
