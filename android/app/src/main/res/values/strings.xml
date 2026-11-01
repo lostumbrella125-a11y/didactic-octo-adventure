@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated UI strings (UI text only; verse text is never translated). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="about_fonts" translatable="false">Fonts: Noto Sans, Noto Sans Devanagari, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati (SIL Open Font License 1.1).</string>
+    <string name="profile_about_me_counter" translatable="false">%1$d / 500</string>
+    <string name="verse_speaker" translatable="false">%1$s → %2$s</string>
+    <string name="age_18_24" translatable="false">18–24</string>
+    <string name="age_25_34" translatable="false">25–34</string>
+    <string name="age_35_44" translatable="false">35–44</string>
+    <string name="age_45_54" translatable="false">45–54</string>
+    <string name="age_55_64" translatable="false">55–64</string>
+    <string name="app_name">Gita Chat</string>
+    <string name="language_title">Choose your language</string>
+    <string name="language_subtitle">The app and its answers will use this language. You can change it later in Settings.</string>
+    <string name="continue_button">Continue</string>
+    <string name="auth_login">Log in</string>
+    <string name="auth_signup_title">Create account</string>
+    <string name="auth_signup">Sign up</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_password_hint">At least 8 characters</string>
+    <string name="auth_switch_to_signup">New here? Create an account</string>
+    <string name="auth_switch_to_login">Already have an account? Log in</string>
+    <string name="auth_invalid_email">Please enter a valid email address.</string>
+    <string name="auth_password_short">The password must have at least 8 characters.</string>
+    <string name="auth_change_language">Change language</string>
+    <string name="chat_empty_title">Ask about your life</string>
+    <string name="chat_empty_body">Ask about work, family, worry or purpose. Answers quote verses of the Bhagavad Gita.</string>
+    <string name="chat_empty_hint">Tap the microphone and speak, or type your question.</string>
+    <string name="chat_input_hint">Type or speak your question</string>
+    <string name="send">Send</string>
+    <string name="chat_mic_label">Tap to speak</string>
+    <string name="chat_listening">Listening… tap to stop</string>
+    <string name="chat_heard_hint">Check what was heard and correct it if needed, then send.</string>
+    <string name="chat_footer">Answers are an interpretation of the Gita, not religious authority or professional advice.</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_understanding">Understanding your question…</string>
+    <string name="status_searching">Finding verses…</string>
+    <string name="status_reading">Reading verses…</string>
+    <string name="status_writing">Writing the answer…</string>
+    <string name="status_checking">Checking the answer…</string>
+    <string name="verse_title">Bhagavad Gita %1$s</string>
+    <string name="speaker_krishna">Krishna</string>
+    <string name="speaker_arjuna">Arjuna</string>
+    <string name="speaker_sanjaya">Sanjaya</string>
+    <string name="speaker_dhritarashtra">Dhritarashtra</string>
+    <string name="verse_translation_label">English translation</string>
+    <string name="verse_explanation_label">Explanation (not scripture)</string>
+    <string name="interpretation_label">Interpretation (not scripture)</string>
+    <string name="answer_read_aloud">Read aloud</string>
+    <string name="answer_stop_reading">Stop reading</string>
+    <string name="feedback_up">Helpful</string>
+    <string name="feedback_down">Not helpful</string>
+    <string name="feedback_title">Your feedback</string>
+    <string name="feedback_comment_hint">Add a comment (optional)</string>
+    <string name="feedback_sent">Thank you for your feedback.</string>
+    <string name="retry">Try again</string>
+    <string name="close">Close</string>
+    <string name="open_settings">Open settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_no_internet">No internet connection. Check your connection and try again.</string>
+    <string name="error_timeout">The server took too long to answer. Please try again.</string>
+    <string name="error_rate_limited" tools:ignore="PluralsCandidate">You have reached today’s limit of %1$d questions. You can ask again after %2$s.</string>
+    <string name="error_rate_limited_tomorrow">You have reached today’s question limit. Please try again tomorrow.</string>
+    <string name="error_unauthorized">Your session has ended. Please log in again.</string>
+    <string name="error_invalid_credentials">Wrong email or password.</string>
+    <string name="error_email_taken">An account with this email already exists. Please log in.</string>
+    <string name="error_invalid_request">Some of the information was not accepted. Please check it and try again.</string>
+    <string name="error_not_found">This conversation no longer exists.</string>
+    <string name="error_server">Something went wrong on the server. Please try again.</string>
+    <string name="error_service_unavailable">The answer service is unavailable right now. Please try again later.</string>
+    <string name="error_pipeline_failed">Sorry, something went wrong while answering. Please try again.</string>
+    <string name="error_answer_timeout">The answer took too long. Please try again.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="error_mic_denied">Microphone permission is off. To speak your question, allow the microphone in Settings.</string>
+    <string name="error_speech_unavailable">Speech recognition is not available on this phone. Please type your question.</string>
+    <string name="error_speech_no_match">Sorry, I didn’t catch that. Please try again.</string>
+    <string name="error_speech_language">Speech recognition for this language is not installed on this phone. Please type, or add the language in your phone’s voice input settings.</string>
+    <string name="tts_missing_title">Voice not installed</string>
+    <string name="tts_missing_body">This phone has no reading voice for %1$s yet. Install it in the text-to-speech settings, then tap “Read aloud” again.</string>
+    <string name="tts_no_engine_body">No text-to-speech app was found. Install “Speech Services by Google” from the Play Store, then try again.</string>
+    <string name="tts_install">Install voice</string>
+    <string name="conversations_title">Conversations</string>
+    <string name="conversations_empty">No conversations yet. Start a new chat to ask your first question.</string>
+    <string name="new_chat">New chat</string>
+    <string name="delete">Delete</string>
+    <string name="delete_conversation_title">Delete this conversation?</string>
+    <string name="delete_conversation_body">It will be removed permanently.</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_text_size">Text size</string>
+    <string name="settings_text_size_sample">This is how text will look.</string>
+    <string name="settings_profile">About you</string>
+    <string name="settings_profile_hint">Optional. Used only to tailor the interpretation, never the verses.</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_age_range">Age</string>
+    <string name="profile_occupation">Occupation</string>
+    <string name="profile_life_stage">Stage of life</string>
+    <string name="profile_answer_length">Answer length</string>
+    <string name="profile_about_me">About me</string>
+    <string name="profile_about_me_hint">Anything that helps tailor answers, e.g. family, work, health.</string>
+    <string name="not_set">Not set</string>
+    <string name="age_under_18">Under 18</string>
+    <string name="age_65_plus">65 or older</string>
+    <string name="life_student">Student</string>
+    <string name="life_working">Working</string>
+    <string name="life_homemaker">Homemaker</string>
+    <string name="life_parent">Parent</string>
+    <string name="life_retired">Retired</string>
+    <string name="life_other">Other</string>
+    <string name="length_short">Short</string>
+    <string name="length_medium">Medium</string>
+    <string name="length_detailed">Detailed</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="settings_account">Account</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+    <string name="delete_profile">Clear profile details</string>
+    <string name="delete_profile_body">Your name, age and other details will be cleared. Your language and conversations stay.</string>
+    <string name="logout">Log out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_account_title">Delete your account?</string>
+    <string name="delete_account_body">Your account, profile and all conversations will be deleted permanently.</string>
+    <string name="about_title">About</string>
+    <string name="about_body">Answers are grounded in verses of the Bhagavad Gita. The Sanskrit text, its transliteration and Annie Besant’s 1922 English translation are shown exactly as stored and are never generated or translated by AI. Explanations and interpretations are written by AI.</string>
+    <string name="version">Version %1$s</string>
+    <string name="back">Back</string>
+    <string name="loading">Loading…</string>
+</resources>

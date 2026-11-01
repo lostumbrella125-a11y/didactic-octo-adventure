@@ -1,0 +1,17 @@
+# Build output and local machine files
+build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+captures/
+
+# Release signing: never commit the upload key or its passwords
+keystore.properties
+*.jks
+*.keystore
+
+# Python caches of the mock server tests
+__pycache__/
+.pytest_cache/

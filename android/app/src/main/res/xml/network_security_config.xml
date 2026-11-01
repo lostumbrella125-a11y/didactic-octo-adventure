@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release: HTTPS only. The debug source set overrides this file to allow http:// for a local
+     backend (emulator 10.0.2.2, localhost, or a laptop on the same Wi-Fi). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
