@@ -197,6 +197,8 @@ All from `android/`:
   This creates throw-away `android-contract-…@example.com` users (deleted at the end) and asks a
   few real questions. The 429 test needs `RATE_LIMIT_PER_DAY<=3` on that server; otherwise it is
   reported as skipped with that reason. The `!error:` SSE test runs only against the mock.
+  Point it at a server running a real pipeline (`api` or `cli` backend): with `GITA_AGENT_BACKEND=fake`
+  the canned answer's meaning lines are English, so the language assertion fails by design.
 - **Screenshots** (`ScreenshotTest`, Roborazzi + Robolectric native graphics, bundled fonts):
   every screen in English, Hindi, Tamil and Malayalam, chat also at the largest text size. PNGs
   are in `app/src/test/screenshots/`; `testDebugUnitTest` fails if rendering changes.
