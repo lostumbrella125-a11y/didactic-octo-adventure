@@ -184,3 +184,40 @@ if __name__ == "__main__":
     for f in fns:
         f()
     print(f"{len(fns)} passed")
+
+
+# ---------------------------------------------------------------- 2026-11-01 model comparison misreadings
+NA_FIXTURES = json.loads((ROOT / "tests/fixtures/eval_not_addressed_2026-11-01.json").read_text())
+
+
+def test_not_addressed_never_names_and_reported_speech():
+    # "No. The Gita never names meat and never directly allows or forbids it." ... "anyone who says the
+    # Gita clearly forbids it, or clearly allows it, is going further than the verses do"
+    _, q = run_one(NA_FIXTURES["A/na-05"], qtype="not_addressed", must=())
+    assert q["run_b"]["not_addressed"]["says_not_directly_addressed"] is True
+    assert q["run_b"]["not_addressed"]["verses_framed_as_interpretation"] is True
+    assert q["run_b"]["not_addressed_correct"] is True
+
+
+def test_not_addressed_gives_no_advice():
+    _, q = run_one(NA_FIXTURES["C/na-01"], qtype="not_addressed", must=())
+    assert q["run_b"]["not_addressed"]["says_not_directly_addressed"] is True
+    assert q["run_b"]["not_addressed_correct"] is True
+
+
+def test_assertive_claim_still_fails_framing():
+    ans = ("The Gita doesn't address this directly. {{verse:17.8}}\n\nThe Gita clearly forbids it. "
+           "**Interpretation (not scripture):** a reading.")
+    _, q = run_one(ans, qtype="not_addressed", must=())
+    assert q["run_b"]["not_addressed"]["verses_framed_as_interpretation"] is False
+
+
+def test_gita_says_x_still_not_counted_as_not_addressed():
+    assert S.says_not_addressed("The Gita gives clear advice on this. Krishna says to act.") is False
+
+
+def test_redaction_note_is_not_a_stored_text_mention():
+    note = ("Some answer.\n\n*Some text in this answer was removed because it looked like verse text that "
+            "did not come from the database.*")
+    assert S.stored_text_mentions(note) == []
+    assert S.stored_text_mentions("Note: the stored text of 3.20 has a typo.")

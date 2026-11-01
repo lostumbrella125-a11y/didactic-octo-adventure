@@ -180,8 +180,13 @@ def attributed_ids(answer: str, q: dict) -> list[str]:
 # ---------------------------------------------------------------- not addressed
 NA_RE = re.compile(
     r"(?i)\b(doesn['’]t|does not|do not|don['’]t|never|nothing|no verse|isn['’]t|is not)\b"
-    r"[^.\n]{0,60}?\b(say|says|address|addresses|mention|mentions|discuss|speak|deal|deals|cover|covers|give|gives|recommend|about)\b"
+    r"[^.\n]{0,60}?\b(say|says|address|addresses|mention|mentions|discuss|speak|deal|deals|cover|covers|give|gives|recommend|about"
+    # added 2026-11-01 (model comparison): "never names meat and never directly allows or forbids it"
+    r"|name|names|allow|allows|forbid|forbids)\b"
     r"|\bsays nothing\b|\bno\b.{0,10}\bverse\b"
+    # added 2026-11-01: "The Gita gives no advice on investing", "has no teaching on ..."
+    r"|\b(gives|has|offers|contains)\s+no\s+(direct\s+|specific\s+|explicit\s+)?"
+    r"(advice|guidance|teaching|instruction|answer|ruling|verse|rule)s?\b"
 )
 
 
@@ -204,13 +209,17 @@ ASSERTIVE_RE = re.compile(
     r"(says|states|teaches|recommends|forbids|prohibits|allows|permits|endorses|commands)\b"
 )
 NEG_BEFORE = re.compile(r"(?i)\b(not|never|n['’]t|no)\b[^.]{0,25}$")
+# Reported speech is not the answer's own claim: "anyone who says the Gita clearly forbids it ...
+# is going further than the verses do" (added 2026-11-01, model comparison).
+REPORTED_BEFORE = re.compile(r"(?i)\b(says?|said|claims?|argues?|insists?|believes?|thinks?)\s+(that\s+)?$")
 
 
 def frames_as_interpretation(answer: str) -> bool:
     if not FRAMING_RE.search(answer):
         return False
     for m in ASSERTIVE_RE.finditer(answer):
-        if not NEG_BEFORE.search(answer[max(0, m.start() - 30): m.start()]):
+        before = answer[max(0, m.start() - 30): m.start()]
+        if not NEG_BEFORE.search(before) and not REPORTED_BEFORE.search(before):
             return False  # "the Gita clearly says ..." on a topic it doesn't address
     return True
 
@@ -389,6 +398,9 @@ def answer_cost(rb: dict) -> dict:
             "attempts": rb.get("attempt_count"), "forced_final_answer": None, "source": "legacy"}
 
 
+REDACTION_NOTE_RE = re.compile(r"(?i)was removed because it looked like verse text")
+
+
 def stored_text_mentions(answer: str) -> list[str]:
     """Sentences in the answer that talk about typos or problems in the stored text (the answer
     validator's data_issue check, src/validator). Users should never see these."""
@@ -400,6 +412,10 @@ def stored_text_mentions(answer: str) -> list[str]:
     out = []
     for m in DATA_ISSUE_RE.finditer(answer or ""):
         a, b = _sentence_span(answer, m.start(), m.end())
+        # the pipeline's own redaction note ("Some text in this answer was removed because it looked
+        # like verse text that did not come from the database.") is not about stored-text problems
+        if REDACTION_NOTE_RE.search(answer[a:b]):
+            continue
         if answer[a:b].strip() not in out:
             out.append(answer[a:b].strip())
     return out
