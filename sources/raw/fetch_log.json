@@ -1,0 +1,299 @@
+[
+  {
+    "key": "gretil_tei",
+    "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_bhagavadgItA-4comm.xml",
+    "params": null,
+    "file": "gretil/sa_bhagavadgItA-4comm.xml",
+    "ok": true,
+    "bytes": 2056476
+  },
+  {
+    "key": "gita_gita_verse_json",
+    "url": "https://raw.githubusercontent.com/gita/gita/main/data/verse.json",
+    "params": null,
+    "file": "gita-gita/verse.json",
+    "ok": true,
+    "bytes": 659295
+  },
+  {
+    "key": "gita_gita_license",
+    "url": "https://raw.githubusercontent.com/gita/gita/main/LICENSE",
+    "params": null,
+    "file": "gita-gita/LICENSE",
+    "ok": true,
+    "bytes": 1211
+  },
+  {
+    "key": "besant_index",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)",
+      "prop": "wikitext",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/index.json",
+    "ok": true,
+    "bytes": 1292
+  },
+  {
+    "key": "besant_discourse_1",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 1",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_01.json",
+    "ok": true,
+    "bytes": 80226
+  },
+  {
+    "key": "besant_discourse_2",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 2",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_02.json",
+    "ok": true,
+    "bytes": 123654
+  },
+  {
+    "key": "besant_discourse_3",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 3",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_03.json",
+    "ok": true,
+    "bytes": 74934
+  },
+  {
+    "key": "besant_discourse_4",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 4",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_04.json",
+    "ok": true,
+    "bytes": 70053
+  },
+  {
+    "key": "besant_discourse_5",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 5",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_05.json",
+    "ok": true,
+    "bytes": 53484
+  },
+  {
+    "key": "besant_discourse_6",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 6",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_06.json",
+    "ok": true,
+    "bytes": 79213
+  },
+  {
+    "key": "besant_discourse_7",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 7",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_07.json",
+    "ok": true,
+    "bytes": 54865
+  },
+  {
+    "key": "besant_discourse_8",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 8",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_08.json",
+    "ok": true,
+    "bytes": 55791
+  },
+  {
+    "key": "besant_discourse_9",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 9",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_09.json",
+    "ok": true,
+    "bytes": 60126
+  },
+  {
+    "key": "besant_discourse_10",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 10",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_10.json",
+    "ok": true,
+    "bytes": 70131
+  },
+  {
+    "key": "besant_discourse_11",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 11",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_11.json",
+    "ok": true,
+    "bytes": 97224
+  },
+  {
+    "key": "besant_discourse_12",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 12",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_12.json",
+    "ok": true,
+    "bytes": 38001
+  },
+  {
+    "key": "besant_discourse_13",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 13",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_13.json",
+    "ok": true,
+    "bytes": 65168
+  },
+  {
+    "key": "besant_discourse_14",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 14",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_14.json",
+    "ok": true,
+    "bytes": 52019
+  },
+  {
+    "key": "besant_discourse_15",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 15",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_15.json",
+    "ok": true,
+    "bytes": 41853
+  },
+  {
+    "key": "besant_discourse_16",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 16",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_16.json",
+    "ok": true,
+    "bytes": 40870
+  },
+  {
+    "key": "besant_discourse_17",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 17",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_17.json",
+    "ok": true,
+    "bytes": 49780
+  },
+  {
+    "key": "besant_discourse_18",
+    "url": "https://en.wikisource.org/w/api.php",
+    "params": {
+      "action": "parse",
+      "page": "Bhagavad-Gita (Besant 4th)/Discourse 18",
+      "prop": "text|revid",
+      "format": "json",
+      "formatversion": 2
+    },
+    "file": "besant/discourse_18.json",
+    "ok": true,
+    "bytes": 125873
+  },
+  {
+    "key": "telang_sacred_texts",
+    "url": "https://sacred-texts.com/hin/sbe08/sbe0805.htm",
+    "probe": true,
+    "ok": false,
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

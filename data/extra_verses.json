@@ -1,0 +1,11 @@
+[
+ {
+  "chapter": 13,
+  "besant_number": "13.1",
+  "speaker_line": "अर्जुन उवाच",
+  "sanskrit": "प्रकृतिं पुरुषं चैव क्षेत्रं क्षेत्रज्ञमेव च ।\nएतद्वेदितुमिच्छामि ज्ञानं ज्ञेयं च केशव ॥",
+  "translation": "Matter and Spirit, even the Field and the Knower of the Field, wisdom and that which ought to be known, these I fain would learn, O Keshava.",
+  "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
+  "note": "Printed by Besant as 13.1 but not part of the standard 700-verse count; absent from the GRETIL text. Kept here, excluded from data/gita.json."
+ }
+]
