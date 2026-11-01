@@ -1,0 +1,20 @@
+# Build override for hosts whose outbound HTTPS goes through a local, TLS-intercepting proxy
+# (e.g. a sandbox with HTTPS_PROXY=http://127.0.0.1:PORT and its own CA bundle).
+# verify.sh adds it automatically when HTTPS_PROXY and BUILD_CA_FILE are set. Not for production.
+#   BUILD_CA_FILE   path of the proxy's CA bundle (passed as the build secret "build_ca")
+services:
+  backend:
+    build: &proxy-build
+      network: host
+      args:
+        HTTPS_PROXY: ${HTTPS_PROXY}
+        https_proxy: ${HTTPS_PROXY}
+        NO_PROXY: ${NO_PROXY:-localhost,127.0.0.1}
+      secrets:
+        - build_ca
+  backup:
+    build: *proxy-build
+
+secrets:
+  build_ca:
+    file: ${BUILD_CA_FILE}

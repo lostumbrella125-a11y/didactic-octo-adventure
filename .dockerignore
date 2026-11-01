@@ -1,0 +1,19 @@
+# Whitelist: the build context holds only what the backend image needs.
+*
+!requirements.txt
+!src/
+!server/
+!data/gita.sqlite
+!deploy/backup.py
+!deploy/healthcheck.py
+!deploy/test/stub_server/
+
+# Never ship caches, tests or local runtime data.
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+server/tests/
+server/var/
+**/*.sqlite-wal
+**/*.sqlite-shm
+**/.env
