@@ -1,0 +1,3 @@
+Answer the question below about the Bhagavad Gita using the gita tools. Research with the tools, then give a short answer that cites verse ids (e.g. 2.47). If the Gita doesn't directly address the question, say so.
+
+Question: 

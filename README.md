@@ -20,6 +20,32 @@ public-domain sources by scripts in this repo.
 **License of the data:** CC BY-NC-SA 4.0, because the IAST transliteration comes from GRETIL under
 that license. Sanskrit and English are public domain. Details are in `SOURCES.md`.
 
+## Repository workflow
+
+- `main` is the single source of truth. Everything that belongs to the project is on `main`.
+- New work: create a short-lived branch from `main`, open one PR into `main`, merge it once its
+  checks pass, then delete the branch.
+- Don't stack PRs on other unmerged PRs. If work depends on an open PR, wait for that PR to merge
+  and branch from the updated `main`.
+- The `eval-key` branch holds the hidden answer key (`eval/answer_key.json`). It is never merged
+  into `main` and is read only by the scorer (`eval/score.py`, given the key via
+  `git show origin/eval-key:eval/answer_key.json`).
+- Tags under `archive/*` (for example `archive/claude/nice-ptolemy-78pg3l`) keep the history of
+  the old branches that were folded into `main` during the cleanup on 2026-11-01.
+- Checks to run before merging:
+
+  ```bash
+  python3 scripts/build.py && PYTHONPATH=src python3 -m gita_search.index && python3 scripts/validate.py
+  ```
+
+  ```bash
+  pip install -r requirements.txt && python3 -m pytest
+  ```
+
+  `scripts/build.py` rewrites `data/gita.sqlite` without the search index tables, so rebuild the
+  index (second command in the first block) before running the tests, or restore the committed file
+  with `git checkout -- data/gita.sqlite`.
+
 ## Record format
 
 ```json

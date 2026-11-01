@@ -1,3 +1,31 @@
 .playwright-mcp/
 __pycache__/
 .pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python caches and build outputs
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.venv/
+
+# Local databases (e.g. per-user data). The committed verse database stays tracked.
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+!data/gita.sqlite
+
+# Android build folders and signing files
+android/build/
+android/app/build/
+.gradle/
+local.properties
+*.keystore
+*.jks
