@@ -24,6 +24,24 @@ val uploadKeyPassword = signingValue("keyPassword", "GITA_UPLOAD_KEY_PASSWORD")
 val hasUploadKey = listOf(uploadStoreFile, uploadStorePassword, uploadKeyAlias, uploadKeyPassword).all { it != null } &&
     file(uploadStoreFile!!).exists()
 
+// ---- Server URL: one build setting, `gitaServerUrl`. Taken from the first of
+//   ./gradlew assembleDebug -PgitaServerUrl=https://your.domain
+//   android/local.properties (gitignored):   gitaServerUrl=https://your.domain
+//   environment variable:                    GITA_SERVER_URL=https://your.domain
+// When it is unset the app uses app/src/main/assets/config.json exactly as before.
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+val gitaServerUrl: String = listOf(
+    project.findProperty("gitaServerUrl") as String?,
+    localProps.getProperty("gitaServerUrl"),
+    System.getenv("GITA_SERVER_URL"),
+).firstOrNull { !it.isNullOrBlank() }?.trim()?.trimEnd('/').orEmpty()
+if (gitaServerUrl.isNotEmpty() && !Regex("^https?://[^/\\s]+(/\\S*)?$").matches(gitaServerUrl)) {
+    throw GradleException("gitaServerUrl must look like https://your.domain (got \"$gitaServerUrl\")")
+}
+
 android {
     namespace = "app.gita.chat"
     compileSdk = 35
@@ -34,6 +52,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0.0"
+        // Empty = not set: AppConfig falls back to assets/config.json.
+        buildConfigField("String", "SERVER_URL", "\"$gitaServerUrl\"")
     }
 
     signingConfigs {
@@ -123,6 +143,12 @@ tasks.withType<Test>().configureEach {
 }
 
 gradle.taskGraph.whenReady {
+    if (gitaServerUrl.isNotEmpty()) {
+        logger.lifecycle("gitaServerUrl: the app will talk to $gitaServerUrl")
+        if (!gitaServerUrl.startsWith("https://") && allTasks.any { it.name.contains("Release") }) {
+            throw GradleException("Release builds need an https:// gitaServerUrl (cleartext is blocked in release).")
+        }
+    }
     if (allTasks.any { it.name.contains("Release") && (it.name.startsWith("bundle") || it.name.startsWith("assemble")) } && !hasUploadKey) {
         logger.warn(
             "\nWARNING: no upload key configured -> the release build is UNSIGNED and cannot be uploaded to Play.\n" +

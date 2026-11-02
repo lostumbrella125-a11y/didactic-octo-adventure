@@ -13,16 +13,22 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Backend URL config: the single file app/src/main/assets/config.json (contract section 10).
+ * Backend URL config: app/src/main/assets/config.json (contract section 10).
  * Debug builds use `debug_api_base_url` when it is set (e.g. http://10.0.2.2:8000 for the
  * emulator), release builds always use `api_base_url`.
+ * The `gitaServerUrl` build setting (BuildConfig.SERVER_URL, see app/build.gradle.kts) overrides
+ * both when it is set; unset, nothing changes.
  */
 @Serializable
 data class AppConfig(
     @kotlinx.serialization.SerialName("api_base_url") val apiBaseUrl: String,
     @kotlinx.serialization.SerialName("debug_api_base_url") val debugApiBaseUrl: String? = null,
 ) {
-    fun baseUrl(debug: Boolean): String = if (debug && !debugApiBaseUrl.isNullOrBlank()) debugApiBaseUrl else apiBaseUrl
+    fun baseUrl(debug: Boolean, override: String? = null): String = when {
+        !override.isNullOrBlank() -> override
+        debug && !debugApiBaseUrl.isNullOrBlank() -> debugApiBaseUrl
+        else -> apiBaseUrl
+    }
 
     companion object {
         private val json = Json { ignoreUnknownKeys = true }
@@ -44,7 +50,7 @@ class AppContainer(
             val session = DataStoreSessionStore(context, scope)
             val config = AppConfig.load(context)
             val api = ApiClient(
-                baseUrl = config.baseUrl(BuildConfig.DEBUG),
+                baseUrl = config.baseUrl(BuildConfig.DEBUG, BuildConfig.SERVER_URL),
                 tokenProvider = { session.current().token },
                 languageProvider = { session.current().language },
                 onUnauthorized = { scope.launch { session.setToken(null) } },
