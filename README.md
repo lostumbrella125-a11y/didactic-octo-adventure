@@ -36,6 +36,7 @@ eval results and open issues are in [`VERIFICATION.md`](VERIFICATION.md).
 | Deployment: Docker Compose, Caddy (automatic HTTPS), daily backups, health check | `Dockerfile`, `docker-compose.yml`, `deploy/` | `DEPLOY.md` |
 | Android app, its mock server and tests | `android/` | `android/README.md` |
 | Multilingual eval and API eval runner | `eval/multilingual/`, `eval/api_run.py` | `eval/multilingual/README.md` |
+| Conversation benchmark: simulated multi-turn users through the real server, scorecard, run-vs-run compare | `eval/convo/` | `eval/convo/README.md` |
 | Scripted end-to-end test | `e2e/run_e2e.py` | below |
 
 Languages: English, Hindi (Hinglish questions get Hinglish answers), Tamil, Telugu, Kannada,
@@ -127,6 +128,8 @@ Evals through the API: see `eval/multilingual/README.md`.
 - The `eval-key` branch holds the hidden answer key (`eval/answer_key.json`). It is never merged
   into `main` and is read only by the scorer (`eval/score.py`, given the key via
   `git show origin/eval-key:eval/answer_key.json`).
+  It also holds the conversation benchmark's hidden personas, goals and expected verses
+  (`eval/convo/key.json`), read by `eval/convo/run.py` and `eval/convo/scorecard.py` the same way.
 - Tags under `archive/*` (for example `archive/claude/nice-ptolemy-78pg3l`) keep the history of
   the old branches that were folded into `main` during the cleanup on 2026-11-01.
 - Checks to run before merging:
