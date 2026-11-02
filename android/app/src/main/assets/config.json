@@ -1,0 +1,4 @@
+{
+  "api_base_url": "https://gita.example.com",
+  "debug_api_base_url": "http://10.0.2.2:8000"
+}

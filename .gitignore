@@ -29,3 +29,8 @@ android/app/build/
 local.properties
 *.keystore
 *.jks
+
+# Server runtime data (users DB, backups)
+var/
+backups/
+data/issues.jsonl

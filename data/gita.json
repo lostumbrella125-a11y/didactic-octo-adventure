@@ -2629,7 +2629,7 @@
   "verse": 20,
   "sanskrit": "कर्मणैव हि संसिद्धिमास्थिता जनकादयः ।\nलोकसङ्ग्रहमेवापि सम्पश्यन्कर्तुमर्हसि ॥",
   "transliteration": "karmaṇaiva hi saṃsiddhim āsthitā janakādayaḥ\nloka-saṃgraham evāpi saṃpaśyan kartum arhasi ||",
-  "translation": "Janaka and others indeed attained to perfection by action: then having an eye to the welfare of he world also, thou shouldst perform action.",
+  "translation": "Janaka and others indeed attained to perfection by action: then having an eye to the welfare of the world also, thou shouldst perform action.",
   "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
   "speaker": "Krishna",
   "addressee": "Arjuna",
@@ -2639,7 +2639,7 @@
   "sources": {
    "sanskrit": "Besant 1922 (Wikisource rev 9212044), printed as 3.20",
    "transliteration": "GRETIL BhG 3.20",
-   "translation": "Besant 1922 (Wikisource rev 9212044), printed as 3.20"
+   "translation": "Besant 1922 (Wikisource rev 9212044), printed as 3.20 (corrected, see data/FIXES.md)"
   }
  },
  {

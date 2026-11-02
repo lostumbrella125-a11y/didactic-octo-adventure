@@ -2,7 +2,6 @@
 stored-text rule (validator + prompt). Uses a fake `claude` executable: no network."""
 
 import json
-import os
 import stat
 import sys
 import textwrap

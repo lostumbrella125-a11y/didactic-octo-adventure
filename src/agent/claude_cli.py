@@ -21,9 +21,11 @@ import json
 import os
 import subprocess
 import tempfile
+import threading
 import time
 import uuid
 from pathlib import Path
+from typing import Any, Callable
 
 from .prompt import FINAL_ANSWER_PROMPT, MAX_TOOL_ROUNDS, SYSTEM_PROMPT
 
@@ -67,7 +69,7 @@ def parse_stream(stdout: str) -> dict:
 
 def _read_usage(path: Path) -> dict:
     """Sum the query-rewriting usage lines the MCP server wrote during this call."""
-    out = {"calls": 0, "cost_usd": 0.0, "tokens": {k: 0 for k in TOKEN_KEYS}, "cost_unknown": 0}
+    out: dict[str, Any] = {"calls": 0, "cost_usd": 0.0, "tokens": dict.fromkeys(TOKEN_KEYS, 0), "cost_unknown": 0}
     if not path.exists():
         return out
     for line in path.read_text().splitlines():
@@ -87,9 +89,17 @@ def _read_usage(path: Path) -> dict:
 
 
 class ClaudeCLIAgent:
-    def __init__(self, model: str = DEFAULT_MODEL, claude_bin: str = "claude", timeout: int = 900,
+    def __init__(self, model: str = DEFAULT_MODEL, claude_bin: str = "claude", timeout: float = 900,
                  system_prompt: str = SYSTEM_PROMPT, max_tool_rounds: int = MAX_TOOL_ROUNDS,
-                 transcript_dir: str | Path | None = None, env: dict | None = None):
+                 transcript_dir: str | Path | None = None, env: dict | None = None,
+                 final_prompt: str = FINAL_ANSWER_PROMPT,
+                 on_event: Callable[[dict], None] | None = None,
+                 cancelled: Callable[[], bool] | None = None):
+        """`on_event`: called with every stream-json line as it arrives (for live progress), and
+        `cancelled`: polled while the process runs; returning True kills it."""
+        self.final_prompt = final_prompt
+        self.on_event = on_event
+        self.cancelled = cancelled
         self.model = model
         self.claude_bin = claude_bin
         self.timeout = timeout
@@ -103,8 +113,11 @@ class ClaudeCLIAgent:
     def _run(self, cmd: list[str], cwd: str, tag: str, extra_env: dict | None = None) -> dict:
         env = dict(os.environ, **(self.env or {}), **(extra_env or {}))
         try:
-            proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=self.timeout,
-                                  stdin=subprocess.DEVNULL, env=env)
+            if self.on_event is None and self.cancelled is None:
+                proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=self.timeout,
+                                      stdin=subprocess.DEVNULL, env=env)
+            else:
+                proc = self._run_live(cmd, cwd, env)
         except FileNotFoundError as e:
             raise AgentError(f"Claude Code CLI not found ({self.claude_bin!r})") from e
         except subprocess.TimeoutExpired as e:
@@ -117,11 +130,50 @@ class ClaudeCLIAgent:
             raise AgentError(f"agent returned no result (exit {proc.returncode}): {proc.stderr[-2000:]}")
         return out
 
+    def _run_live(self, cmd: list[str], cwd: str, env: dict) -> subprocess.CompletedProcess:
+        """Like subprocess.run, but hands each stdout line to on_event as it arrives and kills the
+        process on timeout or cancellation."""
+        proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                stdin=subprocess.DEVNULL, env=env)
+        err: list[str] = []
+        t_err = threading.Thread(target=lambda: err.append(proc.stderr.read() if proc.stderr else ""),
+                                 daemon=True)
+        t_err.start()
+        deadline = time.monotonic() + self.timeout
+        stop = threading.Event()
+
+        def watchdog() -> None:
+            while not stop.wait(0.5):
+                if time.monotonic() > deadline or (self.cancelled and self.cancelled()):
+                    proc.kill()
+                    return
+
+        threading.Thread(target=watchdog, daemon=True).start()
+        lines: list[str] = []
+        try:
+            assert proc.stdout is not None
+            for line in proc.stdout:
+                lines.append(line)
+                if self.on_event:
+                    try:
+                        d = json.loads(line)
+                    except ValueError:
+                        continue
+                    self.on_event(d)
+            proc.wait()
+        finally:
+            stop.set()
+        t_err.join(timeout=5)
+        if time.monotonic() > deadline:
+            raise subprocess.TimeoutExpired(cmd, self.timeout)
+        return subprocess.CompletedProcess(cmd, proc.returncode, "".join(lines), "".join(err))
+
     def __call__(self, prompt: str) -> str:
         self.calls += 1
         t0 = time.time()
         session = str(uuid.uuid4())
         mcp_config = {"mcpServers": {"gita": {"command": "bash", "args": [str(GITA_MCP_SCRIPT)]}}}
+        self.last_call = None
         with tempfile.TemporaryDirectory(prefix="gita-agent-") as tmp:
             cfg = Path(tmp) / "mcp.json"
             cfg.write_text(json.dumps(mcp_config))
@@ -143,7 +195,7 @@ class ClaudeCLIAgent:
             forced = False
             if res.get("subtype") == "error_max_turns":
                 forced = True
-                final = self._run([self.claude_bin, "-p", FINAL_ANSWER_PROMPT, "--resume", session, *common,
+                final = self._run([self.claude_bin, "-p", self.final_prompt, "--resume", session, *common,
                                    "--disallowedTools", "mcp__gita__*", "--max-turns", "1"], tmp, "final",
                                   extra)
                 parts.append(final)

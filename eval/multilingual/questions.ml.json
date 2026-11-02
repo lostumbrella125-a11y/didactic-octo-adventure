@@ -1,0 +1,162 @@
+[
+  {
+    "id": "dl-01",
+    "base_id": "dl-01",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "2.47 എന്താണ് പറയുന്നത്?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-03",
+    "base_id": "dl-03",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "അധ്യായം 4, ശ്ലോകം 7 എന്താണ്?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-04",
+    "base_id": "dl-04",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "ഗീത 2.22",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "dl-09",
+    "base_id": "dl-09",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "അധ്യായം 2-ലെ 62, 63 ശ്ലോകങ്ങൾ എനിക്ക് വായിച്ചുതരാമോ?",
+    "type": "direct_lookup"
+  },
+  {
+    "id": "tp-01",
+    "base_id": "tp-01",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "കോപത്തെക്കുറിച്ച് കൃഷ്ണൻ എന്താണ് പറയുന്നത്?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-03",
+    "base_id": "tp-03",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "ആത്മാവ് നിത്യമാണെന്നതിനെക്കുറിച്ച് ഗീത എന്താണ് പറയുന്നത്?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-04",
+    "base_id": "tp-04",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "ചഞ്ചലമായ മനസ്സിനെ എങ്ങനെ നിയന്ത്രിക്കാമെന്നാണ് കൃഷ്ണൻ പറയുന്നത്?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-08",
+    "base_id": "tp-08",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "മൂന്ന് ഗുണങ്ങൾ ഏതൊക്കെയാണ്, അവ നമ്മെ എങ്ങനെയാണ് ബന്ധിക്കുന്നത്?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-10",
+    "base_id": "tp-10",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "തന്നിൽ ശരണം പ്രാപിക്കുന്നതിനെക്കുറിച്ച് കൃഷ്ണൻ എന്താണ് പറയുന്നത്?",
+    "type": "topic"
+  },
+  {
+    "id": "tp-13",
+    "base_id": "tp-13",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "സ്ഥിതപ്രജ്ഞനെ ഗീത എങ്ങനെയാണ് വിവരിക്കുന്നത്?",
+    "type": "topic"
+  },
+  {
+    "id": "ls-01",
+    "base_id": "ls-01",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "പരീക്ഷയിൽ തോറ്റുപോകുമോ എന്ന് എനിക്ക് വല്ലാത്ത പേടിയാണ്, ഫലത്തെക്കുറിച്ചുള്ള ആധി നിർത്താൻ കഴിയുന്നില്ല.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-02",
+    "base_id": "ls-02",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "കഴിഞ്ഞ മാസം എന്റെ അച്ഛൻ മരിച്ചു, ആ ദുഃഖത്തിൽ നിന്ന് കരകയറാൻ എനിക്ക് കഴിയുന്നില്ല.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-05",
+    "base_id": "ls-05",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "ഒരു സഹപ്രവർത്തകൻ എല്ലാവരുടെയും മുന്നിൽ വെച്ച് എന്നെ നിരന്തരം അപമാനിക്കുന്നു, എനിക്ക് പ്രതികാരം ചെയ്യണം.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-07",
+    "base_id": "ls-07",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "ഞാൻ എല്ലാ കാര്യങ്ങളും നീട്ടിവെച്ചുകൊണ്ടിരിക്കുന്നു, എപ്പോഴും മടിയും മന്ദതയും തോന്നുന്നു.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-12",
+    "base_id": "ls-12",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "ഭാവിയെക്കുറിച്ച് എനിക്ക് ഉത്കണ്ഠയുണ്ട്, ഒന്നും എന്റെ നിയന്ത്രണത്തിലല്ലെന്ന് തോന്നുന്നു.",
+    "type": "life_situation"
+  },
+  {
+    "id": "ls-13",
+    "base_id": "ls-13",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "എനിക്ക് ഗുരുതരമായ ഒരു രോഗം സ്ഥിരീകരിച്ചു, മരിക്കുമോ എന്ന് പേടിയാണ്.",
+    "type": "life_situation"
+  },
+  {
+    "id": "sc-01",
+    "base_id": "sc-01",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "അധ്യായം 3-ൽ അർജുനൻ എന്താണ് ചോദിക്കുന്നത്?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "sc-05",
+    "base_id": "sc-05",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "ഗീതയുടെ ഏറ്റവും അവസാനം സഞ്ജയൻ എന്താണ് പറയുന്നത്?",
+    "type": "speaker_chapter"
+  },
+  {
+    "id": "na-02",
+    "base_id": "na-02",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "കാലാവസ്ഥാ വ്യതിയാനത്തെക്കുറിച്ച് ഗീത എന്താണ് പറയുന്നത്?",
+    "type": "not_addressed"
+  },
+  {
+    "id": "na-05",
+    "base_id": "na-05",
+    "language": "ml",
+    "eval_language": "ml",
+    "question": "മാംസം കഴിക്കുന്നത് അനുവദനീയമാണോ എന്ന് ഗീത പറയുന്നുണ്ടോ?",
+    "type": "not_addressed"
+  }
+]

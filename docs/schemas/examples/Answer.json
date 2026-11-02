@@ -1,0 +1,43 @@
+{
+ "blocks": [
+  {
+   "type": "text",
+   "section": "summary",
+   "markdown": "ஆம், கீதை இதை நேரடியாகப் பேசுகிறது.\n\n"
+  },
+  {
+   "type": "text",
+   "section": "verses",
+   "markdown": "**தொடர்புடைய வசனங்கள்:**\n\n"
+  },
+  {
+   "type": "verse",
+   "card": {
+    "id": "2.47",
+    "chapter": 2,
+    "verse": 47,
+    "speaker": "Krishna",
+    "addressee": "Arjuna",
+    "sanskrit": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+    "iast": "karmaṇy evādhikāras te mā phaleṣu kadācana |\nmā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi ||",
+    "user_script": {
+     "script": "tamil",
+     "text": "கர்மண்யேவாதிகாரஸ்தே மா பலேஷு கதாசந ।\nமா கர்மபலஹேதுர்பூர்மா தே ஸங்கோऽஸ்த்வகர்மணி ॥"
+    },
+    "translation": "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached.",
+    "translator": "Annie Besant (The Bhagavad-Gita, 4th ed., 1922)",
+    "meaning": "செயலில் மட்டுமே உனக்கு உரிமை, அதன் பலனில் அல்ல என்று கிருஷ்ணர் கூறுகிறார்.",
+    "meaning_language": "ta"
+   }
+  },
+  {
+   "type": "text",
+   "section": "interpretation",
+   "markdown": "**விளக்கம் (வேதவாக்கு அல்ல):**\n\nஉங்கள் முழு முயற்சியையும் செய்யுங்கள்; முடிவைப் பற்றிய கவலை உங்களைத் தடுக்க வேண்டாம்.\n"
+  }
+ ],
+ "cited": [
+  "2.47"
+ ],
+ "language": "ta"
+}

@@ -51,7 +51,7 @@ def build_embeddings(con: sqlite3.Connection) -> None:
     )
     con.executemany(
         f"INSERT INTO {EMB_TABLE} (id, vector) VALUES (?, ?)",
-        [(vid, vec.astype("float32").tobytes()) for (vid, _, _), vec in zip(rows, vecs)],
+        [(vid, vec.astype("float32").tobytes()) for (vid, _, _), vec in zip(rows, vecs, strict=True)],
     )
     _set_meta(
         con,

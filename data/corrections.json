@@ -703,6 +703,14 @@
    "after": "with the self controlled,",
    "kind": "line_break_hyphen",
    "source": "Besant 1922 scan (Wikisource file 'Bhagavad Gita - Annie Besant 4th edition.djvu' = archive.org bhagavadgitaorlo00besa), print page 182 (djvu page 192): 'self-' ends a printed line and 'controlled' starts the next, so the hyphen is the printer's line-break hyphen (OCR: sources/raw/ia/bhagavadgitaorlo00besa_djvu.txt). The same book prints the same phrase without a hyphen mid-line three verses earlier, 12.11: 'with the self controlled'. The Wikisource transcription kept the hyphen when it joined the lines."
+  },
+  {
+   "id": "3.20",
+   "field": "translation",
+   "before": "welfare of he world",
+   "after": "welfare of the world",
+   "kind": "print_misprint_sic",
+   "source": "Wikisource's proofreaders mark the printed 'he' as [sic] and give 'the' as the intended reading (tooltip in sources/raw/besant/discourse_03.json, verse 20). The 1922 print (scan page 53, djvu page 63) has a damaged letter here: Internet Archive's OCR of the same scan reads 'be world' (sources/raw/ia/bhagavadgitaorlo00besa_djvu.txt line 1547). Neither 'he' nor 'be' fits the sentence; Besant's same phrase in 3.25 reads 'the welfare of the world'. Printed misprint corrected."
   }
  ],
  "accepted_mismatches": [

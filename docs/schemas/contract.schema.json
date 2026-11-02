@@ -1,0 +1,993 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://gita.local/contract.schema.json",
+ "title": "Gita chatbot API contract 1.1 (see docs/CONTRACT.md)",
+ "$defs": {
+  "LanguageCode": {
+   "type": "string",
+   "enum": [
+    "en",
+    "hi",
+    "ta",
+    "te",
+    "kn",
+    "ml",
+    "mr",
+    "bn",
+    "gu"
+   ]
+  },
+  "Error": {
+   "type": "object",
+   "properties": {
+    "error": {
+     "type": "object",
+     "properties": {
+      "code": {
+       "type": "string",
+       "enum": [
+        "invalid_request",
+        "unauthorized",
+        "invalid_credentials",
+        "not_found",
+        "email_taken",
+        "rate_limited",
+        "server_error",
+        "service_unavailable"
+       ]
+      },
+      "message": {
+       "type": "string",
+       "minLength": 1
+      },
+      "details": {
+       "type": [
+        "object",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "code",
+      "message",
+      "details"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "error"
+   ],
+   "additionalProperties": false
+  },
+  "Health": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "enum": [
+      "ok",
+      "error"
+     ]
+    },
+    "version": {
+     "type": "string"
+    },
+    "checks": {
+     "type": "object",
+     "properties": {
+      "users_db": {
+       "enum": [
+        "ok",
+        "error"
+       ]
+      },
+      "verses_db": {
+       "enum": [
+        "ok",
+        "error"
+       ]
+      },
+      "verses": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "users_db",
+      "verses_db",
+      "verses"
+     ],
+     "additionalProperties": true
+    }
+   },
+   "required": [
+    "status",
+    "version",
+    "checks"
+   ],
+   "additionalProperties": false
+  },
+  "Language": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "$ref": "#/$defs/LanguageCode"
+    },
+    "english_name": {
+     "type": "string"
+    },
+    "native_name": {
+     "type": "string"
+    },
+    "script": {
+     "enum": [
+      "latn",
+      "deva",
+      "taml",
+      "telu",
+      "knda",
+      "mlym",
+      "beng",
+      "gujr"
+     ]
+    },
+    "locale": {
+     "type": "string",
+     "pattern": "^[a-z]{2}-[A-Z]{2}$"
+    }
+   },
+   "required": [
+    "code",
+    "english_name",
+    "native_name",
+    "script",
+    "locale"
+   ],
+   "additionalProperties": false
+  },
+  "LanguagesResponse": {
+   "type": "object",
+   "properties": {
+    "languages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Language"
+     },
+     "minItems": 9,
+     "maxItems": 9
+    }
+   },
+   "required": [
+    "languages"
+   ],
+   "additionalProperties": false
+  },
+  "SignupRequest": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "maxLength": 254
+    },
+    "password": {
+     "type": "string",
+     "minLength": 8,
+     "maxLength": 128
+    },
+    "language": {
+     "$ref": "#/$defs/LanguageCode"
+    }
+   },
+   "required": [
+    "email",
+    "password"
+   ],
+   "additionalProperties": true
+  },
+  "LoginRequest": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string"
+    },
+    "password": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "email",
+    "password"
+   ],
+   "additionalProperties": true
+  },
+  "Profile": {
+   "type": "object",
+   "properties": {
+    "language": {
+     "$ref": "#/$defs/LanguageCode"
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 60
+    },
+    "age_range": {
+     "enum": [
+      "under_18",
+      "18_24",
+      "25_34",
+      "35_44",
+      "45_54",
+      "55_64",
+      "65_plus",
+      null
+     ]
+    },
+    "occupation": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 80
+    },
+    "life_stage": {
+     "enum": [
+      "student",
+      "working",
+      "homemaker",
+      "parent",
+      "retired",
+      "other",
+      null
+     ]
+    },
+    "answer_length": {
+     "enum": [
+      "short",
+      "medium",
+      "detailed",
+      null
+     ]
+    },
+    "about_me": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 500
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "required": [
+    "language",
+    "name",
+    "age_range",
+    "occupation",
+    "life_stage",
+    "answer_length",
+    "about_me",
+    "updated_at"
+   ],
+   "additionalProperties": false
+  },
+  "ProfileUpdate": {
+   "type": "object",
+   "properties": {
+    "language": {
+     "$ref": "#/$defs/LanguageCode"
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 60
+    },
+    "age_range": {
+     "enum": [
+      "under_18",
+      "18_24",
+      "25_34",
+      "35_44",
+      "45_54",
+      "55_64",
+      "65_plus",
+      null
+     ]
+    },
+    "occupation": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 80
+    },
+    "life_stage": {
+     "enum": [
+      "student",
+      "working",
+      "homemaker",
+      "parent",
+      "retired",
+      "other",
+      null
+     ]
+    },
+    "answer_length": {
+     "enum": [
+      "short",
+      "medium",
+      "detailed",
+      null
+     ]
+    },
+    "about_me": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 500
+    }
+   },
+   "required": [],
+   "additionalProperties": true
+  },
+  "Usage": {
+   "type": "object",
+   "properties": {
+    "questions_today": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "daily_limit": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "resets_at": {
+     "type": "string",
+     "format": "date-time"
+    }
+   },
+   "required": [
+    "questions_today",
+    "daily_limit",
+    "resets_at"
+   ],
+   "additionalProperties": false
+  },
+  "User": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "profile": {
+     "$ref": "#/$defs/Profile"
+    },
+    "usage": {
+     "$ref": "#/$defs/Usage"
+    }
+   },
+   "required": [
+    "id",
+    "email",
+    "created_at",
+    "profile",
+    "usage"
+   ],
+   "additionalProperties": false
+  },
+  "AuthResponse": {
+   "type": "object",
+   "properties": {
+    "token": {
+     "type": "string",
+     "minLength": 10
+    },
+    "user": {
+     "$ref": "#/$defs/User"
+    }
+   },
+   "required": [
+    "token",
+    "user"
+   ],
+   "additionalProperties": false
+  },
+  "VerseCard": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^\\d{1,2}\\.\\d{1,2}$"
+    },
+    "chapter": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 18
+    },
+    "verse": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 78
+    },
+    "speaker": {
+     "enum": [
+      "Krishna",
+      "Arjuna",
+      "Sanjaya",
+      "Dhritarashtra"
+     ]
+    },
+    "addressee": {
+     "enum": [
+      "Krishna",
+      "Arjuna",
+      "Sanjaya",
+      "Dhritarashtra"
+     ]
+    },
+    "sanskrit": {
+     "type": "string",
+     "minLength": 1
+    },
+    "iast": {
+     "type": "string",
+     "minLength": 1
+    },
+    "user_script": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "script": {
+         "enum": [
+          "tamil",
+          "telugu",
+          "kannada",
+          "malayalam",
+          "bengali",
+          "gujarati"
+         ]
+        },
+        "text": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "required": [
+        "script",
+        "text"
+       ],
+       "additionalProperties": false
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "translation": {
+     "type": "string",
+     "minLength": 1
+    },
+    "translator": {
+     "type": "string",
+     "minLength": 1
+    },
+    "meaning": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "maxLength": 200
+    },
+    "meaning_language": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/LanguageCode"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "chapter",
+    "verse",
+    "speaker",
+    "addressee",
+    "sanskrit",
+    "iast",
+    "user_script",
+    "translation",
+    "translator",
+    "meaning",
+    "meaning_language"
+   ],
+   "additionalProperties": false
+  },
+  "TextBlock": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "text"
+    },
+    "section": {
+     "enum": [
+      "summary",
+      "verses",
+      "interpretation",
+      "other"
+     ]
+    },
+    "markdown": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "type",
+    "section",
+    "markdown"
+   ],
+   "additionalProperties": false
+  },
+  "VerseBlock": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "verse"
+    },
+    "card": {
+     "$ref": "#/$defs/VerseCard"
+    }
+   },
+   "required": [
+    "type",
+    "card"
+   ],
+   "additionalProperties": false
+  },
+  "AnswerBlock": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/TextBlock"
+    },
+    {
+     "$ref": "#/$defs/VerseBlock"
+    }
+   ]
+  },
+  "Answer": {
+   "type": "object",
+   "properties": {
+    "blocks": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/AnswerBlock"
+     },
+     "minItems": 1
+    },
+    "cited": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "language": {
+     "$ref": "#/$defs/LanguageCode"
+    }
+   },
+   "required": [
+    "blocks",
+    "cited",
+    "language"
+   ],
+   "additionalProperties": false
+  },
+  "Feedback": {
+   "type": "object",
+   "properties": {
+    "rating": {
+     "enum": [
+      "up",
+      "down"
+     ]
+    },
+    "comment": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 1000
+    }
+   },
+   "required": [
+    "rating",
+    "comment"
+   ],
+   "additionalProperties": false
+  },
+  "Message": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "user",
+      "assistant"
+     ]
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "text": {
+     "type": "string"
+    },
+    "language": {
+     "$ref": "#/$defs/LanguageCode"
+    },
+    "answer": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Answer"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "feedback": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Feedback"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "error": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "role",
+    "created_at",
+    "text",
+    "language",
+    "answer",
+    "feedback",
+    "error"
+   ],
+   "additionalProperties": false
+  },
+  "ConversationSummary": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "message_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "last_message_preview": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 140
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "created_at",
+    "updated_at",
+    "message_count",
+    "last_message_preview"
+   ],
+   "additionalProperties": false
+  },
+  "ConversationList": {
+   "type": "object",
+   "properties": {
+    "conversations": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/ConversationSummary"
+     }
+    },
+    "next_before": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "conversations",
+    "next_before"
+   ],
+   "additionalProperties": false
+  },
+  "Conversation": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "created_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "updated_at": {
+     "type": "string",
+     "format": "date-time"
+    },
+    "message_count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "last_message_preview": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 140
+    },
+    "messages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/Message"
+     }
+    }
+   },
+   "required": [
+    "id",
+    "title",
+    "created_at",
+    "updated_at",
+    "message_count",
+    "last_message_preview",
+    "messages"
+   ],
+   "additionalProperties": false
+  },
+  "AskRequest": {
+   "type": "object",
+   "properties": {
+    "question": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 1000
+    },
+    "conversation_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "question"
+   ],
+   "additionalProperties": true
+  },
+  "FeedbackRequest": {
+   "type": "object",
+   "properties": {
+    "rating": {
+     "enum": [
+      "up",
+      "down"
+     ]
+    },
+    "comment": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 1000
+    }
+   },
+   "required": [
+    "rating"
+   ],
+   "additionalProperties": true
+  },
+  "FeedbackResponse": {
+   "type": "object",
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "rating": {
+     "enum": [
+      "up",
+      "down"
+     ]
+    },
+    "comment": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "message_id",
+    "rating",
+    "comment"
+   ],
+   "additionalProperties": false
+  },
+  "SseMeta": {
+   "type": "object",
+   "properties": {
+    "conversation_id": {
+     "type": "string"
+    },
+    "user_message_id": {
+     "type": "string"
+    },
+    "message_id": {
+     "type": "string"
+    },
+    "language": {
+     "$ref": "#/$defs/LanguageCode"
+    }
+   },
+   "required": [
+    "conversation_id",
+    "user_message_id",
+    "message_id",
+    "language"
+   ],
+   "additionalProperties": false
+  },
+  "SseStatus": {
+   "type": "object",
+   "properties": {
+    "stage": {
+     "enum": [
+      "understanding",
+      "searching",
+      "reading",
+      "writing",
+      "checking"
+     ]
+    },
+    "detail": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "stage",
+    "detail"
+   ],
+   "additionalProperties": false
+  },
+  "SseText": {
+   "type": "object",
+   "properties": {
+    "section": {
+     "enum": [
+      "summary",
+      "verses",
+      "interpretation",
+      "other"
+     ]
+    },
+    "delta": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "section",
+    "delta"
+   ],
+   "additionalProperties": false
+  },
+  "SseVerse": {
+   "type": "object",
+   "properties": {
+    "card": {
+     "$ref": "#/$defs/VerseCard"
+    }
+   },
+   "required": [
+    "card"
+   ],
+   "additionalProperties": false
+  },
+  "SseDone": {
+   "type": "object",
+   "properties": {
+    "message_id": {
+     "type": "string"
+    },
+    "answer": {
+     "$ref": "#/$defs/Answer"
+    },
+    "text": {
+     "type": "string"
+    },
+    "usage": {
+     "$ref": "#/$defs/Usage"
+    }
+   },
+   "required": [
+    "message_id",
+    "answer",
+    "text",
+    "usage"
+   ],
+   "additionalProperties": false
+  },
+  "SseError": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "enum": [
+      "pipeline_failed",
+      "service_unavailable",
+      "timeout"
+     ]
+    },
+    "message": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "code",
+    "message"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

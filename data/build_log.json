@@ -1144,5 +1144,11 @@
   "type": "line_break_hyphen",
   "id": "12.14",
   "detail": "translation: 'with the self-controlled,' -> 'with the self controlled,'"
+ },
+ {
+  "source": "correction",
+  "type": "print_misprint_sic",
+  "id": "3.20",
+  "detail": "translation: 'welfare of he world' -> 'welfare of the world'"
  }
 ]

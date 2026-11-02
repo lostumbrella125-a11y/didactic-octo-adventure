@@ -15,7 +15,7 @@ def stored(vid):
         "SELECT sanskrit, transliteration, translation, translator, speaker FROM verses WHERE id=?", (vid,)
     ).fetchone()
     conn.close()
-    return dict(zip(["sanskrit", "transliteration", "translation", "translator", "speaker"], row))
+    return dict(zip(["sanskrit", "transliteration", "translation", "translator", "speaker"], row, strict=True))
 
 
 def test_verse_card_has_every_field_exactly():

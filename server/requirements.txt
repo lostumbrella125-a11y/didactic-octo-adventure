@@ -1,0 +1,13 @@
+# Server shell (server/gita_server). The pipeline's own deps are in the root requirements.txt.
+fastapi>=0.115,<1
+starlette>=0.40
+pydantic>=2.7,<3
+uvicorn[standard]>=0.30,<1
+PyJWT>=2.8,<3
+bcrypt>=4.1,<6
+
+# Tests (server/tests)
+httpx>=0.27,<1
+pytest>=8
+jsonschema>=4.21
+indic_transliteration>=2.3

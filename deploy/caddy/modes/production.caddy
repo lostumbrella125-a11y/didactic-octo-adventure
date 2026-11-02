@@ -1,0 +1,8 @@
+# Production: HTTPS for {$DOMAIN} with an automatic Let's Encrypt (or ZeroSSL) certificate.
+# Port 80 only answers ACME HTTP challenges and redirects to HTTPS.
+# DNS for DOMAIN must point at this server and ports 80/443 must be open (DEPLOY.md).
+
+{$DOMAIN} {
+	tls {$ACME_EMAIL}
+	import backend
+}
