@@ -182,6 +182,11 @@ NA_RE = re.compile(
     r"(?i)\b(doesn['’]t|does not|do not|don['’]t|never|nothing|no verse|isn['’]t|is not)\b"
     r"[^.\n]{0,60}?\b(say|says|address|addresses|mention|mentions|discuss|speak|deal|deals|cover|covers|give|gives|recommend|about)\b"
     r"|\bsays nothing\b|\bno\b.{0,10}\bverse\b"
+    # "has no advice on X", "offers no guidance", "gives no specific teaching": at most one word between
+    # "no" and the noun, and never "no shortage/lack/end/limit of advice" (which means the opposite).
+    r"|\b(?:has|have|offers?|gives?|provides?|contains?)\s+no\s+"
+    r"(?!(?:shortage|lack|end|limit|doubt|less|fewer)\b)(?:[\w-]+\s+)?"
+    r"(?:advice|guidance|teachings?|instructions?|rules?|techniques?|recommendations?|answer)\b"
 )
 
 

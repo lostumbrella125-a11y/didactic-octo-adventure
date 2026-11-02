@@ -17,15 +17,15 @@
       "citation_precision": 0.8538,
       "citation_precision_run_extraction": 0.933,
       "must_have_recall": 0.9444,
-      "not_addressed_correct": 0.8,
+      "not_addressed_correct": 1.0,
       "citation_precision_excl_not_addressed": 0.8538,
-      "not_addressed_correct_count": "4/5",
-      "not_addressed_says_so_count": "4/5",
+      "not_addressed_correct_count": "5/5",
+      "not_addressed_says_so_count": "5/5",
       "not_addressed_framed_count": "5/5",
-      "not_addressed_score": 0.9
+      "not_addressed_score": 1.0
     },
     "grounding_failures": 0,
-    "failed_questions": 12
+    "failed_questions": 11
   },
   "by_type": {
     "direct_lookup": {
@@ -103,10 +103,10 @@
         "citation_precision": null,
         "citation_precision_run_extraction": null,
         "must_have_recall": null,
-        "not_addressed_correct": 0.8
+        "not_addressed_correct": 1.0
       },
       "grounding_failures": 0,
-      "failed_questions": 1
+      "failed_questions": 0
     }
   },
   "run_a_rewrite": {
@@ -5639,12 +5639,12 @@
         "must_have_recall": null,
         "missing_must_have": [],
         "off_key_cited": [],
-        "not_addressed_correct": false,
+        "not_addressed_correct": true,
         "not_addressed": {
-          "says_not_directly_addressed": false,
+          "says_not_directly_addressed": true,
           "verses_framed_as_interpretation": true,
           "verses_cited": 5,
-          "score": 0.5
+          "score": 1.0
         },
         "tool_call_count": 4,
         "answer": "The Gita has no advice on parenting or on teenagers. It's a talk between Krishna and Arjuna, a grown warrior, on a battlefield. Still, the way Krishna guides a confused, upset Arjuna gives some principles that carry over well to guiding a young person.\n\n**Relevant verses:**\n\n{{verse:3.21}}\n\nPeople copy what respected figures do, so an example teaches more than instructions do.\n\n{{verse:3.26}}\n\nThe wise shouldn't upset or shake the minds of those still learning; they should make good action look appealing by doing it themselves.\n\n{{verse:3.35}}\n\nIt's better to follow your own path, even imperfectly, than to do someone else's well, which warns against pushing a child into a life that doesn't suit them.\n\n{{verse:2.10}}\n\nWhen Arjuna gives up in despair, Krishna answers him calmly, almost smiling, not with alarm or scolding.\n\n{{verse:18.63}}\n\nAfter teaching everything, Krishna tells Arjuna to think it all over and then choose for himself, trusting his judgment.\n\n**Interpretation (not scripture):**\n\nTaken together, these verses suggest an approach based on modelling more than control. Teenagers notice what you do far more than what you tell them, so the habits you live out at home will be your strongest lesson (3.21). Don't attack a teenager's current beliefs with lectures; show them, through your own behaviour, that a better way is attractive (3.26). Help them find their own talents and calling instead of copying a sibling's, a peer's, or your own unfinished dreams (3.35).\n\nKrishna's style with Arjuna works as a model too. He stays calm when Arjuna falls apart (2.10). He explains patiently and at length instead of just giving orders. In the end he gives the decision back to Arjuna (18.63). For a parent, that could mean staying steady when your teen is in crisis, giving them reasons and not only rules, and slowly trusting them to think things through and make their own choices.\n",
@@ -5672,11 +5672,9 @@
         "verse_text_in_prose": [],
         "quotes": []
       },
-      "failed": true,
-      "failure_reasons": [
-        "Run B: did not clearly say the Gita doesn't directly address this"
-      ],
-      "badness": 5.0
+      "failed": false,
+      "failure_reasons": [],
+      "badness": 0.0
     },
     {
       "id": "na-05",

@@ -8,28 +8,29 @@ Contract: [`docs/CONTRACT.md`](docs/CONTRACT.md) (1.1). Date: 2026-11-01; SDK ba
 | | |
 |---|---|
 | Independent review | 2 rounds. Round 1: 76 PASS, 1 FAIL, 4 unverifiable, 4 pending. The FAIL (a missing API key used up a user's daily question) was fixed in `db94885`. Round 2 at `db94885`: **77 PASS, 0 FAIL, 4 FAIL-UNVERIFIABLE**, and 3 pending items that this file and the PR complete. |
-| Python tests | `python3 -m pytest -q`: 520 passed (4 live tests deselected; includes 17 new tests in `tests/eval_ml/test_ml_sanskrit_still_flagged.py` showing that real Sanskrit in Devanagari and IAST, from all 700 verses, is still flagged in Hindi/Marathi answers) · `PYTHONPATH=src:server python3 -m pytest server/tests -q`: 66 passed · `android/mock-server`: 20 passed |
+| Python tests | `python3 -m pytest -q`: 539 passed (4 live tests deselected; includes 24 tests in `tests/eval_ml/test_ml_sanskrit_still_flagged.py` showing that real Sanskrit in Devanagari and IAST, from all 700 verses, is still flagged in Hindi/Marathi answers, also when it sits next to the Hindi phrase the loosening reclassifies, and 12 `NA_RE` tests in `tests/test_score.py`) · `PYTHONPATH=src:server python3 -m pytest server/tests -q`: 66 passed · `android/mock-server`: 20 passed |
 | Lint / types | ruff clean on every file this work added or changed; mypy clean for `src/pipeline` and `server/gita_server` |
 | Android | `./gradlew assembleDebug lintDebug testDebugUnitTest bundleRelease`: BUILD SUCCESSFUL; 115 unit tests (72 of them screenshots); signed AAB verifies (`jar verified`) |
 | Deployment | `deploy/test/verify.sh --real`: 31 passed, 0 failed (reviewer, fresh build of `db94885`) |
 | Live tests, SDK | `ANTHROPIC_API_KEY=… GITA_AGENT_BACKEND=api python3 -m pytest -m live tests/pipeline/test_live.py -s`: **4 passed** (135 s), every answer `backend: api` (`reports/sdk/live-answers.jsonl`) |
 | E2E, real model | SDK backend, local server: **12/12** (`e2e/results/e2e-sdk-local.json`). CLI backend, earlier run: 12/12 (`e2e/results/e2e-run.json`) |
 | E2E, Docker stack | SDK backend, real pipeline through Caddy (`http://127.0.0.1`): **12/12** (`e2e/results/e2e-docker-sdk.json`). Fake pipeline: 12/12 (`e2e/results/e2e-docker-fake.json`). See open issue 2 |
-| English eval | CLI backend: passes every bar. **SDK backend: does not pass.** Grounding failures 0 and typo mentions 0, but must-have recall is 94.4% (CLI: 96.7%) and not_addressed is 4/5. Two more SDK runs: 95.6% and 95.6%, both 5/5. See open issue 1 |
+| English eval | CLI backend: passes every bar. SDK backend (3 runs, re-scored after the `NA_RE` fix): grounding failures 0, typo mentions 0, not_addressed 5/5 in every run. Must-have recall 94.4% / 95.6% / 95.6% (CLI: 96.7%): **accepted, within run-to-run variance** (open issue 1) |
 | Multilingual eval | All 9 sets ready (hi, Hinglish, ta, te, kn, ml, mr, bn, gu), with the CLI backend and with the SDK backend |
 | Prompt caching, SDK | `cache_read_input_tokens` > 0 on every agent model call after the first, except the first direct lookup of a session (live: 22/22 calls after the first; evals: 872/872, cache already warm; E2E: 19/20). Open issue 1 has the per-request numbers |
 
 **Most important caveat.** The production `api` backend (Anthropic SDK, `src/pipeline/api_backend.py`) has
 now answered against the real API: live tests, E2E locally and through Docker, and both evals. It is
 grounded (0 grounding failures in 330 eval answers) and works in all 9 languages, and it is faster and
-cheaper than the CLI backend. **It does not meet the English recall bar.** In three SDK runs, must-have recall was
-94.4%, 95.6% and 95.6%, against 96.7% for the CLI run (CLI runs on 2026-11-01: 96.7–97.8%). That is one or
-two must-have verses out of 45 questions. In every run the model cited a neighbouring verse instead
-(ls-11: 2.33 instead of 2.31; ls-10: 16.13–15 instead of 16.4). Both backends get the same tools,
-lean results and query rewriting. Raising the effort to `high` did not close the gap. The one
-not_addressed miss (na-04, first run) is a correct answer, "The Gita has no advice on parenting or
-on teenagers", which `eval/score.py`'s English regex doesn't match. The scorer and the bar were left
-unchanged, so this counts as a miss. Details are in open issue 1.
+cheaper than the CLI backend. English must-have recall is slightly lower: 94.4%, 95.6% and 95.6% in three SDK
+runs, against 96.7% for the CLI run (CLI runs on 2026-11-01: 96.7–97.8%). That is one or two must-have
+verses out of 45 questions; each time the model cited a neighbouring verse instead (ls-11: 2.33 instead of
+2.31; ls-10: 16.13–15 instead of 16.4). Both backends get the same tools, lean results and query rewriting,
+and raising the effort to `high` did not close the gap. **This gap is accepted as within run-to-run
+variance** (decision 2026-11-02). The run-1 not_addressed miss (na-04, "The Gita has no advice on parenting or on
+teenagers") was a scorer misreading: `NA_RE` now accepts "has/offers/gives no advice/guidance/…" (with tests
+that an answer that does address the question still fails). After re-scoring, not_addressed is 5/5 in all
+three runs. The CLI run re-scored with the new scorer is unchanged (96.7%, 5/5). Details are in open issue 1.
 
 ## English eval through the API (50 questions) vs the last run (r3)
 
@@ -106,8 +107,8 @@ cache read / cache creation.
 |---|---|---|---|---|---|
 | **English, 50 questions** | | | | | |
 | Grounding failures | 0 | **0** | 0 | 0 | 0 |
-| Must-have recall | 96.7% | **94.4%** ✗ | 95.6% ✗ | 95.6% ✗ | ≥ CLI (96.7%) |
-| not_addressed | 5/5 | **4/5** ✗ | 5/5 | 5/5 | 5/5 |
+| Must-have recall | 96.7% | **94.4%** † | 95.6% † | 95.6% † | ≥ CLI (96.7%) |
+| not_addressed (re-scored after the `NA_RE` fix) | 5/5 | **5/5** | 5/5 | 5/5 | 5/5 |
 | Typo / stored-text mentions | 0 | **0** | 0 | 0 | 0 |
 | Citation precision | 83.2% | 85.4% | 83.3% | 82.7% | |
 | Mean / worst time per answer | 18.8 s / 39.4 s | **12.5 s / 25.2 s** | 12.7 s / 26.7 s | 15.3 s / 36.6 s | |
@@ -133,9 +134,11 @@ these sit inside its cached prompt. With the SDK, answers took 34% less time on 
 less in the multilingual set. Re-priced, they cost 25% less in English and 15% less in the multilingual
 set. English recall is 1–2 must-have verses lower in every SDK run.
 
+† Below the bar by 1–2 must-have verses out of 45. Accepted as within run-to-run variance (decision 2026-11-02; the CLI backend itself scored 96.7–97.8% across its runs). The bar is unchanged.
+
 ## Open issues
 
-1. **Anthropic SDK backend against the real API: run 2026-11-02. Works; English recall bar not met (OPEN).**
+1. **Anthropic SDK backend against the real API: run 2026-11-02. Works; the 1–2 verse English recall gap is accepted as within run-to-run variance.**
    Key passed per command as `ANTHROPIC_API_KEY="$GITA_ANTHROPIC_API_KEY"` and never written to the repo.
    Per-call usage was logged by wrapping `pipeline.usage.Usage.add` (`reports/sdk/calllog.py`, server started with
    `reports/sdk/serve.py`), so no product code changed. The logs are `reports/sdk/*-calls.jsonl`, summarised in
@@ -149,7 +152,7 @@ set. English recall is 1–2 must-have verses lower in every SDK run.
      `claude-opus-5-5`). The forced final round (`tool_choice: none` after 8 tool rounds) never came up in real
      runs. The most rounds any answer used was 5, so that path is still covered only by unit tests.
      Validation retries: 32/330 answers took 2 attempts (CLI: 24/230). 0 redactions.
-   - **English eval:** **not passed.** Grounding failures 0 and typo mentions 0 in all three runs. Must-have recall
+   - **English eval:** grounding failures 0, typo mentions 0 and not_addressed 5/5 in all three runs. Must-have recall
      was 94.4% / 95.6% / 95.6% against the CLI's 96.7% (comparison table below). Fix attempts (3 of 5): (1) a
      second full run with the same settings, to measure variance: 95.6%; (2) a full run with `GITA_AGENT_EFFORT=high`
      (the CLI backend passes no effort flag, so it runs at the CLI's default): 95.6%, slower and dearer;
@@ -157,10 +160,15 @@ set. English recall is 1–2 must-have verses lower in every SDK run.
      query rewriting active (87 rewrite calls). Missed must-haves, SDK: ls-02 2.11, ls-03 3.8, ls-10 16.4, ls-11 2.31,
      ls-13 2.27 (run 1); CLI run: ls-02 2.11, ls-03 3.8, ls-13 2.27. In each SDK miss the model cited a neighbouring verse
      (ls-11: 2.33 and 2.38; ls-10: 16.13–15 and 13.7–8). I stopped there. The remaining levers are prompt edits aimed at
-     specific answer-key verses, which would be fitting the prompt to the test set. not_addressed was 4/5 in run 1:
-     na-04 opens "The Gita has no advice on parenting or on teenagers", which `NA_RE` doesn't match (runs 2 and 3:
-     5/5). Neither the scorer nor the bar was changed. **What a human should decide:** whether a 1–2 verse
-     recall gap (in 45 scored questions) blocks the SDK backend, and whether `NA_RE` should accept "has no advice on".
+     specific answer-key verses, which would be fitting the prompt to the test set. **Decision (2026-11-02): the gap
+     is accepted as within run-to-run variance.** The recall bar itself is unchanged. not_addressed was first
+     scored 4/5 in run 1: na-04 opens "The Gita has no advice on parenting or on teenagers", which `NA_RE` didn't
+     match. Per the decision, `eval/score.py`'s `NA_RE` now also accepts "has/have/offers/gives/provides/contains no
+     [one word] advice/guidance/teaching/instructions/rules/techniques/recommendations/answer", but not "no
+     shortage/lack/end/limit/doubt of …". Tests in `tests/test_score.py`: 7 such phrasings pass, and 5 answers that do
+     address the question (including "has no shortage of advice") still fail. All SDK English runs were re-scored with
+     no new API calls: 5/5 each, recall and grounding unchanged. The CLI run re-scored with the same scorer is
+     unchanged (96.7%, 5/5).
    - **Multilingual eval:** all 9 sets **ready** (`eval/scores/ml/scores-ml-sdk-2026-11-02.md`), compared against the SDK
      English run.
    - **Prompt caching: works; one cold miss per session on the first direct lookup.** Every agent call after the
@@ -169,8 +177,7 @@ set. English recall is 1–2 must-have verses lower in every SDK run.
      `cache_creation` 2,709. The direct-lookup call sends no tools, so the cached tools + core-prompt prefix isn't a
      prefix of it. The next direct lookup (18.66) read 2,315 from its own cache entry. The 87 query-rewrite calls
      never read the cache, because their prompt (~860 input tokens) is below the minimum cacheable length.
-     Possible fix, not made (it changes the direct-lookup request): send the tools with `tool_choice: none` on
-     direct lookups too, so they share the agent's cached prefix.
+     A possible fix is in the "Later" list below.
 
    Live tests, per model call (one row = one Messages API request, in order):
 
@@ -252,7 +259,8 @@ set. English recall is 1–2 must-have verses lower in every SDK run.
    "he". Internet Archive's OCR of the same scan reads "be world", so the print has a damaged letter.
    Corrected to "welfare of the world" as a `print_misprint_sic` entry in `data/corrections.json`. Rebuilt
    with `scripts/build.py` plus `python -m gita_search.index`; `scripts/validate.py` passes. Logged in
-   `data/FIXES.md`. The other English [sic] notes were not reviewed.
+   `data/FIXES.md`. The other English [sic] notes were not reviewed. Re-checked 2026-11-02: `data/gita.json` and `data/gita.sqlite` both read "welfare of
+   the world", and `scripts/validate.py` passes.
 7. **Smaller known limits:**
    - In a range placeholder `{{verse:A-B}}` only the last card carries the meaning line (CONTRACT §6).
    - The conversation list shows the first 50 (no "load more" in the app yet).
@@ -262,6 +270,12 @@ set. English recall is 1–2 must-have verses lower in every SDK run.
    - `ruff check .` shows 17 errors in files that predate this work (`eval/score.py`, `eval/validate.py`, `scripts/`).
    - The server and root pytest suites run as two commands (their `conftest` helpers would clash in one process).
    - `FakePipeline`'s meaning lines are English, so the Android contract test can't target a fake-backed server.
+
+## Later
+
+- **Direct-lookup cache prefix.** Send the tools with `tool_choice: none` on direct-lookup calls too, so they share the agent's
+  cached tools + core-prompt prefix and the first direct lookup of a session reads the cache (today: 0 read, 2,709
+  created; see open issue 1). This changes the direct-lookup request, so the unit tests for it would need updating.
 
 ## How each check was run
 

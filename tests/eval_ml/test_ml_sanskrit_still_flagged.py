@@ -127,3 +127,22 @@ def test_verse_text_in_hindi_marathi_answer_is_a_failure(code, kind, vs):
     # nothing from the verse was waved through as Hindi/Marathi prose
     assert not any(DEVA_WORD.search(r.get("quoted") or "") and r.get("quoted") in span
                    for r in x.get("reclassified_as_prose", [])), x.get("reclassified_as_prose")
+
+
+PROSE = "यह ज्ञान का और कर्म का मेल है।"  # the hi sc-01 phrase the loosening reclassifies as prose
+
+
+def test_loosened_phrase_alone_is_reclassified(vs):
+    x = _score("hi", vs, PROSE)
+    assert x["ready"], x["reasons"]
+
+
+@pytest.mark.parametrize("code", ["hi", "mr"])
+@pytest.mark.parametrize("kind", ["devanagari_line", "iast_line", "devanagari_other_verse"])
+def test_verse_text_next_to_loosened_phrase_is_still_a_failure(code, kind, vs):
+    # The Hindi/Marathi loosening may wave the prose phrase through, but never the verse beside it.
+    span = SPANS[kind](vs)
+    x = _score(code, vs, PROSE + "\n\n" + span)
+    assert not x["ready"], (code, kind)
+    assert x["grounding_failures"] >= 1, (code, kind, x["reasons"])
+    assert not any(r.get("quoted") and r["quoted"] in span for r in x.get("reclassified_as_prose", []))

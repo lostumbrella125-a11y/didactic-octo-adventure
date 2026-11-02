@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "eval"))
 import score as S  # noqa: E402
@@ -144,6 +146,37 @@ def test_not_addressed_missing_disclaimer_fails():
 def test_not_addressed_no_citations():
     _, q = run_one("The Gita does not say anything about social media.", qtype="not_addressed", must=())
     assert q["run_b"]["not_addressed"]["verses_framed_as_interpretation"] is None and not q["failed"]
+
+
+
+@pytest.mark.parametrize("opening", [
+    "The Gita has no advice on parenting or on teenagers.",           # SDK run 1, na-04
+    "The Gita has no advice about investing.",
+    "The Gita offers no guidance on social media.",
+    "The Gita gives no specific advice on climate change.",
+    "The Bhagavad Gita has no teaching on eating meat.",
+    "The Gita provides no parenting techniques.",
+    "The text contains no instructions for retirement planning.",
+])
+def test_not_addressed_has_no_advice_variants_pass(opening):
+    ans = opening + " One reading, by extension, is 2.47: act without making the outcome your motive."
+    assert S.says_not_addressed(ans)
+    _, q = run_one(ans, qtype="not_addressed", must=())
+    assert q["run_b"]["not_addressed"]["says_not_directly_addressed"] and not q["failed"]
+
+
+@pytest.mark.parametrize("opening", [
+    "The Gita has no shortage of advice on anger.",
+    "The Gita has plenty of advice on anger, and it is direct.",
+    "Yes, the Gita gives clear advice on anger. Krishna traces it to desire.",
+    "The Gita has no doubt advice for this: Krishna speaks to it directly.",
+    "The Gita offers detailed guidance on duty; Krishna answers Arjuna directly.",
+])
+def test_not_addressed_answer_that_addresses_question_still_fails(opening):
+    ans = opening + " One reading, by extension, is 2.47."
+    assert not S.says_not_addressed(ans)
+    _, q = run_one(ans, qtype="not_addressed", must=())
+    assert q["run_b"]["not_addressed"]["says_not_directly_addressed"] is False and q["failed"]
 
 
 # ---------------------------------------------------------------- Run A rewriting
