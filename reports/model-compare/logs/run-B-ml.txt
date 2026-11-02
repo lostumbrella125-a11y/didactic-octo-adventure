@@ -1,0 +1,297 @@
+[1/20] dl-04: ok 13.788s
+[2/20] dl-03: ok 14.84s
+[3/20] dl-09: ok 16.556s
+[4/20] dl-01: ok 19.792s
+[5/20] tp-04: ok 22.5s
+[6/20] tp-01: ok 30.291s
+[7/20] tp-03: ok 34.192s
+[8/20] tp-08: ok 31.169s
+[9/20] tp-10: ok 25.024s
+[10/20] tp-13: ok 26.089s
+[11/20] ls-02: ok 26.745s
+[12/20] ls-01: ok 30.25s
+[13/20] ls-05: ok 21.349s
+[14/20] ls-07: ok 25.726s
+[15/20] ls-13: ok 22.696s
+[16/20] sc-01: ok 17.214s
+[17/20] ls-12: ok 27.506s
+[18/20] sc-05: ok 15.888s
+[19/20] na-02: ok 13.12s
+[20/20] na-05: ok 29.328s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.045,
+  "avg_first_text_s": 23.192,
+  "avg_done_s": 23.203,
+  "max_done_s": 34.192,
+  "avg_cost_usd": 0.003,
+  "total_cost_usd": 0.0539
+}
+[1/20] dl-04: ok 8.841s
+[2/20] dl-03: ok 12.737s
+[3/20] dl-09: ok 14.502s
+[4/20] dl-01: ok 15.307s
+[5/20] tp-04: ok 19.371s
+[6/20] tp-01: ok 26.856s
+[7/20] tp-03: ok 24.184s
+[8/20] tp-08: ok 22.905s
+[9/20] tp-10: ok 25.736s
+[10/20] tp-13: ok 24.373s
+[11/20] ls-01: ok 23.701s
+[12/20] ls-02: ok 25.646s
+[13/20] ls-12: ok 28.221s
+[14/20] ls-05: ok 30.136s
+[15/20] ls-13: ok 28.302s
+[16/20] ls-07: ok 35.13s
+[17/20] sc-05: ok 12.205s
+[18/20] sc-01: ok 14.181s
+[19/20] na-02: ok 25.083s
+[20/20] na-05: ok 30.112s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.029,
+  "avg_first_text_s": 22.364,
+  "avg_done_s": 22.376,
+  "max_done_s": 35.13,
+  "avg_cost_usd": 0.003,
+  "total_cost_usd": 0.0515
+}
+[1/20] dl-04: ok 12.835s
+[2/20] dl-03: ok 12.928s
+[3/20] dl-01: ok 16.085s
+[4/20] dl-09: ok 19.044s
+[5/20] tp-08: ok 24.704s
+[6/20] tp-04: ok 27.882s
+[7/20] tp-03: ok 33.35s
+[8/20] tp-01: ok 33.637s
+[9/20] ls-01: ok 31.204s
+[10/20] tp-10: ok 36.73s
+[11/20] ls-02: ok 35.21s
+[12/20] tp-13: ok 39.387s
+[13/20] ls-05: ok 29.794s
+[14/20] ls-07: ok 27.819s
+[15/20] ls-12: ok 31.393s
+[16/20] ls-13: ok 33.722s
+[17/20] sc-01: ok 14.718s
+[18/20] sc-05: ok 14.021s
+[19/20] na-02: ok 20.953s
+[20/20] na-05: ok 28.088s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.03,
+  "avg_first_text_s": 26.16,
+  "avg_done_s": 26.175,
+  "max_done_s": 39.387,
+  "avg_cost_usd": 0.003,
+  "total_cost_usd": 0.0586
+}
+[1/20] dl-03: ok 11.21s
+[2/20] dl-04: ok 12.365s
+[3/20] dl-09: ok 12.95s
+[4/20] dl-01: ok 13.458s
+[5/20] tp-01: ok 23.269s
+[6/20] tp-04: ok 24.839s
+[7/20] tp-03: ok 29.636s
+[8/20] tp-08: ok 33.161s
+[9/20] tp-10: ok 26.05s
+[10/20] ls-01: ok 20.184s
+[11/20] ls-02: ok 22.987s
+[12/20] tp-13: ok 36.109s
+[13/20] ls-07: ok 29.414s
+[14/20] ls-13: ok 21.191s
+[15/20] ls-12: ok 26.006s
+[16/20] ls-05: ok 39.945s
+[17/20] sc-01: ok 20.399s
+[18/20] sc-05: ok 19.47s
+[19/20] na-02: ok 24.637s
+[20/20] na-05: ok 31.893s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.026,
+  "avg_first_text_s": 23.948,
+  "avg_done_s": 23.959,
+  "max_done_s": 39.945,
+  "avg_cost_usd": 0.003,
+  "total_cost_usd": 0.0592
+}
+[1/20] dl-04: ok 14.059s
+[2/20] dl-03: ok 14.944s
+[3/20] dl-01: ok 15.454s
+[4/20] dl-09: ok 17.989s
+[5/20] tp-03: ok 31.458s
+[6/20] tp-04: ok 31.318s
+[7/20] tp-08: ok 29.2s
+[8/20] tp-01: ok 35.52s
+[9/20] ls-01: ok 22.907s
+[10/20] tp-13: ok 30.07s
+[11/20] tp-10: ok 32.589s
+[12/20] ls-02: ok 31.133s
+[13/20] ls-05: ok 32.032s
+[14/20] ls-12: ok 33.376s
+[15/20] ls-07: ok 36.422s
+[16/20] sc-01: ok 18.708s
+[17/20] ls-13: ok 42.224s
+[18/20] sc-05: ok 14.106s
+[19/20] na-02: ok 32.377s
+[20/20] na-05: ok 29.968s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.032,
+  "avg_first_text_s": 27.28,
+  "avg_done_s": 27.293,
+  "max_done_s": 42.224,
+  "avg_cost_usd": 0.004,
+  "total_cost_usd": 0.0744
+}
+[1/20] dl-03: ok 13.904s
+[2/20] dl-01: ok 14.3s
+[3/20] dl-04: ok 15.657s
+[4/20] dl-09: ok 17.234s
+[5/20] tp-04: ok 20.27s
+[6/20] tp-01: ok 24.128s
+[7/20] tp-03: ok 28.444s
+[8/20] tp-08: ok 29.928s
+[9/20] tp-10: ok 28.462s
+[10/20] tp-13: ok 26.598s
+[11/20] ls-01: ok 22.472s
+[12/20] ls-02: ok 23.694s
+[13/20] ls-05: ok 25.472s
+[14/20] ls-12: ok 26.686s
+[15/20] ls-07: ok 29.61s
+[16/20] ls-13: ok 24.329s
+[17/20] sc-01: ok 13.854s
+[18/20] sc-05: ok 12.035s
+[19/20] na-02: ok 29.572s
+[20/20] na-05: ok 32.911s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.021,
+  "avg_first_text_s": 22.967,
+  "avg_done_s": 22.978,
+  "max_done_s": 32.911,
+  "avg_cost_usd": 0.003,
+  "total_cost_usd": 0.063
+}
+[1/20] dl-04: ok 10.448s
+[2/20] dl-01: ok 10.564s
+[3/20] dl-09: ok 12.617s
+[4/20] dl-03: ok 13.274s
+[5/20] tp-03: ok 18.098s
+[6/20] tp-04: ok 28.117s
+[7/20] tp-01: ok 31.71s
+[8/20] tp-08: ok 34.097s
+[9/20] tp-10: ok 21.023s
+[10/20] ls-01: ok 21.209s
+[11/20] tp-13: ok 28.162s
+[12/20] ls-05: ok 25.945s
+[13/20] ls-02: ok 33.651s
+[14/20] ls-07: ok 19.274s
+[15/20] ls-12: ok 16.797s
+[16/20] sc-01: ok 12.931s
+[17/20] sc-05: ok 14.922s
+[18/20] na-02: ok 21.881s
+[19/20] ls-13: ok 36.48s
+[20/20] na-05: ok 31.094s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.024,
+  "avg_first_text_s": 22.104,
+  "avg_done_s": 22.115,
+  "max_done_s": 36.48,
+  "avg_cost_usd": 0.003,
+  "total_cost_usd": 0.0549
+}
+[1/20] dl-04: ok 22.801s
+[2/20] dl-03: ok 25.022s
+[3/20] dl-01: ok 25.999s
+[4/20] dl-09: ok 28.255s
+[5/20] tp-03: ok 34.248s
+[6/20] tp-08: ok 35.055s
+[7/20] tp-04: ok 37.524s
+[8/20] tp-01: ok 43.786s
+[9/20] tp-10: ok 35.322s
+[10/20] ls-01: ok 36.918s
+[11/20] tp-13: ok 37.474s
+[12/20] ls-02: ok 39.359s
+[13/20] ls-05: ok 35.217s
+[14/20] ls-12: ok 33.601s
+[15/20] ls-07: ok 38.298s
+[16/20] ls-13: ok 46.331s
+[17/20] sc-05: ok 29.378s
+[18/20] sc-01: ok 35.678s
+[19/20] na-02: ok 45.985s
+[20/20] na-05: ok 49.174s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.024,
+  "avg_first_text_s": 35.76,
+  "avg_done_s": 35.771,
+  "max_done_s": 49.174,
+  "avg_cost_usd": 0.005,
+  "total_cost_usd": 0.0965
+}
+[1/20] dl-01: ok 10.118s
+[2/20] dl-03: ok 12.262s
+[3/20] dl-04: ok 12.729s
+[4/20] dl-09: ok 23.683s
+[5/20] tp-01: ok 20.468s
+[6/20] tp-03: ok 19.809s
+[7/20] tp-04: ok 23.96s
+[8/20] tp-08: ok 20.397s
+[9/20] ls-01: ok 17.159s
+[10/20] tp-10: ok 25.958s
+[11/20] tp-13: ok 28.201s
+[12/20] ls-12: ok 15.086s
+[13/20] ls-02: ok 34.119s
+[14/20] ls-07: ok 23.053s
+[15/20] ls-05: ok 27.001s
+[16/20] sc-01: ok 12.348s
+[17/20] sc-05: ok 15.826s
+[18/20] ls-13: ok 27.462s
+[19/20] na-02: ok 26.417s
+[20/20] na-05: ok 23.386s
+{
+  "n": 20,
+  "errors": 0,
+  "error_codes": [],
+  "stream_invalid": [],
+  "deltas_mismatch": [],
+  "avg_first_status_s": 0.025,
+  "avg_first_text_s": 20.96,
+  "avg_done_s": 20.972,
+  "max_done_s": 34.119,
+  "avg_cost_usd": 0.003,
+  "total_cost_usd": 0.0525
+}

@@ -1,0 +1,2908 @@
+{
+ "config": "B-ml",
+ "run": [
+  "eval/results/model-compare-2026-11-02/ml-B/run-hi.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-hi-Latn.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-ta.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-te.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-kn.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-ml.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-mr.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-bn.json",
+  "eval/results/model-compare-2026-11-02/ml-B/run-gu.json"
+ ],
+ "calls_log": "reports/model-compare/calls/B-ml.jsonl",
+ "n": 180,
+ "errors": 0,
+ "direct_lookups": 11,
+ "attempts_gt1": 20,
+ "redacted": 16,
+ "forced_final": 0,
+ "tool_calls_mean": 3.87,
+ "calls": {
+  "agent": 188,
+  "direct": 12,
+  "rewrite": 145
+ },
+ "models_seen_by_kind": {
+  "direct": [
+   "claude-haiku-5-5"
+  ],
+  "agent": [
+   "claude-haiku-5-5"
+  ],
+  "rewrite": [
+   "claude-haiku-5-5"
+  ]
+ },
+ "cost_api_5m": {
+  "mean": 0.00252,
+  "median": 0.00245,
+  "max": 0.00569,
+  "total": 0.4527
+ },
+ "cost_cli_1h_writes": {
+  "mean": 0.00314,
+  "median": 0.00309,
+  "max": 0.00722,
+  "total": 0.5645
+ },
+ "cost_cli_reported": {
+  "mean": 0.00314,
+  "median": 0.00309,
+  "max": 0.00722,
+  "total": 0.5645
+ },
+ "cost_api_5m_by_kind_total": {
+  "direct": 0.0142,
+  "agent": 0.3995,
+  "rewrite": 0.0391
+ },
+ "tokens_by_model_total": {
+  "claude-haiku-5-5": {
+   "input": 1326,
+   "output": 461781,
+   "cache_read": 3549040,
+   "cache_creation": 1489844
+  }
+ },
+ "tokens_by_kind_total": {
+  "agent": {
+   "input": 1012,
+   "output": 423184,
+   "cache_read": 3396287,
+   "cache_creation": 1230439
+  },
+  "direct": {
+   "input": 24,
+   "output": 16419,
+   "cache_read": 2533,
+   "cache_creation": 47477
+  },
+  "rewrite": {
+   "input": 290,
+   "output": 22178,
+   "cache_read": 150220,
+   "cache_creation": 211928
+  }
+ },
+ "tokens_mean_per_answer": {
+  "input": 7,
+  "output": 2565,
+  "cache_read": 19717,
+  "cache_creation": 8277
+ },
+ "unmatched_calls": [],
+ "per_question": {
+  "hi:dl-01": {
+   "api_5m": 0.00114,
+   "cli_1h": 0.00151,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 840,
+     "cache_read": 8627,
+     "cache_creation": 5035
+    }
+   }
+  },
+  "hi:dl-03": {
+   "api_5m": 0.00072,
+   "cli_1h": 0.00092,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 521,
+     "cache_read": 11126,
+     "cache_creation": 2764
+    }
+   }
+  },
+  "hi:dl-04": {
+   "api_5m": 0.00209,
+   "cli_1h": 0.00271,
+   "calls": {
+    "direct": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2153,
+     "cache_read": 0,
+     "cache_creation": 8144
+    }
+   }
+  },
+  "hi:dl-09": {
+   "api_5m": 0.00124,
+   "cli_1h": 0.00162,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1057,
+     "cache_read": 8640,
+     "cache_creation": 5035
+    }
+   }
+  },
+  "hi:tp-01": {
+   "api_5m": 0.00253,
+   "cli_1h": 0.00326,
+   "calls": {
+    "rewrite": 2,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 2189,
+     "cache_read": 22288,
+     "cache_creation": 9724
+    }
+   }
+  },
+  "hi:tp-03": {
+   "api_5m": 0.00308,
+   "cli_1h": 0.0039,
+   "calls": {
+    "rewrite": 2,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 2709,
+     "cache_read": 34366,
+     "cache_creation": 11007
+    }
+   }
+  },
+  "hi:tp-04": {
+   "api_5m": 0.00192,
+   "cli_1h": 0.00255,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1328,
+     "cache_read": 21303,
+     "cache_creation": 8374
+    }
+   }
+  },
+  "hi:tp-08": {
+   "api_5m": 0.00258,
+   "cli_1h": 0.00328,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2324,
+     "cache_read": 23157,
+     "cache_creation": 9451
+    }
+   }
+  },
+  "hi:tp-10": {
+   "api_5m": 0.0022,
+   "cli_1h": 0.00289,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1648,
+     "cache_read": 22334,
+     "cache_creation": 9202
+    }
+   }
+  },
+  "hi:tp-13": {
+   "api_5m": 0.00257,
+   "cli_1h": 0.00315,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2933,
+     "cache_read": 12170,
+     "cache_creation": 7815
+    }
+   }
+  },
+  "hi:ls-01": {
+   "api_5m": 0.00209,
+   "cli_1h": 0.00273,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1598,
+     "cache_read": 22659,
+     "cache_creation": 8500
+    }
+   }
+  },
+  "hi:ls-02": {
+   "api_5m": 0.00232,
+   "cli_1h": 0.00292,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2214,
+     "cache_read": 21532,
+     "cache_creation": 7978
+    }
+   }
+  },
+  "hi:ls-05": {
+   "api_5m": 0.00255,
+   "cli_1h": 0.00323,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2391,
+     "cache_read": 22715,
+     "cache_creation": 9038
+    }
+   }
+  },
+  "hi:ls-07": {
+   "api_5m": 0.00283,
+   "cli_1h": 0.00373,
+   "calls": {
+    "rewrite": 3,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 2161,
+     "cache_read": 24866,
+     "cache_creation": 12006
+    }
+   }
+  },
+  "hi:ls-12": {
+   "api_5m": 0.00228,
+   "cli_1h": 0.00286,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2170,
+     "cache_read": 21402,
+     "cache_creation": 7824
+    }
+   }
+  },
+  "hi:ls-13": {
+   "api_5m": 0.00219,
+   "cli_1h": 0.00276,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2038,
+     "cache_read": 21711,
+     "cache_creation": 7595
+    }
+   }
+  },
+  "hi:sc-01": {
+   "api_5m": 0.00138,
+   "cli_1h": 0.00165,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1647,
+     "cache_read": 11126,
+     "cache_creation": 3554
+    }
+   }
+  },
+  "hi:sc-05": {
+   "api_5m": 0.00115,
+   "cli_1h": 0.00137,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1320,
+     "cache_read": 11130,
+     "cache_creation": 3007
+    }
+   }
+  },
+  "hi:na-02": {
+   "api_5m": 0.00199,
+   "cli_1h": 0.00257,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 1618,
+     "cache_read": 21615,
+     "cache_creation": 7721
+    }
+   }
+  },
+  "hi:na-05": {
+   "api_5m": 0.00436,
+   "cli_1h": 0.00561,
+   "calls": {
+    "rewrite": 3,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 16,
+     "output": 3438,
+     "cache_read": 55087,
+     "cache_creation": 16688
+    }
+   }
+  },
+  "hi-Latn:dl-01": {
+   "api_5m": 0.00115,
+   "cli_1h": 0.00153,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 861,
+     "cache_read": 8666,
+     "cache_creation": 5068
+    }
+   }
+  },
+  "hi-Latn:dl-03": {
+   "api_5m": 0.00114,
+   "cli_1h": 0.00152,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 849,
+     "cache_read": 8665,
+     "cache_creation": 5035
+    }
+   }
+  },
+  "hi-Latn:dl-04": {
+   "api_5m": 0.0007,
+   "cli_1h": 0.00101,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 380,
+     "cache_read": 0,
+     "cache_creation": 4108
+    }
+   }
+  },
+  "hi-Latn:dl-09": {
+   "api_5m": 0.0013,
+   "cli_1h": 0.00169,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1150,
+     "cache_read": 8679,
+     "cache_creation": 5132
+    }
+   }
+  },
+  "hi-Latn:tp-01": {
+   "api_5m": 0.0026,
+   "cli_1h": 0.00331,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2379,
+     "cache_read": 22764,
+     "cache_creation": 9455
+    }
+   }
+  },
+  "hi-Latn:tp-03": {
+   "api_5m": 0.00199,
+   "cli_1h": 0.00257,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1629,
+     "cache_read": 21435,
+     "cache_creation": 7695
+    }
+   }
+  },
+  "hi-Latn:tp-04": {
+   "api_5m": 0.00175,
+   "cli_1h": 0.00231,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1214,
+     "cache_read": 21417,
+     "cache_creation": 7429
+    }
+   }
+  },
+  "hi-Latn:tp-08": {
+   "api_5m": 0.0026,
+   "cli_1h": 0.00337,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2196,
+     "cache_read": 22850,
+     "cache_creation": 10206
+    }
+   }
+  },
+  "hi-Latn:tp-10": {
+   "api_5m": 0.0027,
+   "cli_1h": 0.00353,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2156,
+     "cache_read": 24431,
+     "cache_creation": 11046
+    }
+   }
+  },
+  "hi-Latn:tp-13": {
+   "api_5m": 0.00238,
+   "cli_1h": 0.00297,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2569,
+     "cache_read": 12234,
+     "cache_creation": 7806
+    }
+   }
+  },
+  "hi-Latn:ls-01": {
+   "api_5m": 0.0019,
+   "cli_1h": 0.00246,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1490,
+     "cache_read": 21495,
+     "cache_creation": 7509
+    }
+   }
+  },
+  "hi-Latn:ls-02": {
+   "api_5m": 0.00246,
+   "cli_1h": 0.003,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2647,
+     "cache_read": 21582,
+     "cache_creation": 7320
+    }
+   }
+  },
+  "hi-Latn:ls-05": {
+   "api_5m": 0.00285,
+   "cli_1h": 0.00373,
+   "calls": {
+    "rewrite": 3,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 2300,
+     "cache_read": 23558,
+     "cache_creation": 11735
+    }
+   }
+  },
+  "hi-Latn:ls-07": {
+   "api_5m": 0.00251,
+   "cli_1h": 0.00325,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2092,
+     "cache_read": 22549,
+     "cache_creation": 9880
+    }
+   }
+  },
+  "hi-Latn:ls-12": {
+   "api_5m": 0.00242,
+   "cli_1h": 0.00307,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 2038,
+     "cache_read": 31852,
+     "cache_creation": 8647
+    }
+   }
+  },
+  "hi-Latn:ls-13": {
+   "api_5m": 0.00226,
+   "cli_1h": 0.0029,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1981,
+     "cache_read": 21582,
+     "cache_creation": 8461
+    }
+   }
+  },
+  "hi-Latn:sc-01": {
+   "api_5m": 0.00126,
+   "cli_1h": 0.00153,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 1221,
+     "cache_read": 19041,
+     "cache_creation": 3655
+    }
+   }
+  },
+  "hi-Latn:sc-05": {
+   "api_5m": 0.00094,
+   "cli_1h": 0.00116,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 941,
+     "cache_read": 11192,
+     "cache_creation": 2868
+    }
+   }
+  },
+  "hi-Latn:na-02": {
+   "api_5m": 0.00231,
+   "cli_1h": 0.00295,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2016,
+     "cache_read": 22198,
+     "cache_creation": 8599
+    }
+   }
+  },
+  "hi-Latn:na-05": {
+   "api_5m": 0.00281,
+   "cli_1h": 0.00367,
+   "calls": {
+    "rewrite": 2,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 2272,
+     "cache_read": 23858,
+     "cache_creation": 11479
+    }
+   }
+  },
+  "ta:dl-01": {
+   "api_5m": 0.0014,
+   "cli_1h": 0.00179,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1318,
+     "cache_read": 8634,
+     "cache_creation": 5215
+    }
+   }
+  },
+  "ta:dl-03": {
+   "api_5m": 0.00091,
+   "cli_1h": 0.0011,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 939,
+     "cache_read": 11144,
+     "cache_creation": 2601
+    }
+   }
+  },
+  "ta:dl-04": {
+   "api_5m": 0.00116,
+   "cli_1h": 0.00147,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 1297,
+     "cache_read": 0,
+     "cache_creation": 4082
+    }
+   }
+  },
+  "ta:dl-09": {
+   "api_5m": 0.00134,
+   "cli_1h": 0.00174,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1170,
+     "cache_read": 8673,
+     "cache_creation": 5325
+    }
+   }
+  },
+  "ta:tp-01": {
+   "api_5m": 0.00408,
+   "cli_1h": 0.00491,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 4725,
+     "cache_read": 34128,
+     "cache_creation": 11019
+    }
+   }
+  },
+  "ta:tp-03": {
+   "api_5m": 0.00262,
+   "cli_1h": 0.00327,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2632,
+     "cache_read": 21437,
+     "cache_creation": 8702
+    }
+   }
+  },
+  "ta:tp-04": {
+   "api_5m": 0.00217,
+   "cli_1h": 0.00276,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1932,
+     "cache_read": 21450,
+     "cache_creation": 7906
+    }
+   }
+  },
+  "ta:tp-08": {
+   "api_5m": 0.00207,
+   "cli_1h": 0.00261,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2080,
+     "cache_read": 12194,
+     "cache_creation": 7256
+    }
+   }
+  },
+  "ta:tp-10": {
+   "api_5m": 0.00267,
+   "cli_1h": 0.00341,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2401,
+     "cache_read": 23141,
+     "cache_creation": 9883
+    }
+   }
+  },
+  "ta:tp-13": {
+   "api_5m": 0.00296,
+   "cli_1h": 0.00355,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 3701,
+     "cache_read": 12217,
+     "cache_creation": 7862
+    }
+   }
+  },
+  "ta:ls-01": {
+   "api_5m": 0.0024,
+   "cli_1h": 0.00306,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2103,
+     "cache_read": 22735,
+     "cache_creation": 8926
+    }
+   }
+  },
+  "ta:ls-02": {
+   "api_5m": 0.00315,
+   "cli_1h": 0.00392,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3288,
+     "cache_read": 21656,
+     "cache_creation": 10277
+    }
+   }
+  },
+  "ta:ls-05": {
+   "api_5m": 0.00278,
+   "cli_1h": 0.00348,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2784,
+     "cache_read": 22247,
+     "cache_creation": 9316
+    }
+   }
+  },
+  "ta:ls-07": {
+   "api_5m": 0.003,
+   "cli_1h": 0.00373,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3083,
+     "cache_read": 22891,
+     "cache_creation": 9812
+    }
+   }
+  },
+  "ta:ls-12": {
+   "api_5m": 0.00291,
+   "cli_1h": 0.00363,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2951,
+     "cache_read": 23009,
+     "cache_creation": 9600
+    }
+   }
+  },
+  "ta:ls-13": {
+   "api_5m": 0.00272,
+   "cli_1h": 0.00334,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2937,
+     "cache_read": 21529,
+     "cache_creation": 8290
+    }
+   }
+  },
+  "ta:sc-01": {
+   "api_5m": 0.0014,
+   "cli_1h": 0.00168,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1654,
+     "cache_read": 11159,
+     "cache_creation": 3719
+    }
+   }
+  },
+  "ta:sc-05": {
+   "api_5m": 0.00133,
+   "cli_1h": 0.00155,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1681,
+     "cache_read": 11153,
+     "cache_creation": 2999
+    }
+   }
+  },
+  "ta:na-02": {
+   "api_5m": 0.00251,
+   "cli_1h": 0.00316,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2398,
+     "cache_read": 22216,
+     "cache_creation": 8694
+    }
+   }
+  },
+  "ta:na-05": {
+   "api_5m": 0.0035,
+   "cli_1h": 0.00444,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 3117,
+     "cache_read": 36606,
+     "cache_creation": 12560
+    }
+   }
+  },
+  "te:dl-01": {
+   "api_5m": 0.00134,
+   "cli_1h": 0.00172,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1244,
+     "cache_read": 8635,
+     "cache_creation": 5071
+    }
+   }
+  },
+  "te:dl-03": {
+   "api_5m": 0.00111,
+   "cli_1h": 0.00142,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 1205,
+     "cache_read": 0,
+     "cache_creation": 4092
+    }
+   }
+  },
+  "te:dl-04": {
+   "api_5m": 0.00116,
+   "cli_1h": 0.00146,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 1298,
+     "cache_read": 0,
+     "cache_creation": 4073
+    }
+   }
+  },
+  "te:dl-09": {
+   "api_5m": 0.00144,
+   "cli_1h": 0.00182,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1421,
+     "cache_read": 8656,
+     "cache_creation": 5109
+    }
+   }
+  },
+  "te:tp-01": {
+   "api_5m": 0.00242,
+   "cli_1h": 0.00305,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2303,
+     "cache_read": 21340,
+     "cache_creation": 8429
+    }
+   }
+  },
+  "te:tp-03": {
+   "api_5m": 0.0029,
+   "cli_1h": 0.00365,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2829,
+     "cache_read": 22819,
+     "cache_creation": 10014
+    }
+   }
+  },
+  "te:tp-04": {
+   "api_5m": 0.00211,
+   "cli_1h": 0.0027,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1816,
+     "cache_read": 21499,
+     "cache_creation": 7864
+    }
+   }
+  },
+  "te:tp-08": {
+   "api_5m": 0.00295,
+   "cli_1h": 0.00352,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3564,
+     "cache_read": 21537,
+     "cache_creation": 7628
+    }
+   }
+  },
+  "te:tp-10": {
+   "api_5m": 0.00268,
+   "cli_1h": 0.00335,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2659,
+     "cache_read": 21746,
+     "cache_creation": 9034
+    }
+   }
+  },
+  "te:tp-13": {
+   "api_5m": 0.00305,
+   "cli_1h": 0.00374,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3353,
+     "cache_read": 22045,
+     "cache_creation": 9235
+    }
+   }
+  },
+  "te:ls-01": {
+   "api_5m": 0.00215,
+   "cli_1h": 0.00279,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1697,
+     "cache_read": 22639,
+     "cache_creation": 8559
+    }
+   }
+  },
+  "te:ls-02": {
+   "api_5m": 0.00252,
+   "cli_1h": 0.00319,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2356,
+     "cache_read": 21266,
+     "cache_creation": 9011
+    }
+   }
+  },
+  "te:ls-05": {
+   "api_5m": 0.00467,
+   "cli_1h": 0.00591,
+   "calls": {
+    "rewrite": 4,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 16,
+     "output": 4416,
+     "cache_read": 39738,
+     "cache_creation": 16517
+    }
+   }
+  },
+  "te:ls-07": {
+   "api_5m": 0.00235,
+   "cli_1h": 0.00302,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2017,
+     "cache_read": 21837,
+     "cache_creation": 8966
+    }
+   }
+  },
+  "te:ls-12": {
+   "api_5m": 0.00223,
+   "cli_1h": 0.00279,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2163,
+     "cache_read": 21394,
+     "cache_creation": 7483
+    }
+   }
+  },
+  "te:ls-13": {
+   "api_5m": 0.00265,
+   "cli_1h": 0.00339,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2361,
+     "cache_read": 21765,
+     "cache_creation": 9978
+    }
+   }
+  },
+  "te:sc-01": {
+   "api_5m": 0.00166,
+   "cli_1h": 0.00189,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2346,
+     "cache_read": 11143,
+     "cache_creation": 3002
+    }
+   }
+  },
+  "te:sc-05": {
+   "api_5m": 0.00163,
+   "cli_1h": 0.00186,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2284,
+     "cache_read": 11136,
+     "cache_creation": 3026
+    }
+   }
+  },
+  "te:na-02": {
+   "api_5m": 0.00246,
+   "cli_1h": 0.00311,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2349,
+     "cache_read": 21841,
+     "cache_creation": 8561
+    }
+   }
+  },
+  "te:na-05": {
+   "api_5m": 0.00389,
+   "cli_1h": 0.00481,
+   "calls": {
+    "rewrite": 2,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3998,
+     "cache_read": 36347,
+     "cache_creation": 12234
+    }
+   }
+  },
+  "kn:dl-01": {
+   "api_5m": 0.00202,
+   "cli_1h": 0.00241,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2582,
+     "cache_read": 8688,
+     "cache_creation": 5139
+    }
+   }
+  },
+  "kn:dl-03": {
+   "api_5m": 0.0015,
+   "cli_1h": 0.00188,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1565,
+     "cache_read": 8705,
+     "cache_creation": 5075
+    }
+   }
+  },
+  "kn:dl-04": {
+   "api_5m": 0.00164,
+   "cli_1h": 0.00195,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 2252,
+     "cache_read": 0,
+     "cache_creation": 4128
+    }
+   }
+  },
+  "kn:dl-09": {
+   "api_5m": 0.00177,
+   "cli_1h": 0.00215,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2105,
+     "cache_read": 8745,
+     "cache_creation": 5073
+    }
+   }
+  },
+  "kn:tp-01": {
+   "api_5m": 0.00421,
+   "cli_1h": 0.0049,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 5692,
+     "cache_read": 22829,
+     "cache_creation": 9116
+    }
+   }
+  },
+  "kn:tp-03": {
+   "api_5m": 0.00331,
+   "cli_1h": 0.00393,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 4139,
+     "cache_read": 21593,
+     "cache_creation": 8207
+    }
+   }
+  },
+  "kn:tp-04": {
+   "api_5m": 0.00284,
+   "cli_1h": 0.00354,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2889,
+     "cache_read": 22956,
+     "cache_creation": 9337
+    }
+   }
+  },
+  "kn:tp-08": {
+   "api_5m": 0.00313,
+   "cli_1h": 0.00367,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 4179,
+     "cache_read": 12319,
+     "cache_creation": 7301
+    }
+   }
+  },
+  "kn:tp-10": {
+   "api_5m": 0.00353,
+   "cli_1h": 0.00423,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 4246,
+     "cache_read": 22604,
+     "cache_creation": 9414
+    }
+   }
+  },
+  "kn:tp-13": {
+   "api_5m": 0.0033,
+   "cli_1h": 0.00388,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 4382,
+     "cache_read": 12311,
+     "cache_creation": 7850
+    }
+   }
+  },
+  "kn:ls-01": {
+   "api_5m": 0.00235,
+   "cli_1h": 0.00292,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2337,
+     "cache_read": 21801,
+     "cache_creation": 7684
+    }
+   }
+  },
+  "kn:ls-02": {
+   "api_5m": 0.00386,
+   "cli_1h": 0.00467,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 4557,
+     "cache_read": 22822,
+     "cache_creation": 10830
+    }
+   }
+  },
+  "kn:ls-05": {
+   "api_5m": 0.00431,
+   "cli_1h": 0.00538,
+   "calls": {
+    "rewrite": 4,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 14,
+     "output": 4504,
+     "cache_read": 26244,
+     "cache_creation": 14319
+    }
+   }
+  },
+  "kn:ls-07": {
+   "api_5m": 0.00457,
+   "cli_1h": 0.00533,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 6155,
+     "cache_read": 23059,
+     "cache_creation": 10082
+    }
+   }
+  },
+  "kn:ls-12": {
+   "api_5m": 0.00333,
+   "cli_1h": 0.00399,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 4005,
+     "cache_read": 22494,
+     "cache_creation": 8830
+    }
+   }
+  },
+  "kn:ls-13": {
+   "api_5m": 0.00428,
+   "cli_1h": 0.00497,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 5812,
+     "cache_read": 22940,
+     "cache_creation": 9184
+    }
+   }
+  },
+  "kn:sc-01": {
+   "api_5m": 0.00217,
+   "cli_1h": 0.00254,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2670,
+     "cache_read": 20091,
+     "cache_creation": 5041
+    }
+   }
+  },
+  "kn:sc-05": {
+   "api_5m": 0.00158,
+   "cli_1h": 0.00181,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2184,
+     "cache_read": 11263,
+     "cache_creation": 3015
+    }
+   }
+  },
+  "kn:na-02": {
+   "api_5m": 0.00433,
+   "cli_1h": 0.00502,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 5931,
+     "cache_read": 22840,
+     "cache_creation": 9117
+    }
+   }
+  },
+  "kn:na-05": {
+   "api_5m": 0.00435,
+   "cli_1h": 0.00522,
+   "calls": {
+    "rewrite": 2,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 5312,
+     "cache_read": 24007,
+     "cache_creation": 11639
+    }
+   }
+  },
+  "ml:dl-01": {
+   "api_5m": 0.00139,
+   "cli_1h": 0.00177,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1337,
+     "cache_read": 8668,
+     "cache_creation": 5092
+    }
+   }
+  },
+  "ml:dl-03": {
+   "api_5m": 0.00149,
+   "cli_1h": 0.0018,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 1949,
+     "cache_read": 0,
+     "cache_creation": 4119
+    }
+   }
+  },
+  "ml:dl-04": {
+   "api_5m": 0.0016,
+   "cli_1h": 0.00191,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 2172,
+     "cache_read": 0,
+     "cache_creation": 4110
+    }
+   }
+  },
+  "ml:dl-09": {
+   "api_5m": 0.00178,
+   "cli_1h": 0.00217,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2064,
+     "cache_read": 8700,
+     "cache_creation": 5261
+    }
+   }
+  },
+  "ml:tp-01": {
+   "api_5m": 0.00242,
+   "cli_1h": 0.00301,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2484,
+     "cache_read": 21413,
+     "cache_creation": 7743
+    }
+   }
+  },
+  "ml:tp-03": {
+   "api_5m": 0.00304,
+   "cli_1h": 0.00377,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3204,
+     "cache_read": 22945,
+     "cache_creation": 9676
+    }
+   }
+  },
+  "ml:tp-04": {
+   "api_5m": 0.00236,
+   "cli_1h": 0.00296,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2300,
+     "cache_read": 21543,
+     "cache_creation": 7984
+    }
+   }
+  },
+  "ml:tp-08": {
+   "api_5m": 0.00344,
+   "cli_1h": 0.00414,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 4114,
+     "cache_read": 22898,
+     "cache_creation": 9248
+    }
+   }
+  },
+  "ml:tp-10": {
+   "api_5m": 0.00337,
+   "cli_1h": 0.00404,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 4081,
+     "cache_read": 21943,
+     "cache_creation": 8889
+    }
+   }
+  },
+  "ml:tp-13": {
+   "api_5m": 0.00318,
+   "cli_1h": 0.00362,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 4661,
+     "cache_read": 11216,
+     "cache_creation": 5893
+    }
+   }
+  },
+  "ml:ls-01": {
+   "api_5m": 0.00212,
+   "cli_1h": 0.00267,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1968,
+     "cache_read": 21567,
+     "cache_creation": 7352
+    }
+   }
+  },
+  "ml:ls-02": {
+   "api_5m": 0.00317,
+   "cli_1h": 0.00393,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3376,
+     "cache_read": 22756,
+     "cache_creation": 10047
+    }
+   }
+  },
+  "ml:ls-05": {
+   "api_5m": 0.00337,
+   "cli_1h": 0.00429,
+   "calls": {
+    "rewrite": 3,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3191,
+     "cache_read": 24365,
+     "cache_creation": 12268
+    }
+   }
+  },
+  "ml:ls-07": {
+   "api_5m": 0.00331,
+   "cli_1h": 0.00404,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3727,
+     "cache_read": 22996,
+     "cache_creation": 9708
+    }
+   }
+  },
+  "ml:ls-12": {
+   "api_5m": 0.00285,
+   "cli_1h": 0.00343,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3326,
+     "cache_read": 21544,
+     "cache_creation": 7769
+    }
+   }
+  },
+  "ml:ls-13": {
+   "api_5m": 0.0026,
+   "cli_1h": 0.00324,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2614,
+     "cache_read": 21634,
+     "cache_creation": 8599
+    }
+   }
+  },
+  "ml:sc-01": {
+   "api_5m": 0.00172,
+   "cli_1h": 0.002,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2139,
+     "cache_read": 18941,
+     "cache_creation": 3680
+    }
+   }
+  },
+  "ml:sc-05": {
+   "api_5m": 0.00113,
+   "cli_1h": 0.00134,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1345,
+     "cache_read": 11220,
+     "cache_creation": 2751
+    }
+   }
+  },
+  "ml:na-02": {
+   "api_5m": 0.00343,
+   "cli_1h": 0.00418,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3916,
+     "cache_read": 22896,
+     "cache_creation": 9970
+    }
+   }
+  },
+  "ml:na-05": {
+   "api_5m": 0.00378,
+   "cli_1h": 0.00466,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 4155,
+     "cache_read": 25039,
+     "cache_creation": 11646
+    }
+   }
+  },
+  "mr:dl-01": {
+   "api_5m": 0.0011,
+   "cli_1h": 0.00148,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 799,
+     "cache_read": 8627,
+     "cache_creation": 4950
+    }
+   }
+  },
+  "mr:dl-03": {
+   "api_5m": 0.00123,
+   "cli_1h": 0.0016,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1027,
+     "cache_read": 8630,
+     "cache_creation": 5000
+    }
+   }
+  },
+  "mr:dl-04": {
+   "api_5m": 0.0,
+   "cli_1h": 0.0,
+   "calls": {},
+   "models": {}
+  },
+  "mr:dl-09": {
+   "api_5m": 0.00125,
+   "cli_1h": 0.00162,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1084,
+     "cache_read": 8639,
+     "cache_creation": 4967
+    }
+   }
+  },
+  "mr:tp-01": {
+   "api_5m": 0.00312,
+   "cli_1h": 0.00389,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3251,
+     "cache_read": 22809,
+     "cache_creation": 10158
+    }
+   }
+  },
+  "mr:tp-03": {
+   "api_5m": 0.00178,
+   "cli_1h": 0.00228,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 1461,
+     "cache_read": 20297,
+     "cache_creation": 6744
+    }
+   }
+  },
+  "mr:tp-04": {
+   "api_5m": 0.00188,
+   "cli_1h": 0.00245,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1424,
+     "cache_read": 21371,
+     "cache_creation": 7630
+    }
+   }
+  },
+  "mr:tp-08": {
+   "api_5m": 0.00311,
+   "cli_1h": 0.00386,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3249,
+     "cache_read": 22690,
+     "cache_creation": 10044
+    }
+   }
+  },
+  "mr:tp-10": {
+   "api_5m": 0.0024,
+   "cli_1h": 0.00314,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1893,
+     "cache_read": 22532,
+     "cache_creation": 9819
+    }
+   }
+  },
+  "mr:tp-13": {
+   "api_5m": 0.00273,
+   "cli_1h": 0.00332,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 3254,
+     "cache_read": 12163,
+     "cache_creation": 7848
+    }
+   }
+  },
+  "mr:ls-01": {
+   "api_5m": 0.00221,
+   "cli_1h": 0.00282,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1960,
+     "cache_read": 21453,
+     "cache_creation": 8117
+    }
+   }
+  },
+  "mr:ls-02": {
+   "api_5m": 0.00316,
+   "cli_1h": 0.00392,
+   "calls": {
+    "rewrite": 2,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 3351,
+     "cache_read": 22499,
+     "cache_creation": 10096
+    }
+   }
+  },
+  "mr:ls-05": {
+   "api_5m": 0.0027,
+   "cli_1h": 0.0034,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2624,
+     "cache_read": 22166,
+     "cache_creation": 9313
+    }
+   }
+  },
+  "mr:ls-07": {
+   "api_5m": 0.00264,
+   "cli_1h": 0.0034,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2287,
+     "cache_read": 22707,
+     "cache_creation": 10132
+    }
+   }
+  },
+  "mr:ls-12": {
+   "api_5m": 0.00185,
+   "cli_1h": 0.00237,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1522,
+     "cache_read": 21291,
+     "cache_creation": 6991
+    }
+   }
+  },
+  "mr:ls-13": {
+   "api_5m": 0.00277,
+   "cli_1h": 0.00338,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 3085,
+     "cache_read": 21478,
+     "cache_creation": 8091
+    }
+   }
+  },
+  "mr:sc-01": {
+   "api_5m": 0.00117,
+   "cli_1h": 0.00142,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1290,
+     "cache_read": 11125,
+     "cache_creation": 3300
+    }
+   }
+  },
+  "mr:sc-05": {
+   "api_5m": 0.00111,
+   "cli_1h": 0.00133,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1294,
+     "cache_read": 11126,
+     "cache_creation": 2837
+    }
+   }
+  },
+  "mr:na-02": {
+   "api_5m": 0.00259,
+   "cli_1h": 0.00325,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2523,
+     "cache_read": 22530,
+     "cache_creation": 8832
+    }
+   }
+  },
+  "mr:na-05": {
+   "api_5m": 0.00368,
+   "cli_1h": 0.0046,
+   "calls": {
+    "rewrite": 2,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3564,
+     "cache_read": 35963,
+     "cache_creation": 12280
+    }
+   }
+  },
+  "bn:dl-01": {
+   "api_5m": 0.00241,
+   "cli_1h": 0.00306,
+   "calls": {
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2220,
+     "cache_read": 20715,
+     "cache_creation": 8726
+    }
+   }
+  },
+  "bn:dl-03": {
+   "api_5m": 0.00244,
+   "cli_1h": 0.00312,
+   "calls": {
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2223,
+     "cache_read": 20844,
+     "cache_creation": 8993
+    }
+   }
+  },
+  "bn:dl-04": {
+   "api_5m": 0.00203,
+   "cli_1h": 0.00252,
+   "calls": {
+    "direct": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 2380,
+     "cache_read": 2533,
+     "cache_creation": 6538
+    }
+   }
+  },
+  "bn:dl-09": {
+   "api_5m": 0.00213,
+   "cli_1h": 0.0026,
+   "calls": {
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2209,
+     "cache_read": 23371,
+     "cache_creation": 6308
+    }
+   }
+  },
+  "bn:tp-01": {
+   "api_5m": 0.00488,
+   "cli_1h": 0.00618,
+   "calls": {
+    "rewrite": 2,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 14,
+     "output": 4696,
+     "cache_read": 36340,
+     "cache_creation": 17339
+    }
+   }
+  },
+  "bn:tp-03": {
+   "api_5m": 0.00419,
+   "cli_1h": 0.00524,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 4196,
+     "cache_read": 33992,
+     "cache_creation": 14027
+    }
+   }
+  },
+  "bn:tp-04": {
+   "api_5m": 0.00358,
+   "cli_1h": 0.00457,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3209,
+     "cache_read": 33971,
+     "cache_creation": 13116
+    }
+   }
+  },
+  "bn:tp-08": {
+   "api_5m": 0.00324,
+   "cli_1h": 0.00402,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 3411,
+     "cache_read": 25063,
+     "cache_creation": 10299
+    }
+   }
+  },
+  "bn:tp-10": {
+   "api_5m": 0.00419,
+   "cli_1h": 0.00524,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 4194,
+     "cache_read": 34579,
+     "cache_creation": 13979
+    }
+   }
+  },
+  "bn:tp-13": {
+   "api_5m": 0.00439,
+   "cli_1h": 0.0055,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 4604,
+     "cache_read": 25516,
+     "cache_creation": 14685
+    }
+   }
+  },
+  "bn:ls-01": {
+   "api_5m": 0.00467,
+   "cli_1h": 0.00595,
+   "calls": {
+    "rewrite": 2,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 16,
+     "output": 4163,
+     "cache_read": 46438,
+     "cache_creation": 17000
+    }
+   }
+  },
+  "bn:ls-02": {
+   "api_5m": 0.00442,
+   "cli_1h": 0.00571,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3828,
+     "cache_read": 35557,
+     "cache_creation": 17176
+    }
+   }
+  },
+  "bn:ls-05": {
+   "api_5m": 0.00417,
+   "cli_1h": 0.00528,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3914,
+     "cache_read": 35152,
+     "cache_creation": 14843
+    }
+   }
+  },
+  "bn:ls-07": {
+   "api_5m": 0.00439,
+   "cli_1h": 0.00551,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 4350,
+     "cache_read": 34771,
+     "cache_creation": 14930
+    }
+   }
+  },
+  "bn:ls-12": {
+   "api_5m": 0.00378,
+   "cli_1h": 0.00471,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3760,
+     "cache_read": 34263,
+     "cache_creation": 12432
+    }
+   }
+  },
+  "bn:ls-13": {
+   "api_5m": 0.00555,
+   "cli_1h": 0.00687,
+   "calls": {
+    "agent": 2,
+    "rewrite": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 5955,
+     "cache_read": 35759,
+     "cache_creation": 17682
+    }
+   }
+  },
+  "bn:sc-01": {
+   "api_5m": 0.00331,
+   "cli_1h": 0.00405,
+   "calls": {
+    "rewrite": 1,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 12,
+     "output": 3516,
+     "cache_read": 32639,
+     "cache_creation": 9826
+    }
+   }
+  },
+  "bn:sc-05": {
+   "api_5m": 0.00287,
+   "cli_1h": 0.00338,
+   "calls": {
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3536,
+     "cache_read": 23546,
+     "cache_creation": 6893
+    }
+   }
+  },
+  "bn:na-02": {
+   "api_5m": 0.00463,
+   "cli_1h": 0.00579,
+   "calls": {
+    "rewrite": 2,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 14,
+     "output": 4694,
+     "cache_read": 35951,
+     "cache_creation": 15404
+    }
+   }
+  },
+  "bn:na-05": {
+   "api_5m": 0.00569,
+   "cli_1h": 0.00722,
+   "calls": {
+    "rewrite": 3,
+    "agent": 2
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 16,
+     "output": 5520,
+     "cache_read": 37576,
+     "cache_creation": 20419
+    }
+   }
+  },
+  "gu:dl-01": {
+   "api_5m": 0.00105,
+   "cli_1h": 0.00142,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 681,
+     "cache_read": 8641,
+     "cache_creation": 4964
+    }
+   }
+  },
+  "gu:dl-03": {
+   "api_5m": 0.00116,
+   "cli_1h": 0.00155,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 872,
+     "cache_read": 8642,
+     "cache_creation": 5118
+    }
+   }
+  },
+  "gu:dl-04": {
+   "api_5m": 0.00118,
+   "cli_1h": 0.00148,
+   "calls": {
+    "direct": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 2,
+     "output": 1333,
+     "cache_read": 0,
+     "cache_creation": 4083
+    }
+   }
+  },
+  "gu:dl-09": {
+   "api_5m": 0.00128,
+   "cli_1h": 0.00167,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1103,
+     "cache_read": 8660,
+     "cache_creation": 5148
+    }
+   }
+  },
+  "gu:tp-01": {
+   "api_5m": 0.00223,
+   "cli_1h": 0.00286,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1921,
+     "cache_read": 21213,
+     "cache_creation": 8429
+    }
+   }
+  },
+  "gu:tp-03": {
+   "api_5m": 0.00207,
+   "cli_1h": 0.00262,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1881,
+     "cache_read": 21348,
+     "cache_creation": 7328
+    }
+   }
+  },
+  "gu:tp-04": {
+   "api_5m": 0.00251,
+   "cli_1h": 0.0032,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2264,
+     "cache_read": 22696,
+     "cache_creation": 9220
+    }
+   }
+  },
+  "gu:tp-08": {
+   "api_5m": 0.00199,
+   "cli_1h": 0.00253,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1740,
+     "cache_read": 21545,
+     "cache_creation": 7220
+    }
+   }
+  },
+  "gu:tp-10": {
+   "api_5m": 0.0027,
+   "cli_1h": 0.00341,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2595,
+     "cache_read": 22417,
+     "cache_creation": 9439
+    }
+   }
+  },
+  "gu:tp-13": {
+   "api_5m": 0.00233,
+   "cli_1h": 0.00288,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2616,
+     "cache_read": 12205,
+     "cache_creation": 7226
+    }
+   }
+  },
+  "gu:ls-01": {
+   "api_5m": 0.00188,
+   "cli_1h": 0.00242,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 1558,
+     "cache_read": 21326,
+     "cache_creation": 7121
+    }
+   }
+  },
+  "gu:ls-02": {
+   "api_5m": 0.00323,
+   "cli_1h": 0.00396,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3536,
+     "cache_read": 22918,
+     "cache_creation": 9821
+    }
+   }
+  },
+  "gu:ls-05": {
+   "api_5m": 0.0031,
+   "cli_1h": 0.0039,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 10,
+     "output": 2801,
+     "cache_read": 34588,
+     "cache_creation": 10781
+    }
+   }
+  },
+  "gu:ls-07": {
+   "api_5m": 0.00226,
+   "cli_1h": 0.00278,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2342,
+     "cache_read": 20696,
+     "cache_creation": 7019
+    }
+   }
+  },
+  "gu:ls-12": {
+   "api_5m": 0.00186,
+   "cli_1h": 0.00236,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 1646,
+     "cache_read": 20273,
+     "cache_creation": 6650
+    }
+   }
+  },
+  "gu:ls-13": {
+   "api_5m": 0.00326,
+   "cli_1h": 0.0041,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 3234,
+     "cache_read": 22846,
+     "cache_creation": 11290
+    }
+   }
+  },
+  "gu:sc-01": {
+   "api_5m": 0.00133,
+   "cli_1h": 0.00159,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1550,
+     "cache_read": 11153,
+     "cache_creation": 3523
+    }
+   }
+  },
+  "gu:sc-05": {
+   "api_5m": 0.00124,
+   "cli_1h": 0.00147,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 4,
+     "output": 1506,
+     "cache_read": 11145,
+     "cache_creation": 3016
+    }
+   }
+  },
+  "gu:na-02": {
+   "api_5m": 0.00254,
+   "cli_1h": 0.00321,
+   "calls": {
+    "rewrite": 1,
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 8,
+     "output": 2394,
+     "cache_read": 22204,
+     "cache_creation": 8951
+    }
+   }
+  },
+  "gu:na-05": {
+   "api_5m": 0.00248,
+   "cli_1h": 0.00308,
+   "calls": {
+    "agent": 1
+   },
+   "models": {
+    "claude-haiku-5-5": {
+     "input": 6,
+     "output": 2519,
+     "cache_read": 21753,
+     "cache_creation": 8022
+    }
+   }
+  }
+ }
+}
