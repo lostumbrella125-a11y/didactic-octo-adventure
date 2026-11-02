@@ -1,306 +1,464 @@
-# Deploying the Gita chatbot
+# Deploying the Gita chatbot to your own server
 
-The backend runs as three Docker Compose services:
+This guide takes you from an empty server to a live chatbot at `https://your-domain`, step by step.
+You copy each grey box, paste it into the server's terminal, press Enter, and check that you see
+what the step says you should see.
 
-| service | what | ports |
-|---|---|---|
-| `caddy` | Reverse proxy. HTTPS with automatic certificates, streams SSE unbuffered (`flush_interval -1`), no timeout on long answers, holds requests for up to 30 s while the backend restarts | publishes **80** and **443** (tcp + udp for HTTP/3), nothing else |
-| `backend` | FastAPI app `gita_server.app:app` (uvicorn, port 8000, reachable only from Caddy), non-root user `app` (uid 10001). Verse DB read-only inside the image; embedding model (BAAI/bge-small-en-v1.5) baked into the image | none (`expose` only) |
-| `backup` | Same image. Backs up the users DB once a day with SQLite's online backup API, keeps the newest 7 | none |
+Written for: **Ubuntu 24.04**, **2 vCPU / 4 GB RAM**, at least **20 GB disk**, and a domain you own.
 
-Volumes: `users_data` (users DB `/data/users.sqlite`, data-issue reports), `backups`,
-`caddy_data` (certificates and Caddy's local CA), `caddy_config`.
+**Pasting tips**
 
-Files: `Dockerfile`, `docker-compose.yml`, `.env.example`, `deploy/caddy/` (Caddyfile and the
-`production` / `local` site definitions), `deploy/backup.py`, `deploy/healthcheck.py`,
-`deploy/local-up.sh`, `deploy/backup-now.sh`, `deploy/restore.sh`, `deploy/test/` (verification
-harness).
-
-> **Warning:** `docker compose down -v` deletes the volumes, which means the users DB, its backups
-> and the certificates. Use `docker compose down` (no `-v`) to stop the stack.
+- Paste one grey box at a time and wait until it finishes (you get the prompt `$` back).
+- In most terminals, paste is **right-click** or **Ctrl+Shift+V** (Ctrl+V often doesn't work).
+- Wherever you see `gita.example.com`, type **your own domain** instead.
+- If a box asks a question, type the answer and press Enter.
+- If something prints an error, stop and go to [If something breaks](#if-something-breaks).
 
 ---
 
-## 1. Local mode (one command)
+## Step 1. Gather what you need
 
-Needs Docker with the Compose plugin, and free ports 80 and 443.
+Before you start, have these ready:
+
+1. **The server's IP address** (from your cloud provider's dashboard), e.g. `203.0.113.10`.
+2. **SSH access** to the server: the username (often `ubuntu` or `root`) and a password or key.
+3. **Your domain**, and a login to the website where you manage its DNS (where you bought it, or
+   Cloudflare).
+4. **A new Anthropic API key**, only for this server:
+   - Go to <https://console.anthropic.com> → **API Keys** → **Create Key**, name it
+     `gita-production`, and copy it (starts with `sk-ant-`). You only see it once; keep it in a
+     password manager.
+   - Under **Limits**, set a monthly spend limit you're comfortable with.
+   - Don't reuse a key you used for testing. If this key ever leaks, delete it in the console and
+     follow [Change the API key](#change-the-api-key).
+5. **An email address** you read. The certificate service (Let's Encrypt) sends warnings there.
+
+## Step 2. Point your domain at the server (DNS)
+
+On your DNS provider's website, add this record:
+
+| Type | Name / Host | Value / Points to | TTL |
+|---|---|---|---|
+| `A` | `gita` (for `gita.yourdomain.com`), or `@` to use the bare `yourdomain.com` | your server's IP, e.g. `203.0.113.10` | Auto / 300 |
+
+- If your provider shows an IPv6 address for the server, also add an `AAAA` record with the same
+  name and the IPv6 address. If not, skip it. Don't add an `AAAA` record that points somewhere else.
+- **Cloudflare users:** click the orange cloud so it turns **grey ("DNS only")**. The orange proxy
+  breaks the certificate setup and makes answers arrive all at once instead of word by word.
+
+DNS changes usually work within 5 minutes, sometimes up to an hour. You'll check it in step 7.
+
+## Step 3. Connect to the server
+
+On your own computer, open a terminal (Mac: **Terminal**; Windows: **PowerShell**) and type, with
+your username and IP:
 
 ```bash
-./deploy/local-up.sh
+ssh ubuntu@203.0.113.10
 ```
 
-On the first run it copies `.env.example` to `.env` (local defaults: `DOMAIN=localhost`,
-`CADDY_MODE=local`), generates a random `JWT_SECRET`, builds the image (the first build takes a
-few minutes and downloads about 130 MB for the embedding model) and waits until everything is
-healthy. Without the script: `cp .env.example .env`, set `JWT_SECRET` (`openssl rand -hex 32`),
-then `docker compose up -d --build`.
+Type `yes` if it asks about a fingerprint. You're in when the prompt shows the server's name.
+Every step from here on is typed **on the server**.
 
-Put your `ANTHROPIC_API_KEY` in `.env` for real answers, then `docker compose up -d`. Without it,
-the app works (sign-up, profile, history) but questions end with `service_unavailable`.
+## Step 4. Install Docker
 
-| URL | for |
-|---|---|
-| `https://localhost` | browser, curl. Certificate from Caddy's local CA (see below) |
-| `http://localhost` | redirects to https |
-| `http://10.0.2.2` | **Android emulator** (10.0.2.2 is the emulator's name for your computer). Plain http on port 80 |
-| `http://<your-computer's-LAN-IP>` | a real phone on the same Wi-Fi |
-
-In local mode, Caddy serves plain http on port 80 for any host name other than `DOMAIN`, so the
-emulator and phones work without certificates. The Android debug build needs
-`"api_base_url": "http://10.0.2.2"` (port 80, not 8000: the backend's port is not published) and
-must allow cleartext traffic to that host. Never use `CADDY_MODE=local` on a public server.
-
-Trusting the local certificate (optional, to avoid `curl -k` and browser warnings):
+Docker runs the chatbot and everything around it. Paste this whole box at once:
 
 ```bash
-docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-local-root.crt
-curl --cacert caddy-local-root.crt https://localhost/health
-# Or install it: macOS Keychain Access (trust "Always"), Ubuntu:
-#   sudo cp caddy-local-root.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates
-```
-
-Stop: `docker compose down`. Start again: `docker compose up -d` (or `./deploy/local-up.sh`).
-
----
-
-## 2. Server setup (fresh Ubuntu 24.04 VM)
-
-Minimum: 1 vCPU, 2 GB RAM (the embedding model and the ONNX runtime need about 500 MB), 10 GB disk.
-
-### 2.1 Docker
-
-```bash
-sudo apt-get update && sudo apt-get install -y ca-certificates curl git
+sudo apt-get update && sudo apt-get install -y ca-certificates curl git openssl
 sudo install -m 0755 -d /etc/apt/keyrings
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] \
-https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" \
-  | sudo tee /etc/apt/sources.list.d/docker.list
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list
 sudo apt-get update
 sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-sudo usermod -aG docker "$USER"     # log out and back in, then:
+sudo usermod -aG docker "$USER"
+```
+
+Now **log out and back in** so the change takes effect:
+
+```bash
+exit
+```
+
+Then reconnect with the same `ssh` command as in step 3, and test:
+
+```bash
 docker run --rm hello-world
 ```
 
-Docker starts on boot, and the services have `restart: unless-stopped`, so the stack comes back
-after a reboot.
+✅ You should see `Hello from Docker!`.
 
-### 2.2 Firewall
+## Step 5. Turn on the firewall
 
-Allow only SSH, HTTP and HTTPS:
+This allows only SSH (so you can log in), and web traffic on ports 80 and 443:
 
 ```bash
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
 sudo ufw allow 22/tcp
 sudo ufw allow 80/tcp
-sudo ufw allow 443        # tcp and udp (HTTP/3)
-sudo ufw enable
-sudo ufw status verbose
+sudo ufw allow 443
+sudo ufw --force enable
+sudo ufw status
 ```
 
-Docker writes its own iptables rules for published ports, which bypass ufw. That is why only
-Caddy publishes ports (80, 443) and the backend has none: nothing else is reachable from outside
-whatever ufw says. Don't add `ports:` to the backend. Also open 80/443 in your cloud provider's
-firewall / security group if it has one.
+✅ You should see `Status: active` and the three rules.
 
-### 2.3 DNS
+If your cloud provider has its own firewall ("security group", "firewall rules"), open ports
+**22, 80 and 443** there too.
 
-Create an `A` record (and `AAAA` if the VM has IPv6) for your domain, e.g.
-`gita.example.com → <VM public IP>`. Check before starting: `dig +short gita.example.com`.
-Let's Encrypt validates through port 80 (HTTP-01) or 443 (TLS-ALPN-01), so DNS must point at the
-VM and both ports must be open when Caddy starts.
-
-### 2.4 Code and configuration
+## Step 6. Download the chatbot code
 
 ```bash
-git clone <repo-url> gita && cd gita
+cd ~
+git clone https://github.com/lostumbrella125-a11y/didactic-octo-adventure.git gita
+cd ~/gita
+ls
+```
+
+✅ You should see files including `DEPLOY.md` and `docker-compose.yml`.
+
+If it asks for a username and password, the repository is private: enter your GitHub username,
+and as the password a **personal access token** (GitHub → Settings → Developer settings →
+Personal access tokens → Fine-grained → only this repository, permission *Contents: Read-only*).
+
+## Step 7. Check that DNS is ready
+
+```bash
+curl -4 -s https://ifconfig.me; echo "   <- this server's IP"
+getent ahostsv4 gita.example.com | head -n 1
+```
+
+✅ Both lines should show the **same IP address**. If the second line is empty or shows a
+different address, wait 10 minutes and try again. Don't continue until they match: the
+certificate in step 9 needs it.
+
+## Step 8. Create the settings file (.env)
+
+This box asks you three questions and writes the production settings. It also creates a new
+random secret for login tokens (`JWT_SECRET`) and sets the limit to **30 questions per user per
+day**.
+
+```bash
+cd ~/gita
 cp .env.example .env
 chmod 600 .env
-nano .env
+read -rp "Your domain (e.g. gita.example.com): " MYDOMAIN
+read -rp "Your email (for certificate warnings): " MYEMAIL
+read -rsp "Your NEW Anthropic API key (nothing shows while you paste, that's normal): " MYKEY; echo
+sed -i \
+  -e "s|^ANTHROPIC_API_KEY=.*|ANTHROPIC_API_KEY=$MYKEY|" \
+  -e "s|^JWT_SECRET=.*|JWT_SECRET=$(openssl rand -hex 32)|" \
+  -e "s|^DOMAIN=.*|DOMAIN=$MYDOMAIN|" \
+  -e "s|^CADDY_MODE=.*|CADDY_MODE=production|" \
+  -e "s|^ACME_EMAIL=.*|ACME_EMAIL=$MYEMAIL|" \
+  -e "s|^RATE_LIMIT_PER_DAY=.*|RATE_LIMIT_PER_DAY=30|" \
+  .env
+unset MYKEY
 ```
 
-Set at least:
-
-```ini
-ANTHROPIC_API_KEY=sk-ant-...
-JWT_SECRET=<output of: openssl rand -hex 32>
-DOMAIN=gita.example.com
-CADDY_MODE=production
-ACME_EMAIL=you@yourdomain.org      # real address; Let's Encrypt rejects example.com addresses
-```
-
-Every variable is explained in `.env.example`. Compose refuses to start without `JWT_SECRET` or
-`DOMAIN`; Caddy refuses to start in production mode without `ACME_EMAIL`. `.env` is git-ignored;
-never commit it.
-
-### 2.5 Start
+Check it (this doesn't print your secrets):
 
 ```bash
-docker compose up -d --build --wait
-docker compose ps                         # backend "(healthy)", caddy and backup "Up"
-curl -fsS https://gita.example.com/health
+cd ~/gita
+grep -E '^(DOMAIN|CADDY_MODE|ACME_EMAIL|RATE_LIMIT_PER_DAY)=' .env
+grep -q '^ANTHROPIC_API_KEY=sk-ant-' .env && echo "API key: set" || echo "API key: MISSING"
+grep -qE '^JWT_SECRET=[0-9a-f]{64}$' .env && echo "JWT secret: set" || echo "JWT secret: MISSING"
 ```
 
-The first build takes a few minutes. Caddy gets the certificate within seconds of starting; watch
-it with `docker compose logs -f caddy`.
+✅ You should see your domain, `CADDY_MODE=production`, your email,
+`RATE_LIMIT_PER_DAY=30`, `API key: set` and `JWT secret: set`.
+
+If something is wrong, run the step 8 box again. To edit by hand: `nano .env`, change the line,
+then **Ctrl+O**, **Enter**, **Ctrl+X** to save and exit.
+
+> `.env` holds your secrets. Never share it, paste it into a chat, or commit it to git.
+
+## Step 9. Start the chatbot (and HTTPS)
+
+```bash
+cd ~/gita
+docker compose up -d --build --wait
+```
+
+The first time takes **5–10 minutes** (it downloads and builds everything). It's finished when the
+prompt comes back.
+
+```bash
+docker compose ps
+```
+
+✅ You should see three services: `backend` **(healthy)**, `caddy` **Up**, `backup` **Up**.
+
+**HTTPS is automatic.** The `caddy` service gets a free certificate from Let's Encrypt for your
+domain within a minute of starting, renews it by itself, and sends anyone who types `http://` to
+`https://`. You don't need to do anything. To watch it happen:
+
+```bash
+docker compose logs caddy | grep -iE "certificate obtained|error" | tail -n 5
+```
+
+✅ `certificate obtained successfully` means HTTPS is ready. If you see errors about a
+"challenge", DNS or the firewall isn't right yet: recheck steps 2, 5 and 7, then run
+`docker compose restart caddy`.
+
+## Step 10. Run the post-deploy check
+
+```bash
+cd ~/gita
+./scripts/post-deploy-check.sh
+```
+
+It tests the live site from the outside and prints **PASS** or **FAIL** for each item:
+
+1. The health page answers "ok".
+2. HTTPS works with a valid certificate.
+3. `http://` redirects to `https://`.
+4. Sign-up creates a new (test) account.
+5. Log-in works.
+6. One real question gets a full answer. This uses the API, so it costs a few cents.
+7. The daily limit is 30.
+
+It deletes its test account at the end. It can take up to 2 minutes.
+
+✅ Last line: `ALL PASSED`. You're live: point the app at `https://gita.example.com`.
+
+If anything says FAIL, the line under it says why; see [If something breaks](#if-something-breaks).
+You can run this check any time, for example after an update.
+
+## Step 11. Backups (already running)
+
+You don't need to set anything up. The `backup` service saves a copy of the user database
+**every day at 03:30 UTC**, checks that the copy is good, and keeps the **last 7 days**.
+
+See the backups:
+
+```bash
+cd ~/gita
+./deploy/restore.sh --list
+```
+
+Make an extra backup right now (do this before an update, for example):
+
+```bash
+cd ~/gita
+./deploy/backup-now.sh
+```
+
+**Recommended: keep copies outside Docker too.** The daily backups live on the same disk as the
+database, so if the server dies, they die with it. This adds a nightly copy to the folder
+`~/gita-backups` (kept for 30 days):
+
+```bash
+mkdir -p ~/gita-backups
+(crontab -l 2>/dev/null; echo "45 3 * * * cd $HOME/gita && ./deploy/backup-now.sh $HOME/gita-backups >> $HOME/gita-backups/cron.log 2>&1 && find $HOME/gita-backups -name 'users-*.sqlite' -mtime +30 -delete") | crontab -
+crontab -l
+```
+
+Every week or so, download that folder to your own computer. Run this **on your computer**, not
+the server (with your username and IP):
+
+```bash
+scp -r ubuntu@203.0.113.10:gita-backups ./gita-backups
+```
+
+Many cloud providers also offer automatic disk snapshots for a small fee. Turning those on is
+an easy extra safety net.
+
+## Step 12. Updating later
+
+When there's a new version of the chatbot:
+
+```bash
+cd ~/gita
+./deploy/backup-now.sh
+git pull
+docker compose build backend backup
+docker compose up -d --wait
+docker image prune -f
+./scripts/post-deploy-check.sh
+```
+
+The site keeps working during the build. The switch takes a few seconds; anyone who is getting
+an answer at that exact moment sees an error and can ask again, so update at a quiet time.
+
+If the new version is broken, go back to the previous one:
+
+```bash
+cd ~/gita
+git log --oneline -5
+```
+
+Copy the code at the start of the second line (the version before the update), then, using that
+code:
+
+```bash
+cd ~/gita
+git checkout abc1234
+docker compose build backend backup
+docker compose up -d --wait
+```
+
+(When a fixed version comes out, run `git checkout main` and then the update box again.)
 
 ---
 
-## 3. Operating
+## If something breaks
 
-### Health check
-
-`GET /health` (public, no auth) answers `200 {"status": "ok", ...}` when both databases can be
-read, `503` otherwise. The backend container's health check calls it every 15 s
-(`deploy/healthcheck.py`); Caddy starts only once the backend is healthy.
+Always start with:
 
 ```bash
-curl -fsS https://gita.example.com/health
-docker inspect -f '{{.State.Health.Status}}' $(docker compose ps -q backend)
+cd ~/gita
+docker compose ps
+./scripts/post-deploy-check.sh
 ```
 
-For outside monitoring, point an uptime checker (UptimeRobot, Healthchecks, ...) at
-`https://<DOMAIN>/health`.
-
-### Logs
+### Look at the logs
 
 ```bash
-docker compose logs -f                 # everything
-docker compose logs -f backend         # app log + one JSON line per answer (logger gita.answers)
-docker compose logs --since 1h caddy   # access log (JSON)
-docker compose logs backup             # backup runs
+cd ~/gita
+docker compose logs --tail 100 backend
+docker compose logs --tail 50 caddy
+docker compose logs --tail 20 backup
 ```
 
-Logs are rotated by Docker (10 MB x 5 files per service).
-
-### Update (new version from git)
+To watch live (press **Ctrl+C** to stop watching; the site keeps running):
 
 ```bash
-cd gita
-git pull
-docker compose build backend backup      # build while the old version keeps serving
-docker compose up -d --wait              # recreates only what changed
-docker compose ps && curl -fsS https://gita.example.com/health
-docker image prune -f                    # optional: remove old images
+cd ~/gita
+docker compose logs -f
 ```
 
-Downtime is the few seconds the new backend needs to start. Caddy holds new requests during that
-time (up to 30 s) instead of failing them, so clients normally see a slower response, not an
-error. Answers that are streaming at the moment of the restart are cut (the app shows an error and
-the user can ask again); update at a quiet time. To take a backup first: `./deploy/backup-now.sh`.
+### Restart
 
-Rollback: `git checkout <previous-commit>` and repeat the build and `up` steps. A DB schema change
-by the new version may need a restore (see below) to go back.
-
-### Backups
-
-The `backup` service backs up `/data/users.sqlite` every day at `BACKUP_TIME` (UTC, default
-03:30) into the `backups` volume as `users-YYYYMMDD-HHMMSS.sqlite`, checks each copy with
-`PRAGMA integrity_check`, and keeps the newest `BACKUP_KEEP` (default 7). It uses SQLite's online
-backup API, so the backend keeps running.
+Restart everything:
 
 ```bash
-./deploy/restore.sh --list                # list backups, newest first
-./deploy/backup-now.sh                    # extra backup right now
-./deploy/backup-now.sh ./backups-copy     # ... and copy all backups to ./backups-copy on the host
+cd ~/gita
+docker compose restart
 ```
 
-The backups volume is on the same disk as the DB. For off-site copies, run
-`./deploy/backup-now.sh /some/dir` from cron and sync that folder elsewhere, e.g.:
-
-```cron
-45 3 * * * cd /home/ubuntu/gita && ./deploy/backup-now.sh /home/ubuntu/gita-backups >> /home/ubuntu/gita-backups/cron.log 2>&1
-```
-
-(`backup-now.sh` also rotates the volume's copies; the host folder keeps everything it was given, so
-prune it yourself.)
-
-### Restore
+If a service is missing or stopped in `docker compose ps`, start it again:
 
 ```bash
+cd ~/gita
+docker compose up -d --wait
+```
+
+Rebooting the server (`sudo reboot`) is also safe: the chatbot starts by itself when the server
+comes back.
+
+> **Never run `docker compose down -v`.** The `-v` deletes all user data, the backups and the
+> certificates. To stop the site, use `docker compose down` (without `-v`).
+
+### Restore from a backup
+
+Use this if user data is damaged or lost. **Everything since that backup is lost** (new sign-ups
+and conversations), so only do it when you need to.
+
+```bash
+cd ~/gita
 ./deploy/restore.sh --list
-./deploy/restore.sh latest                          # or a file name from the list
-curl -fsS https://gita.example.com/health
+./deploy/restore.sh latest
+./scripts/post-deploy-check.sh
 ```
 
-`restore.sh` stops the backend, checks the backup, saves the current DB as
-`pre-restore-<time>.sqlite` in the backups volume (a raw `.corrupt` copy if it can't be read),
-replaces the DB, starts the backend and waits until it is healthy. Everything written after the
-backup (new users, conversations) is lost.
+To restore an older backup, use its name from the list instead of `latest`, for example
+`./deploy/restore.sh users-20261101-033000.sqlite`. Before restoring, the script saves the current
+database as `pre-restore-<time>.sqlite`, so you can undo a restore with
+`./deploy/restore.sh pre-restore-<time>.sqlite` (the script prints the exact name).
 
-Restoring on a new server: set up the server as above and start the stack once, then copy the
-backup file into the backups volume and restore it:
+Restoring onto a **new server** (e.g. the old one is gone): do steps 1–10 on the new server,
+copy your backup file to it (on your computer:
+`scp gita-backups/users-20261101-033000.sqlite ubuntu@NEW-IP:`), then on the new server:
 
 ```bash
-docker compose cp ./users-20261101-033000.sqlite backup:/backups/
+cd ~/gita
+docker compose cp ~/users-20261101-033000.sqlite backup:/backups/
 ./deploy/restore.sh users-20261101-033000.sqlite
 ```
 
-Manual restore without the script: `docker compose stop backend`, then
-`docker compose run --rm --no-deps backup python /app/deploy/backup.py --restore <name>`, then
-`docker compose up -d --wait backend`.
+### Common problems
 
-### Changing JWT_SECRET
+| What you see | What to do |
+|---|---|
+| Check 1 (health) fails, or `backend` isn't "healthy" | `docker compose logs --tail 100 backend`, then `docker compose up -d --wait` |
+| Check 2 or 3 (HTTPS) fails | DNS (step 7) or firewall (step 5) isn't right. Fix it, then `docker compose restart caddy` and wait a minute. After many failed tries Let's Encrypt pauses for an hour |
+| Check 6 fails with `service_unavailable` | The API key is missing or wrong: see [Change the API key](#change-the-api-key) |
+| Check 6 fails with `pipeline_failed` or `timeout` | Anthropic may be busy, or your spend limit is reached (check the console). Try again in a few minutes |
+| `JWT_SECRET is not set` or `DOMAIN is not set` | `.env` is missing or incomplete: redo step 8 |
+| `address already in use` on port 80 or 443 | Another web server is running: `sudo systemctl disable --now nginx apache2` |
+| Everyone got logged out | `JWT_SECRET` was changed. Nobody loses data; they just log in again |
+| Answers arrive all at once instead of word by word | Cloudflare's orange cloud is on: switch it to grey (step 2) |
+| Disk full | `docker system prune -f` (removes only unused images) |
 
-Tokens are signed with `JWT_SECRET` and last `JWT_TTL_DAYS` (30). Changing the secret
-invalidates every issued token: all users are logged out and must log in again (the app gets
-`401` and returns to the login screen). No data is lost. Do it if the secret may have leaked:
+### Change the API key
 
 ```bash
+cd ~/gita
+read -rsp "New Anthropic API key: " MYKEY; echo
+sed -i "s|^ANTHROPIC_API_KEY=.*|ANTHROPIC_API_KEY=$MYKEY|" .env; unset MYKEY
+docker compose up -d --wait backend
+```
+
+Nobody gets logged out. Delete the old key in the Anthropic console.
+
+### Other settings
+
+To change the daily question limit or any other setting, edit `.env` (`nano .env`), then:
+
+```bash
+cd ~/gita
+docker compose up -d --wait
+```
+
+If the login secret (`JWT_SECRET`) may have leaked, make a new one. This logs everyone out:
+
+```bash
+cd ~/gita
 sed -i "s/^JWT_SECRET=.*/JWT_SECRET=$(openssl rand -hex 32)/" .env
 docker compose up -d --wait backend
 ```
 
-Rotating `ANTHROPIC_API_KEY` works the same way and logs nobody out.
-
-### Certificates
-
-Caddy renews certificates automatically, about 30 days before they expire. They live in the
-`caddy_data` volume; keep it (deleting it means new certificates, and Let's Encrypt limits how
-many you can get per week). Changing `DOMAIN` only needs `docker compose up -d caddy` once DNS for
-the new name points at the server.
-
 ---
 
-## 4. Verifying the deployment
+## Reference (for technical helpers)
 
-`deploy/test/verify.sh` runs the full check on a machine with Docker and free ports 80/443, in its
-own compose project (`gita-verify`, its own env file; it doesn't touch `.env`) and removes its
-containers and volumes at the end:
+**Services** (`docker-compose.yml`):
 
-```bash
-deploy/test/verify.sh            # with the stub server in deploy/test/stub_server
-deploy/test/verify.sh --real     # with the real server/ (add ANTHROPIC_API_KEY for a full answer)
-```
+| service | what | ports |
+|---|---|---|
+| `caddy` | Reverse proxy (`deploy/caddy/`). Automatic HTTPS, http→https redirect, SSE unbuffered (`flush_interval -1`), no response timeout, holds requests up to 30 s while the backend restarts | 80, 443 (tcp + udp) |
+| `backend` | FastAPI `gita_server.app:app` on 8000, non-root uid 10001. Verse DB and embedding model baked into the image | none (`expose` only) |
+| `backup` | Same image; `deploy/backup.py --loop`: SQLite online backup at `BACKUP_TIME` UTC, `PRAGMA integrity_check`, keeps `BACKUP_KEEP` | none |
 
-It checks: compose config valid and fails without `JWT_SECRET`; build; backend healthy;
-non-root uid; only Caddy publishes ports, only 80/443; verse DB read-only; embedding model works
-offline; `/health` through Caddy over https (verified against Caddy's local CA) and plain http
-(emulator case); SSE through Caddy arrives event by event, not buffered; no failed requests while
-the backend is recreated; a marker row survives 9 backup runs (7 kept), a corrupted DB and
-`restore.sh latest`; in `--real` mode also signup before the backup and login after the restore.
+Volumes: `users_data` (`/data/users.sqlite`, data-issue reports), `backups`, `caddy_data`
+(certificates; keep it, Let's Encrypt rate-limits new certificates), `caddy_config`. All settings
+are documented in `.env.example`. Logs are JSON, rotated by Docker (10 MB × 5 per service);
+`backend` logs one `gita.answers` line per answer.
 
-Behind a TLS-intercepting proxy (`HTTPS_PROXY` set and `BUILD_CA_FILE` pointing at its CA
-bundle), it adds `deploy/test/compose.build-proxy.yml` so the build can reach PyPI and Hugging
-Face.
+Docker's iptables rules bypass ufw for published ports, which is why only Caddy publishes any.
+Don't add `ports:` to `backend`.
 
----
+**Health:** `GET /health` → `200 {"status":"ok",...}` when both DBs are readable, `503` with the
+failing DB under `checks` otherwise. Used by the container health check
+(`deploy/healthcheck.py`); point an outside uptime monitor at `https://<DOMAIN>/health`.
 
-## 5. Troubleshooting
+**Post-deploy check:** `scripts/post-deploy-check.sh [domain]` (default: `DOMAIN` from `.env`;
+expected limit: `RATE_LIMIT_PER_DAY` from `.env`, else 30). Needs `curl` and `python3`. Exit 0 if
+everything passed. `BASE_URL=http://127.0.0.1:8000 scripts/post-deploy-check.sh` runs it against a
+dev server and skips the HTTPS checks.
 
-| Symptom | Check / fix |
-|---|---|
-| `required variable JWT_SECRET is missing a value` | Set `JWT_SECRET` in `.env` (≥ 32 chars). Same for `DOMAIN` |
-| Backend stays `unhealthy` / restarts | `docker compose logs backend`. Run the check by hand: `docker compose exec backend python /app/deploy/healthcheck.py`. A `503` from `/health` names the failing DB in `checks` |
-| `users_db: error` | Volume permissions or a corrupt DB. `docker compose exec backend ls -l /data`; restore a backup |
-| Caddy keeps restarting, log says `wrong argument count ... 'tls'` | `ACME_EMAIL` is empty while `CADDY_MODE=production` |
-| No certificate / `challenge failed` / `NXDOMAIN` in Caddy log | DNS doesn't point at the server yet, or ports 80/443 closed in ufw or the cloud firewall. Fix it, then `docker compose restart caddy`. Too many attempts hit Let's Encrypt's rate limit; wait an hour |
-| `502` from Caddy | Backend down for more than 30 s: `docker compose ps`, `docker compose logs backend` |
-| Answers arrive all at once in the app | Something between the app and Caddy buffers (a CDN or another proxy). Caddy itself flushes every event; check with `python3 deploy/test/sse_check.py https://<DOMAIN>/v1/ask --token <jwt>` |
-| Answers cut off after a while | Another proxy/load balancer in front with a short timeout; Caddy has none for responses |
-| Every question ends with `service_unavailable` | `ANTHROPIC_API_KEY` missing or invalid: set it, `docker compose up -d backend` |
-| `bind: address already in use` on 80/443 | Another web server (nginx, apache) is running: `sudo ss -ltnp 'sport = :80'`, stop or remove it |
-| Android emulator can't connect | Use `http://10.0.2.2` (port 80) in local mode, and allow cleartext for it in the debug build |
-| Disk full | `docker system df`; `docker image prune -f`; logs are capped per service |
-| Everybody logged out | `JWT_SECRET` changed (see above) |
+**Local mode** (developer laptop): `./deploy/local-up.sh` creates `.env` with `DOMAIN=localhost`,
+`CADDY_MODE=local` and a random `JWT_SECRET`, builds and starts the stack. Serves
+`https://localhost` with Caddy's local CA (trust it with
+`docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt ./caddy-local-root.crt`) and
+plain http on port 80 for other host names, e.g. `http://10.0.2.2` for the Android emulator. Never
+use `CADDY_MODE=local` on a public server.
+
+**Manual restore:** `docker compose stop backend`;
+`docker compose run --rm --no-deps backup python /app/deploy/backup.py --restore <name>`;
+`docker compose up -d --wait backend`.
+
+**Full deployment test:** `deploy/test/verify.sh` (stub server) or `deploy/test/verify.sh --real`
+runs in its own compose project (`gita-verify`) and checks the build, health, non-root, port
+exposure, SSE through Caddy, zero failed requests during a backend recreate, backup rotation and
+restore. Behind a TLS-intercepting proxy, set `BUILD_CA_FILE` to its CA bundle.
