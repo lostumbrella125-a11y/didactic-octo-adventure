@@ -28,6 +28,8 @@ def test_config_from_env():
     assert cfg.db_path.endswith("data/gita.sqlite")
     d = PipelineConfig.from_env({})
     assert (d.backend, d.model, d.timeout_s, d.rewrite) == ("api", "claude-opus-5-5", 120.0, None)
+    assert d.direct_model == ""
+    assert PipelineConfig.from_env({"GITA_DIRECT_MODEL": "claude-haiku-5-5"}).direct_model == "claude-haiku-5-5"
 
 
 def test_create_pipeline_backends(monkeypatch):

@@ -91,6 +91,17 @@ def test_cli_direct_lookup_has_no_tools(tmp_path):
     assert d.metrics["direct_lookup"] and d.cited == ["2.47"] and d.metrics["cost_usd"] == 0.004
 
 
+def test_cli_direct_model_only_for_direct_lookup(tmp_path):
+    claude, log = fake_claude(tmp_path)
+    pipe = cli_pipeline(claude, direct_model="claude-haiku-5-5")
+    d = done(ask(pipe, "BG 2.47"))
+    ask(pipe, "What does Krishna say about anger?")
+    direct, agent = calls(log)
+    assert direct["argv"][direct["argv"].index("--model") + 1] == "claude-haiku-5-5"
+    assert agent["argv"][agent["argv"].index("--model") + 1] == "claude-opus-5-5"
+    assert d.metrics["model"] == "claude-haiku-5-5"
+
+
 def test_cli_retry_after_validator_rejection(tmp_path):
     bad = good_answer(interp="karmany evadhikaras te ma phalesu kadacana")
     claude, log = fake_claude(tmp_path, answer=bad)

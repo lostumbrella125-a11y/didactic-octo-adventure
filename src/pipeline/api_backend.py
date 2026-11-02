@@ -47,8 +47,9 @@ class ApiBackend:
     def __init__(self, model: str, search: GitaSearch, client: Any = None,
                  client_factory: Callable[[], Any] | None = None, effort: str = "medium",
                  direct_effort: str = "low", max_tokens: int = 16000, rewrite: bool | None = None,
-                 fallbacks: bool = True, rewriter: Any = None):
+                 fallbacks: bool = True, rewriter: Any = None, direct_model: str = ""):
         self.model = model
+        self.direct_model = direct_model or model  # the direct-lookup call
         self.search = search
         self._client = client
         self._client_factory = client_factory
@@ -127,8 +128,9 @@ class ApiSession:
     def _request(self, *, tools: bool, final: bool = False) -> Any:
         remaining = self._check()
         b = self.b
+        model = b.direct_model if self.direct_mode else b.model
         kwargs: dict[str, Any] = {
-            "model": b.model,
+            "model": model,
             "max_tokens": b.max_tokens,
             "system": [
                 {"type": "text", "text": CORE_PROMPT, "cache_control": {"type": "ephemeral"}},
@@ -156,7 +158,7 @@ class ApiSession:
                     writing = True
                     self._emit("writing")
             msg = stream.get_final_message()
-        served = _attr(msg, "model") or b.model
+        served = _attr(msg, "model") or model
         self.ctx.usage.add_api(served, _attr(msg, "usage"))
         if served != b.model:
             self.ctx.model = served

@@ -7,7 +7,8 @@
 - The MCP server runs with GITA_LEAN_RESULTS=1 (lean tool results), GITA_DB (the configured
   database) and GITA_REWRITE_CONTEXT (recent messages, for query rewriting).
 - Progress: stream-json lines are parsed as they arrive and turned into Status events.
-- Direct lookup: one `claude -p` call with no tools.
+- Direct lookup: one `claude -p` call with no tools, on `direct_model` (GITA_DIRECT_MODEL; default:
+  the agent model).
 """
 
 from __future__ import annotations
@@ -52,8 +53,10 @@ class CliBackend:
         """Cheap configuration check: the Claude Code CLI binary can be found."""
         return shutil.which(self.claude_bin) is not None
 
-    def __init__(self, model: str, db_path: str, claude_bin: str = "claude", rewrite: bool | None = None):
+    def __init__(self, model: str, db_path: str, claude_bin: str = "claude", rewrite: bool | None = None,
+                 direct_model: str = ""):
         self.model = model
+        self.direct_model = direct_model or model
         self.db_path = db_path
         self.claude_bin = claude_bin
         self.rewrite = rewrite
@@ -154,7 +157,7 @@ class CliSession:
         """One model call with no tools."""
         timeout = self._remaining()
         self._emit("writing")
-        cmd = [self.b.claude_bin, "-p", prompt, "--model", self.b.model, "--system-prompt", self.system,
+        cmd = [self.b.claude_bin, "-p", prompt, "--model", self.b.direct_model, "--system-prompt", self.system,
                "--tools", "", "--setting-sources", "", "--strict-mcp-config", "--max-turns", "1",
                "--output-format", "json", "--no-session-persistence"]
         with tempfile.TemporaryDirectory(prefix="gita-direct-") as tmp:
@@ -170,8 +173,10 @@ class CliSession:
         except ValueError as e:
             raise AgentFailure("pipeline_failed",
                                f"CLI returned no JSON (exit {p.returncode}): {p.stderr[-1000:]}") from e
-        self.ctx.usage.add(self.b.model, _tokens(out.get("usage") or {}),
+        self.ctx.usage.add(self.b.direct_model, _tokens(out.get("usage") or {}),
                            cost_usd=float(out.get("total_cost_usd") or 0.0))
+        if self.b.direct_model != self.b.model:
+            self.ctx.model = self.b.direct_model
         text = out.get("result")
         if out.get("is_error") or not isinstance(text, str) or not text.strip():
             raise AgentFailure("pipeline_failed", f"CLI direct call failed: {out.get('subtype')}: {str(text)[:500]}")
