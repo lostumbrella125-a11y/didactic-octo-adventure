@@ -94,9 +94,13 @@ class SimUser:
         msg = (out.get("message") or "").strip()
         end = bool(out.get("end")) and n > lo
         if not end and not msg:  # ended too early or empty: ask once more, insisting on a message
-            out, u2 = claude_json(prompt + "\nYou must write a non-empty message now.", self.system, SCHEMA,
-                                  self.model, self.effort)
+            out, u2 = claude_json(
+                prompt + "\nThe conversation must continue. You must write a non-empty message now: react to the "
+                "bot's last reply, or bring up something from your situation or tendencies you haven't raised yet, "
+                "or ask a natural follow-up.", self.system, SCHEMA, self.model, self.effort)
             from common import add_usage
             usage = add_usage(usage, u2)
             msg, end = (out.get("message") or "").strip(), False
-        return {"end": end or not msg, "message": msg, "goal_progress": out.get("goal_progress")}, usage
+        early = not msg and n <= lo
+        return {"end": end or not msg, "message": msg, "goal_progress": out.get("goal_progress"),
+                "early": early}, usage

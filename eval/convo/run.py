@@ -135,7 +135,7 @@ def run_conversation(api: Api, scenario: dict, key: dict, rep: int, sim_model: s
             break
         sim_usage = add_usage(sim_usage, u)
         if decision["end"]:
-            stop_reason = "simuser_ended"
+            stop_reason = "simuser_ended_early" if decision.get("early") else "simuser_ended"
             break
         msg = decision["message"]
         t_start = time.time()
