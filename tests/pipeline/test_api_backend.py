@@ -182,6 +182,23 @@ def test_direct_lookup_is_one_call_without_tools(q, store):
     check_contract(ev)
 
 
+def test_direct_model_is_used_only_for_direct_lookup():
+    from gita_search import GitaSearch
+    from pipeline.api_backend import ApiBackend
+    from pipeline.config import PipelineConfig
+    from pipeline.core import GitaPipeline
+    from render import default_store
+    ans = good_answer(verses=("2.47",), meaning="Act, but don't make the reward your motive.")
+    client = FakeAnthropic([text_msg(ans, model="claude-haiku-5-5"), text_msg(GOOD)])
+    backend = ApiBackend("claude-opus-5-5", GitaSearch(rewrite=False), client=client, rewrite=False,
+                         direct_model="claude-haiku-5-5")
+    pipe = GitaPipeline(PipelineConfig(backend="api", timeout_s=30), backend, default_store())
+    d = done(ask(pipe, "BG 2.47"))
+    ask(pipe, "What does Krishna say about anger?")
+    assert [c["model"] for c in client.calls] == ["claude-haiku-5-5", "claude-opus-5-5"]
+    assert d.metrics["model"] == "claude-haiku-5-5"
+
+
 def test_direct_lookup_range_and_missing_placeholder_added():
     # the model forgot the placeholder: the pipeline still shows the requested verses
     client = FakeAnthropic([text_msg("Krishna explains a chain.\n\n**Relevant verses:**\n\n"

@@ -14,7 +14,9 @@ for ev in pipe.stream(AnswerRequest("How do I deal with anger?", Profile(languag
 |---|---|---|
 | `GITA_AGENT_BACKEND` | `api` | `api` (Anthropic SDK, production), `cli` (Claude Code CLI + MCP, local dev/eval), `fake` (FakePipeline) |
 | `ANTHROPIC_API_KEY` | | api backend; missing -> `service_unavailable` on the first request (create_pipeline never fails for it) |
-| `GITA_AGENT_MODEL` | `claude-opus-5-5` | agent, direct lookup and query-rewrite model |
+| `GITA_AGENT_MODEL` | `claude-opus-5-5` | agent and direct-lookup model; also the query-rewrite model for `api` |
+| `GITA_DIRECT_MODEL` | (= `GITA_AGENT_MODEL`) | direct-lookup model only |
+| `GITA_REWRITE_MODEL` | `claude-opus-5-5` | query-rewrite model for `cli` (read by the MCP server; the `api` backend uses `GITA_AGENT_MODEL`) |
 | `GITA_DB_PATH` (or `GITA_DB`) | `data/gita.sqlite` | verse database |
 | `PIPELINE_TIMEOUT_S` | `120` | per answer; the cli backend needs more (live tests use 600) |
 | `HISTORY_TURNS` | `10` | prior turns used |

@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Pass-through wrapper around the real `claude` CLI (eval only). Streams stdout unchanged and
+appends one JSON line per call to $GITA_CALL_LOG: kind, --model, the prompt, the agent's usage-log
+path (shared by an agent call and the query rewrites its MCP server makes) and the CLI's result
+(usage, modelUsage, cost). Product code is not touched: the server points GITA_CLAUDE_BIN and PATH here."""
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+
+REAL = os.environ["GITA_REAL_CLAUDE"]
+args = sys.argv[1:]
+p = subprocess.Popen([REAL, *args], stdout=subprocess.PIPE, text=True, env=os.environ)
+for s in (signal.SIGTERM, signal.SIGINT):
+    signal.signal(s, lambda *_: (p.kill(), sys.exit(1)))
+t0 = time.time()
+out = []
+assert p.stdout is not None
+for line in p.stdout:
+    sys.stdout.write(line)
+    sys.stdout.flush()
+    out.append(line)
+p.wait()
+
+def arg(name):
+    return args[args.index(name) + 1] if name in args else None
+
+result = None
+for line in reversed("".join(out).splitlines()):
+    try:
+        d = json.loads(line)
+    except ValueError:
+        continue
+    if isinstance(d, dict) and d.get("type") == "result" or "modelUsage" in d:
+        result = d
+        break
+if "--json-schema" in args:
+    kind = "rewrite"
+elif "--mcp-config" in args:
+    kind = "agent_final" if "--resume" in args else "agent"
+else:
+    kind = "direct"
+rec = {"t": t0, "seconds": round(time.time() - t0, 2), "kind": kind, "model": arg("--model"),
+       "effort": arg("--effort"), "prompt": arg("-p"), "usage_log": os.environ.get("GITA_USAGE_LOG"),
+       "exit": p.returncode,
+       "result": {k: (result or {}).get(k) for k in ("subtype", "is_error", "usage", "modelUsage",
+                                                     "total_cost_usd", "num_turns")}}
+log = os.environ.get("GITA_CALL_LOG")
+if log:
+    with open(log, "a") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+sys.exit(p.returncode)
