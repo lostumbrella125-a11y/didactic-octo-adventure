@@ -75,8 +75,9 @@ answer with no model at all.
 
 1. Start a backend: the local stack above, uvicorn on port 8000, or the mock server
    `python3 android/mock-server/mock_server.py --host 0.0.0.0 --port 8000`.
-2. Set `debug_api_base_url` in `android/app/src/main/assets/config.json` (the only place the
-   backend URL lives): `http://10.0.2.2:8000` for uvicorn/mock on the emulator (default),
+2. Set `debug_api_base_url` in `android/app/src/main/assets/config.json` (or, for a deployed
+   server, the `gitaServerUrl` build setting: `./gradlew assembleDebug -PgitaServerUrl=https://your.domain`,
+   see `android/README.md`; a phone checklist is in `docs/PHONE_TEST.md`): `http://10.0.2.2:8000` for uvicorn/mock on the emulator (default),
    `http://10.0.2.2` for the Docker stack, `http://localhost:8000` on a USB phone after
    `adb reverse tcp:8000 tcp:8000`, or your computer's LAN IP on Wi-Fi.
 3. Build and install:

@@ -455,6 +455,8 @@ for ev in pipe.stream(AnswerRequest(question=..., profile=Profile(language="ta",
   Release builds use `api_base_url` (HTTPS only); debug builds use `debug_api_base_url`, which may point at the emulator's host:
   `http://10.0.2.2` (port 80) for the local Docker stack (the backend port is not published), or
   `http://10.0.2.2:8000` for uvicorn run directly. Cleartext is allowed only in debug builds.
+- Build-time override: the Gradle setting `gitaServerUrl` (`-P`, `android/local.properties` or env
+  `GITA_SERVER_URL`), when set, replaces both URLs for that build; unset, `config.json` decides.
 - The app sends `Accept: text/event-stream` on `/v1/ask` and `Accept-Language: <profile language>`
   (informational only).
 - Error handling per section 3.1 / 5 codes, plus client-side: no internet, timeout, mic

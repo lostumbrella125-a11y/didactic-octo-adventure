@@ -8,7 +8,8 @@ always shown exactly as the server sends it: the app never generates or translat
 - 9 languages (en, hi, ta, te, kn, ml, mr, bn, gu): UI strings in `app/src/main/res/values*/`,
   bundled Noto fonts for every script (`app/src/main/res/font/`, SIL OFL 1.1, license in
   `app/src/main/assets/licenses/NOTO_FONTS_OFL.txt`).
-- Backend URL in **one** file: `app/src/main/assets/config.json`.
+- Backend URL: defaults in `app/src/main/assets/config.json`, or one build setting
+  (`gitaServerUrl`, see [Backend URL](#backend-url)) that overrides it without editing code.
 
 ## Layout
 
@@ -85,6 +86,23 @@ android/
 Release builds use `api_base_url` (HTTPS only; cleartext is blocked). Debug builds use
 `debug_api_base_url` when set, and allow plain `http://` (debug-only network security config).
 Set `api_base_url` to the real server before building a release.
+
+### Pointing a build at your server: `gitaServerUrl`
+
+To build an APK that talks to your deployed domain without touching code or `config.json`, set
+the single build setting `gitaServerUrl` in any one of these places (first one found wins):
+
+```sh
+./gradlew assembleDebug -PgitaServerUrl=https://your.domain   # command line
+echo 'gitaServerUrl=https://your.domain' >> local.properties  # android/local.properties, gitignored
+GITA_SERVER_URL=https://your.domain ./gradlew assembleDebug    # environment (CI)
+```
+
+When set, it replaces both `api_base_url` and `debug_api_base_url` (it is compiled into
+`BuildConfig.SERVER_URL`) and the build logs `gitaServerUrl: the app will talk to …`. A value that
+isn't an `http(s)://host[/path]` URL fails the build, and a release build refuses a plain
+`http://` one. Unset, the app behaves exactly as before. Phone test checklist:
+[`docs/PHONE_TEST.md`](../docs/PHONE_TEST.md).
 
 ## Run on an emulator or phone
 

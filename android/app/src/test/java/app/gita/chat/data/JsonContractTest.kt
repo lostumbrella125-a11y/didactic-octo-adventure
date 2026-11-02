@@ -118,6 +118,10 @@ class JsonContractTest {
         val c = app.gita.chat.AppConfig.parse("""{"api_base_url":"https://a.example","debug_api_base_url":"http://10.0.2.2:8000","x":1}""")
         assertEquals("http://10.0.2.2:8000", c.baseUrl(debug = true))
         assertEquals("https://a.example", c.baseUrl(debug = false))
+        // gitaServerUrl build setting: wins in both build types when set, ignored when blank.
+        assertEquals("https://my.domain", c.baseUrl(debug = true, override = "https://my.domain"))
+        assertEquals("https://my.domain", c.baseUrl(debug = false, override = "https://my.domain"))
+        assertEquals("http://10.0.2.2:8000", c.baseUrl(debug = true, override = ""))
         val shipped = app.gita.chat.AppConfig.parse(java.io.File("src/main/assets/config.json").readText())
         assertTrue(shipped.apiBaseUrl.startsWith("https://"))
     }
