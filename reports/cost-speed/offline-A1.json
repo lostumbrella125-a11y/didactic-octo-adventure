@@ -1,0 +1,443 @@
+{
+ "tool_results": {
+  "total_chars": 330224,
+  "per_tool_chars": {
+   "get_range": 286886,
+   "report_data_issue": 56,
+   "hybrid_search": 39809,
+   "semantic_search": 1826,
+   "keyword_search": 1647
+  },
+  "per_tool_calls": {
+   "get_range": 119,
+   "report_data_issue": 1,
+   "hybrid_search": 17,
+   "semantic_search": 1,
+   "keyword_search": 2
+  },
+  "field_chars": {
+   "translation": 153232,
+   "context": 110151,
+   "speaker": 19516,
+   "addressee": 17998,
+   "chapter": 12061,
+   "id": 11856,
+   "rank": 1204,
+   "speaker_secondary": 29,
+   "field": 22,
+   "verse_id": 19,
+   "logged": 14
+  },
+  "repeat_verse_chars": 23766,
+  "repeat_context_chars": 66633
+ },
+ "rewrite_off": {
+  "searches": [
+   {
+    "qid": "tp-01",
+    "query": "anger wrath",
+    "on": [
+     "3.37",
+     "16.23",
+     "16.21",
+     "3.43",
+     "16.18",
+     "3.39",
+     "3.41",
+     "7.11",
+     "16.16",
+     "3.40",
+     "16.24",
+     "16.22"
+    ],
+    "off": [
+     "3.37",
+     "16.21",
+     "16.18",
+     "3.41",
+     "3.43",
+     "3.38",
+     "3.40",
+     "16.24",
+     "3.39",
+     "16.22",
+     "16.23",
+     "3.42"
+    ]
+   },
+   {
+    "qid": "tp-02",
+    "query": "desire wrath enemy gate of hell",
+    "on": [
+     "3.39",
+     "3.37",
+     "3.43",
+     "16.21",
+     "3.41",
+     "3.40"
+    ],
+    "off": [
+     "3.37",
+     "16.21",
+     "3.43",
+     "16.23",
+     "3.39",
+     "3.41"
+    ]
+   },
+   {
+    "qid": "ls-01",
+    "query": "equal-minded in success and failure, free from anxiety, fear",
+    "on": [
+     "2.47",
+     "5.12",
+     "2.40",
+     "4.22",
+     "4.12",
+     "2.56",
+     "14.16",
+     "2.43"
+    ],
+    "off": [
+     "2.56",
+     "2.40",
+     "4.12",
+     "4.22",
+     "5.3",
+     "2.64",
+     "3.31",
+     "6.18"
+    ]
+   },
+   {
+    "qid": "ls-02",
+    "query": "grief sorrow for the dead, the Self is eternal",
+    "on": [
+     "2.27",
+     "2.11",
+     "2.30",
+     "14.20",
+     "2.18",
+     "2.25",
+     "2.26",
+     "2.20"
+    ],
+    "off": [
+     "2.27",
+     "2.11",
+     "14.20",
+     "5.26",
+     "2.18",
+     "2.72",
+     "2.20",
+     "5.19"
+    ]
+   },
+   {
+    "qid": "ls-04",
+    "query": "speech causing no annoyance, truthful, pleasant and beneficial",
+    "on": [
+     "2.40",
+     "15.5",
+     "12.13",
+     "7.11",
+     "2.62"
+    ],
+    "off": [
+     "17.15",
+     "5.20",
+     "2.40",
+     "10.36",
+     "12.13"
+    ]
+   },
+   {
+    "qid": "ls-04",
+    "query": "harmlessness, truth, compassion, gentleness, freedom from wrath",
+    "on": [
+     "16.2",
+     "10.5",
+     "13.7",
+     "10.4",
+     "15.5"
+    ],
+    "off": [
+     "16.2",
+     "13.7",
+     "10.5",
+     "10.4",
+     "3.4"
+    ]
+   },
+   {
+    "qid": "ls-05",
+    "query": "equal in honour and dishonour, praise and blame, free from wrath",
+    "on": [
+     "3.37",
+     "14.25",
+     "14.24",
+     "2.34",
+     "2.38",
+     "2.33",
+     "16.21",
+     "12.10",
+     "3.31",
+     "16.23"
+    ],
+    "off": [
+     "2.34",
+     "2.38",
+     "2.33",
+     "14.25",
+     "12.10",
+     "3.37",
+     "3.31",
+     "6.7",
+     "14.24",
+     "5.3"
+    ]
+   },
+   {
+    "qid": "ls-09",
+    "query": "free from envy, content with whatever comes",
+    "on": [
+     "4.22",
+     "3.31",
+     "2.62",
+     "2.57",
+     "3.27"
+    ],
+    "off": [
+     "4.22",
+     "2.57",
+     "2.64",
+     "2.71",
+     "3.17"
+    ]
+   },
+   {
+    "qid": "ls-10",
+    "query": "humility, absence of pride, unpretentiousness",
+    "on": [
+     "3.27",
+     "3.29",
+     "13.7",
+     "16.2",
+     "14.25",
+     "10.5",
+     "5.18",
+     "16.3",
+     "2.47",
+     "16.4"
+    ],
+    "off": [
+     "13.7",
+     "16.2",
+     "13.9",
+     "13.8",
+     "14.23",
+     "16.3",
+     "14.25",
+     "3.27",
+     "5.18",
+     "10.5"
+    ]
+   },
+   {
+    "qid": "ls-10",
+    "query": "egoism, I am the doer, arrogance, conceit",
+    "on": [
+     "3.27",
+     "3.29",
+     "16.18",
+     "18.59",
+     "18.58",
+     "4.22",
+     "16.10",
+     "4.20",
+     "13.7",
+     "14.25"
+    ],
+    "off": [
+     "3.27",
+     "16.18",
+     "7.4",
+     "16.10",
+     "18.59",
+     "10.36",
+     "15.18",
+     "18.58",
+     "7.11",
+     "16.14"
+    ]
+   },
+   {
+    "qid": "ls-14",
+    "query": "giving gifts for honour and praise, ostentation, desire for fame",
+    "on": [
+     "18.5",
+     "17.20",
+     "3.12",
+     "12.19",
+     "3.19",
+     "17.18",
+     "6.7",
+     "3.35",
+     "18.47",
+     "2.34"
+    ],
+    "off": [
+     "12.19",
+     "12.18",
+     "17.18",
+     "12.20",
+     "7.11",
+     "6.7",
+     "18.5",
+     "10.5",
+     "2.43",
+     "12.14"
+    ]
+   },
+   {
+    "qid": "na-01",
+    "query": "equal in gain and loss, success and failure, attachment to fruit of action",
+    "on": [
+     "4.22",
+     "4.12",
+     "2.48",
+     "2.47",
+     "5.12",
+     "2.64"
+    ],
+    "off": [
+     "4.12",
+     "5.12",
+     "2.47",
+     "2.48",
+     "4.22",
+     "2.38"
+    ]
+   },
+   {
+    "qid": "na-01",
+    "query": "hoards of wealth by unjust means, desire, anxiety",
+    "on": [
+     "16.13",
+     "7.11",
+     "16.12",
+     "3.39",
+     "18.10",
+     "3.43"
+    ],
+    "off": [
+     "16.12",
+     "16.13",
+     "7.11",
+     "3.39",
+     "16.16",
+     "16.17"
+    ]
+   },
+   {
+    "qid": "na-02",
+    "query": "rejoicing in the welfare of all beings",
+    "on": [
+     "5.25",
+     "5.29",
+     "17.11",
+     "6.31",
+     "3.11"
+    ],
+    "off": [
+     "5.25",
+     "5.29",
+     "12.4",
+     "3.20",
+     "3.21"
+    ]
+   },
+   {
+    "qid": "na-05",
+    "query": "offer a leaf, a flower, a fruit, water with devotion",
+    "on": [
+     "9.34",
+     "9.27",
+     "9.28",
+     "9.26"
+    ],
+    "off": [
+     "9.26",
+     "9.29",
+     "9.31",
+     "9.34"
+    ]
+   },
+   {
+    "qid": "na-05",
+    "query": "foods dear to the pure, rajasic, tamasic food stale putrid",
+    "on": [
+     "17.9",
+     "17.10",
+     "17.7",
+     "17.8",
+     "12.16",
+     "15.14"
+    ],
+    "off": [
+     "17.10",
+     "17.8",
+     "17.9",
+     "17.7",
+     "3.13",
+     "17.17"
+    ]
+   },
+   {
+    "qid": "na-05",
+    "query": "harmlessness, not eating too much, moderate in food",
+    "on": [
+     "17.10",
+     "17.7",
+     "17.8",
+     "17.9",
+     "6.16",
+     "15.14"
+    ],
+    "off": [
+     "6.16",
+     "17.10",
+     "17.7",
+     "17.8",
+     "6.17",
+     "17.9"
+    ]
+   }
+  ],
+  "mean_overlap_top_k": 0.629,
+  "cited_from_search_kept": 35,
+  "cited_from_search_lost": 7,
+  "must_have_from_search_kept": 8,
+  "must_have_from_search_lost": 4,
+  "questions_losing_a_must_have_from_all_searches": {
+   "ls-01": [
+    "2.47"
+   ],
+   "ls-10": [
+    "16.4"
+   ],
+   "ls-14": [
+    "17.20"
+   ]
+  }
+ },
+ "round_kinds": {
+  "agent|read only": 53,
+  "agent|answer": 46,
+  "agent|search + read": 13,
+  "direct|answer": 4,
+  "agent_retry|agent_retry answer": 3,
+  "agent|search only": 3,
+  "agent_retry|read only": 2
+ }
+}

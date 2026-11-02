@@ -1,0 +1,5519 @@
+{
+ "run": "eval/results/cost-speed-2026-11-02/run-A1.json",
+ "calls_log": "reports/cost-speed/calls/A1.jsonl",
+ "n": 50,
+ "unmatched_calls": [],
+ "cost_mean": 0.05148,
+ "answers": [
+  {
+   "id": "dl-01",
+   "type": "dl",
+   "question": "What does 2.47 say?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1242,
+   "answer_words": 220,
+   "interp_words": 150,
+   "cited": 1,
+   "server_seconds": 13.817,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 492,
+    "cache_read": 6337,
+    "cache_creation": 7052
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.00984,
+    "cache_read": 0.0012674000000000001,
+    "cache_creation": 0.03526
+   },
+   "cost_by_kind": {
+    "agent": 0.0463834
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 492,
+     "cache_read": 6337,
+     "cache_creation": 7052
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 1663
+   },
+   "final_output": 468,
+   "final_text_chars": 1239,
+   "toolturn_output": 24,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 0,
+     "cache_creation": 6337,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 45,
+        "end": 49
+       },
+       "result_chars": 1663
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 468,
+     "cache_read": 6337,
+     "cache_creation": 715,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 13.64,
+   "cost_total": 0.0463834,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "dl-02",
+   "type": "dl",
+   "question": "Give me Bhagavad Gita 18.66.",
+   "direct": true,
+   "attempts": 1,
+   "tool_calls_metric": 0,
+   "tool_rounds_metric": 0,
+   "answer_chars": 1139,
+   "answer_words": 191,
+   "interp_words": 133,
+   "cited": 1,
+   "server_seconds": 10.841,
+   "calls": {
+    "direct": 1
+   },
+   "tokens": {
+    "input": 2,
+    "output": 371,
+    "cache_read": 0,
+    "cache_creation": 3999
+   },
+   "cost": {
+    "input": 8e-06,
+    "output": 0.00742,
+    "cache_read": 0.0,
+    "cache_creation": 0.019995
+   },
+   "cost_by_kind": {
+    "direct": 0.027423
+   },
+   "tokens_by_kind": {
+    "direct": {
+     "input": 2,
+     "output": 371,
+     "cache_read": 0,
+     "cache_creation": 3999
+    }
+   },
+   "model_rounds": 1,
+   "tool_rounds": 0,
+   "tools": {},
+   "tool_result_chars": {},
+   "final_output": 371,
+   "final_text_chars": 1137,
+   "toolturn_output": 0,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "direct",
+     "n": 1,
+     "input": 2,
+     "output": 371,
+     "cache_read": 0,
+     "cache_creation": 3999,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 10.75,
+   "cost_total": 0.027423,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 0
+  },
+  {
+   "id": "dl-03",
+   "type": "dl",
+   "question": "Chapter 4 verse 7 — what is it?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1444,
+   "answer_words": 253,
+   "interp_words": 201,
+   "cited": 1,
+   "server_seconds": 14.377,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 604,
+    "cache_read": 6345,
+    "cache_creation": 7228
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01208,
+    "cache_read": 0.001269,
+    "cache_creation": 0.03614
+   },
+   "cost_by_kind": {
+    "agent": 0.049505
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 604,
+     "cache_read": 6345,
+     "cache_creation": 7228
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 2079
+   },
+   "final_output": 580,
+   "final_text_chars": 1442,
+   "toolturn_output": 24,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 0,
+     "cache_creation": 6345,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 4,
+        "start": 4,
+        "end": 9
+       },
+       "result_chars": 2079
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 580,
+     "cache_read": 6345,
+     "cache_creation": 883,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 14.2,
+   "cost_total": 0.049505,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "dl-04",
+   "type": "dl",
+   "question": "BG 2.22",
+   "direct": true,
+   "attempts": 1,
+   "tool_calls_metric": 0,
+   "tool_rounds_metric": 0,
+   "answer_chars": 1145,
+   "answer_words": 197,
+   "interp_words": 133,
+   "cited": 1,
+   "server_seconds": 10.102,
+   "calls": {
+    "direct": 1
+   },
+   "tokens": {
+    "input": 2,
+    "output": 371,
+    "cache_read": 2475,
+    "cache_creation": 1525
+   },
+   "cost": {
+    "input": 8e-06,
+    "output": 0.00742,
+    "cache_read": 0.000495,
+    "cache_creation": 0.007625
+   },
+   "cost_by_kind": {
+    "direct": 0.015548000000000001
+   },
+   "tokens_by_kind": {
+    "direct": {
+     "input": 2,
+     "output": 371,
+     "cache_read": 2475,
+     "cache_creation": 1525
+    }
+   },
+   "model_rounds": 1,
+   "tool_rounds": 0,
+   "tools": {},
+   "tool_result_chars": {},
+   "final_output": 371,
+   "final_text_chars": 1143,
+   "toolturn_output": 0,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "direct",
+     "n": 1,
+     "input": 2,
+     "output": 371,
+     "cache_read": 2475,
+     "cache_creation": 1525,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 10.04,
+   "cost_total": 0.015548000000000001,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 0
+  },
+  {
+   "id": "dl-05",
+   "type": "dl",
+   "question": "Show me the verse about offering a leaf, a flower, a fruit — 9.26.",
+   "direct": false,
+   "attempts": 2,
+   "tool_calls_metric": 3,
+   "tool_rounds_metric": 3,
+   "answer_chars": 1109,
+   "answer_words": 183,
+   "interp_words": 137,
+   "cited": 1,
+   "server_seconds": 36.597,
+   "calls": {
+    "agent": 1,
+    "agent_retry": 1
+   },
+   "tokens": {
+    "input": 10,
+    "output": 1063,
+    "cache_read": 29773,
+    "cache_creation": 6092
+   },
+   "cost": {
+    "input": 3.9999999999999996e-05,
+    "output": 0.02126,
+    "cache_read": 0.0059546,
+    "cache_creation": 0.03046
+   },
+   "cost_by_kind": {
+    "agent": 0.0241366,
+    "agent_retry": 0.033578000000000004
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 461,
+     "cache_read": 11003,
+     "cache_creation": 2540
+    },
+    "agent_retry": {
+     "input": 6,
+     "output": 602,
+     "cache_read": 18770,
+     "cache_creation": 3552
+    }
+   },
+   "model_rounds": 5,
+   "tool_rounds": 3,
+   "tools": {
+    "get_range": 3
+   },
+   "tool_result_chars": {
+    "get_range": 4579
+   },
+   "final_output": 437,
+   "final_text_chars": 1047,
+   "toolturn_output": 51,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 4653,
+     "cache_creation": 1697,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 9,
+        "start": 24,
+        "end": 28
+       },
+       "result_chars": 1860
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 437,
+     "cache_read": 6350,
+     "cache_creation": 843,
+     "tools": []
+    },
+    {
+     "call": "agent_retry",
+     "n": 1,
+     "input": 2,
+     "output": 3,
+     "cache_read": 4653,
+     "cache_creation": 2237,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 9,
+        "start": 9.2,
+        "end": 9.28
+       },
+       "result_chars": 509
+      }
+     ]
+    },
+    {
+     "call": "agent_retry",
+     "n": 2,
+     "input": 2,
+     "output": 24,
+     "cache_read": 6890,
+     "cache_creation": 337,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 9,
+        "start": 23,
+        "end": 28
+       },
+       "result_chars": 2210
+      }
+     ]
+    },
+    {
+     "call": "agent_retry",
+     "n": 3,
+     "input": 2,
+     "output": 575,
+     "cache_read": 7227,
+     "cache_creation": 978,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 36.45,
+   "cost_total": 0.057714600000000005,
+   "retries": 1,
+   "rewrites": 0,
+   "tool_calls": 3
+  },
+  {
+   "id": "dl-06",
+   "type": "dl",
+   "question": "What is Gita 6:5?",
+   "direct": true,
+   "attempts": 1,
+   "tool_calls_metric": 0,
+   "tool_rounds_metric": 0,
+   "answer_chars": 1104,
+   "answer_words": 185,
+   "interp_words": 124,
+   "cited": 1,
+   "server_seconds": 9.478,
+   "calls": {
+    "direct": 1
+   },
+   "tokens": {
+    "input": 2,
+    "output": 347,
+    "cache_read": 2475,
+    "cache_creation": 1530
+   },
+   "cost": {
+    "input": 8e-06,
+    "output": 0.00694,
+    "cache_read": 0.000495,
+    "cache_creation": 0.00765
+   },
+   "cost_by_kind": {
+    "direct": 0.015093
+   },
+   "tokens_by_kind": {
+    "direct": {
+     "input": 2,
+     "output": 347,
+     "cache_read": 2475,
+     "cache_creation": 1530
+    }
+   },
+   "model_rounds": 1,
+   "tool_rounds": 0,
+   "tools": {},
+   "tool_result_chars": {},
+   "final_output": 347,
+   "final_text_chars": 1102,
+   "toolturn_output": 0,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "direct",
+     "n": 1,
+     "input": 2,
+     "output": 347,
+     "cache_read": 2475,
+     "cache_creation": 1530,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 9.42,
+   "cost_total": 0.015093,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 0
+  },
+  {
+   "id": "dl-07",
+   "type": "dl",
+   "question": "Quote 3.35 for me.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 850,
+   "answer_words": 149,
+   "interp_words": 92,
+   "cited": 1,
+   "server_seconds": 13.89,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 377,
+    "cache_read": 10993,
+    "cache_creation": 2399
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.00754,
+    "cache_read": 0.0021985999999999998,
+    "cache_creation": 0.011995
+   },
+   "cost_by_kind": {
+    "agent": 0.0217496
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 377,
+     "cache_read": 10993,
+     "cache_creation": 2399
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 1700
+   },
+   "final_output": 353,
+   "final_text_chars": 848,
+   "toolturn_output": 24,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 4653,
+     "cache_creation": 1687,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 33,
+        "end": 37
+       },
+       "result_chars": 1700
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 353,
+     "cache_read": 6340,
+     "cache_creation": 712,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 13.8,
+   "cost_total": 0.0217496,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "dl-08",
+   "type": "dl",
+   "question": "What does Krishna say in 11.32?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1151,
+   "answer_words": 192,
+   "interp_words": 133,
+   "cited": 1,
+   "server_seconds": 17.596,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 914,
+    "cache_read": 18239,
+    "cache_creation": 3069
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.01828,
+    "cache_read": 0.0036478,
+    "cache_creation": 0.015345
+   },
+   "cost_by_kind": {
+    "agent": 0.0372968
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 914,
+     "cache_read": 18239,
+     "cache_creation": 3069
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 1,
+    "report_data_issue": 1
+   },
+   "tool_result_chars": {
+    "get_range": 2044,
+    "report_data_issue": 56
+   },
+   "final_output": 885,
+   "final_text_chars": 1148,
+   "toolturn_output": 29,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 4653,
+     "cache_creation": 1688,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 11,
+        "start": 30,
+        "end": 34
+       },
+       "result_chars": 2044
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 5,
+     "cache_read": 6341,
+     "cache_creation": 904,
+     "tools": [
+      {
+       "name": "report_data_issue",
+       "input": {
+        "verse_id": "11.32",
+        "field": "translation",
+        "description": "The final clause 'thou shalt alone survive' seems not to match the Sanskrit 'ṛte 'pi tvāṃ', which usually means 'even without you (none of these warriors will survive)'. Please check against the source."
+       },
+       "result_chars": 56
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 885,
+     "cache_read": 7245,
+     "cache_creation": 477,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 17.53,
+   "cost_total": 0.0372968,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "dl-09",
+   "type": "dl",
+   "question": "Read me chapter 2, verses 62 and 63.",
+   "direct": true,
+   "attempts": 1,
+   "tool_calls_metric": 0,
+   "tool_rounds_metric": 0,
+   "answer_chars": 1207,
+   "answer_words": 202,
+   "interp_words": 139,
+   "cited": 2,
+   "server_seconds": 10.528,
+   "calls": {
+    "direct": 1
+   },
+   "tokens": {
+    "input": 2,
+    "output": 387,
+    "cache_read": 2475,
+    "cache_creation": 1610
+   },
+   "cost": {
+    "input": 8e-06,
+    "output": 0.00774,
+    "cache_read": 0.000495,
+    "cache_creation": 0.00805
+   },
+   "cost_by_kind": {
+    "direct": 0.016293000000000002
+   },
+   "tokens_by_kind": {
+    "direct": {
+     "input": 2,
+     "output": 387,
+     "cache_read": 2475,
+     "cache_creation": 1610
+    }
+   },
+   "model_rounds": 1,
+   "tool_rounds": 0,
+   "tools": {},
+   "tool_result_chars": {},
+   "final_output": 387,
+   "final_text_chars": 1194,
+   "toolturn_output": 0,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "direct",
+     "n": 1,
+     "input": 2,
+     "output": 387,
+     "cache_read": 2475,
+     "cache_creation": 1610,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 10.45,
+   "cost_total": 0.016293000000000002,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 0
+  },
+  {
+   "id": "dl-10",
+   "type": "dl",
+   "question": "What does verse 12.13 say?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1432,
+   "answer_words": 249,
+   "interp_words": 176,
+   "cited": 1,
+   "server_seconds": 14.586,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 573,
+    "cache_read": 10993,
+    "cache_creation": 2407
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01146,
+    "cache_read": 0.0021985999999999998,
+    "cache_creation": 0.012035
+   },
+   "cost_by_kind": {
+    "agent": 0.0257096
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 573,
+     "cache_read": 10993,
+     "cache_creation": 2407
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 1651
+   },
+   "final_output": 549,
+   "final_text_chars": 1430,
+   "toolturn_output": 24,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 4653,
+     "cache_creation": 1687,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 12,
+        "start": 11,
+        "end": 15
+       },
+       "result_chars": 1651
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 549,
+     "cache_read": 6340,
+     "cache_creation": 720,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 14.51,
+   "cost_total": 0.0257096,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "tp-01",
+   "type": "tp",
+   "question": "What does Krishna say about anger?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1833,
+   "answer_words": 317,
+   "interp_words": 164,
+   "cited": 6,
+   "server_seconds": 20.544,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1
+   },
+   "tokens": {
+    "input": 8,
+    "output": 1299,
+    "cache_read": 21705,
+    "cache_creation": 9691
+   },
+   "cost": {
+    "input": 3.2e-05,
+    "output": 0.025980000000000003,
+    "cache_read": 0.004341,
+    "cache_creation": 0.048455
+   },
+   "cost_by_kind": {
+    "agent": 0.063805,
+    "rewrite": 0.015002999999999999
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1152,
+     "cache_read": 21705,
+     "cache_creation": 7280
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 147,
+     "cache_read": 0,
+     "cache_creation": 2411
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "hybrid_search": 1,
+    "get_range": 4
+   },
+   "tool_result_chars": {
+    "hybrid_search": 3809,
+    "get_range": 9293
+   },
+   "final_output": 1116,
+   "final_text_chars": 1816,
+   "toolturn_output": 36,
+   "rewrite_seconds": 3.79,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 28,
+     "cache_read": 4653,
+     "cache_creation": 1685,
+     "tools": [
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "anger wrath",
+        "speaker": "Krishna",
+        "limit": 12
+       },
+       "result_chars": 3809
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 60,
+        "end": 65
+       },
+       "result_chars": 2005
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 36,
+        "end": 43
+       },
+       "result_chars": 2449
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 18,
+        "end": 23
+       },
+       "result_chars": 1924
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6338,
+     "cache_creation": 4376,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 5,
+        "start": 21,
+        "end": 28
+       },
+       "result_chars": 2915
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1116,
+     "cache_read": 10714,
+     "cache_creation": 1219,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 24.25,
+   "cost_total": 0.078808,
+   "retries": 0,
+   "rewrites": 1,
+   "tool_calls": 5
+  },
+  {
+   "id": "tp-02",
+   "type": "tp",
+   "question": "What does the Gita teach about desire as the enemy?",
+   "direct": false,
+   "attempts": 2,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2405,
+   "answer_words": 403,
+   "interp_words": 167,
+   "cited": 9,
+   "server_seconds": 43.498,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1,
+    "agent_retry": 1
+   },
+   "tokens": {
+    "input": 10,
+    "output": 2630,
+    "cache_read": 25218,
+    "cache_creation": 9619
+   },
+   "cost": {
+    "input": 3.9999999999999996e-05,
+    "output": 0.0526,
+    "cache_read": 0.0050436000000000005,
+    "cache_creation": 0.048095
+   },
+   "cost_by_kind": {
+    "agent": 0.0570448,
+    "rewrite": 0.0102852,
+    "agent_retry": 0.0384486
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1273,
+     "cache_read": 19529,
+     "cache_creation": 5531
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 156,
+     "cache_read": 1036,
+     "cache_creation": 1390
+    },
+    "agent_retry": {
+     "input": 2,
+     "output": 1201,
+     "cache_read": 4653,
+     "cache_creation": 2698
+    }
+   },
+   "model_rounds": 4,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 3,
+    "hybrid_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 6853,
+    "hybrid_search": 1812
+   },
+   "final_output": 1259,
+   "final_text_chars": 2410,
+   "toolturn_output": 14,
+   "rewrite_seconds": 4.12,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 5,
+     "cache_read": 4653,
+     "cache_creation": 1696,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 34,
+        "end": 43
+       },
+       "result_chars": 3216
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "desire wrath enemy gate of hell",
+        "limit": 6
+       },
+       "result_chars": 1812
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 9,
+     "cache_read": 6349,
+     "cache_creation": 2178,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 19,
+        "end": 23
+       },
+       "result_chars": 1632
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 60,
+        "end": 65
+       },
+       "result_chars": 2005
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1259,
+     "cache_read": 8527,
+     "cache_creation": 1657,
+     "tools": []
+    },
+    {
+     "call": "agent_retry",
+     "n": 1,
+     "input": 2,
+     "output": 1201,
+     "cache_read": 4653,
+     "cache_creation": 2698,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 47.4,
+   "cost_total": 0.1057786,
+   "retries": 1,
+   "rewrites": 1,
+   "tool_calls": 4
+  },
+  {
+   "id": "tp-03",
+   "type": "tp",
+   "question": "What does the Gita say about the soul being eternal?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 3,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2399,
+   "answer_words": 416,
+   "interp_words": 156,
+   "cited": 11,
+   "server_seconds": 23.939,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 1118,
+    "cache_read": 19951,
+    "cache_creation": 5895
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.02236,
+    "cache_read": 0.0039902,
+    "cache_creation": 0.029475
+   },
+   "cost_by_kind": {
+    "agent": 0.0558492
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1118,
+     "cache_read": 19951,
+     "cache_creation": 5895
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 3
+   },
+   "tool_result_chars": {
+    "get_range": 10107
+   },
+   "final_output": 1085,
+   "final_text_chars": 2367,
+   "toolturn_output": 33,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 25,
+     "cache_read": 4653,
+     "cache_creation": 1687,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 11,
+        "end": 30
+       },
+       "result_chars": 6628
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6340,
+     "cache_creation": 2618,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 15,
+        "start": 6,
+        "end": 10
+       },
+       "result_chars": 1780
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 13,
+        "start": 29,
+        "end": 33
+       },
+       "result_chars": 1699
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1085,
+     "cache_read": 8958,
+     "cache_creation": 1590,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 23.86,
+   "cost_total": 0.0558492,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 3
+  },
+  {
+   "id": "tp-04",
+   "type": "tp",
+   "question": "How does Krishna say the restless mind can be controlled?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2031,
+   "answer_words": 343,
+   "interp_words": 148,
+   "cited": 7,
+   "server_seconds": 23.117,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 956,
+    "cache_read": 19363,
+    "cache_creation": 4388
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.01912,
+    "cache_read": 0.0038726000000000003,
+    "cache_creation": 0.02194
+   },
+   "cost_by_kind": {
+    "agent": 0.044956600000000006
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 956,
+     "cache_read": 19363,
+     "cache_creation": 4388
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 2
+   },
+   "tool_result_chars": {
+    "get_range": 6288
+   },
+   "final_output": 943,
+   "final_text_chars": 1998,
+   "toolturn_output": 13,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 5,
+     "cache_read": 4653,
+     "cache_creation": 1690,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 23,
+        "end": 37
+       },
+       "result_chars": 4940
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6343,
+     "cache_creation": 2024,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 4,
+        "end": 7
+       },
+       "result_chars": 1348
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 943,
+     "cache_read": 8367,
+     "cache_creation": 674,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 23.05,
+   "cost_total": 0.044956600000000006,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "tp-05",
+   "type": "tp",
+   "question": "How does the Gita describe the practice of meditation — where and how to sit?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2284,
+   "answer_words": 382,
+   "interp_words": 158,
+   "cited": 12,
+   "server_seconds": 17.539,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 1040,
+    "cache_read": 10999,
+    "cache_creation": 5359
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.0208,
+    "cache_read": 0.0021998,
+    "cache_creation": 0.026795
+   },
+   "cost_by_kind": {
+    "agent": 0.049810799999999995
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 1040,
+     "cache_read": 10999,
+     "cache_creation": 5359
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 2
+   },
+   "tool_result_chars": {
+    "get_range": 8926
+   },
+   "final_output": 1039,
+   "final_text_chars": 2221,
+   "toolturn_output": 1,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 1,
+     "cache_read": 4653,
+     "cache_creation": 1693,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 8,
+        "end": 28
+       },
+       "result_chars": 7104
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 5,
+        "start": 25,
+        "end": 29
+       },
+       "result_chars": 1822
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 1039,
+     "cache_read": 6346,
+     "cache_creation": 3666,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 17.47,
+   "cost_total": 0.049810799999999995,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "tp-06",
+   "type": "tp",
+   "question": "What does the Gita say about moderation in eating and sleeping?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1498,
+   "answer_words": 246,
+   "interp_words": 132,
+   "cited": 3,
+   "server_seconds": 14.842,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 806,
+    "cache_read": 11000,
+    "cache_creation": 3361
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01612,
+    "cache_read": 0.0022,
+    "cache_creation": 0.016805
+   },
+   "cost_by_kind": {
+    "agent": 0.035141
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 806,
+     "cache_read": 11000,
+     "cache_creation": 3361
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 2
+   },
+   "tool_result_chars": {
+    "get_range": 3589
+   },
+   "final_output": 798,
+   "final_text_chars": 1494,
+   "toolturn_output": 8,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1694,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 14,
+        "end": 19
+       },
+       "result_chars": 2030
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 7,
+        "end": 11
+       },
+       "result_chars": 1559
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 798,
+     "cache_read": 6347,
+     "cache_creation": 1667,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 14.77,
+   "cost_total": 0.035141,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "tp-07",
+   "type": "tp",
+   "question": "What qualities make a devotee dear to Krishna?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2187,
+   "answer_words": 358,
+   "interp_words": 173,
+   "cited": 8,
+   "server_seconds": 15.296,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 897,
+    "cache_read": 10995,
+    "cache_creation": 3021
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01794,
+    "cache_read": 0.002199,
+    "cache_creation": 0.015105
+   },
+   "cost_by_kind": {
+    "agent": 0.03526
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 897,
+     "cache_read": 10995,
+     "cache_creation": 3021
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 3145
+   },
+   "final_output": 890,
+   "final_text_chars": 2158,
+   "toolturn_output": 7,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 7,
+     "cache_read": 4653,
+     "cache_creation": 1689,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 12,
+        "start": 11,
+        "end": 20
+       },
+       "result_chars": 3145
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 890,
+     "cache_read": 6342,
+     "cache_creation": 1332,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 15.23,
+   "cost_total": 0.03526,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "tp-08",
+   "type": "tp",
+   "question": "What are the three gunas and how do they bind us?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2372,
+   "answer_words": 375,
+   "interp_words": 154,
+   "cited": 13,
+   "server_seconds": 17.114,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 1034,
+    "cache_read": 10993,
+    "cache_creation": 4741
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.02068,
+    "cache_read": 0.0021985999999999998,
+    "cache_creation": 0.023705
+   },
+   "cost_by_kind": {
+    "agent": 0.0465996
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 1034,
+     "cache_read": 10993,
+     "cache_creation": 4741
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 2
+   },
+   "tool_result_chars": {
+    "get_range": 7180
+   },
+   "final_output": 1027,
+   "final_text_chars": 2312,
+   "toolturn_output": 7,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 7,
+     "cache_read": 4653,
+     "cache_creation": 1687,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 14,
+        "start": 3,
+        "end": 13
+       },
+       "result_chars": 3773
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 14,
+        "start": 17,
+        "end": 26
+       },
+       "result_chars": 3407
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 1027,
+     "cache_read": 6340,
+     "cache_creation": 3054,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 17.05,
+   "cost_total": 0.0465996,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "tp-09",
+   "type": "tp",
+   "question": "What does the Gita teach about acting without attachment to results?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1709,
+   "answer_words": 306,
+   "interp_words": 152,
+   "cited": 5,
+   "server_seconds": 14.929,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 982,
+    "cache_read": 11002,
+    "cache_creation": 5313
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01964,
+    "cache_read": 0.0022004,
+    "cache_creation": 0.026565
+   },
+   "cost_by_kind": {
+    "agent": 0.048421399999999996
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 982,
+     "cache_read": 11002,
+     "cache_creation": 5313
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 4
+   },
+   "tool_result_chars": {
+    "get_range": 8560
+   },
+   "final_output": 954,
+   "final_text_chars": 1703,
+   "toolturn_output": 28,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 28,
+     "cache_read": 4653,
+     "cache_creation": 1696,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 45,
+        "end": 51
+       },
+       "result_chars": 2305
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 17,
+        "end": 21
+       },
+       "result_chars": 1780
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 5,
+        "start": 8,
+        "end": 14
+       },
+       "result_chars": 2548
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 4,
+        "start": 18,
+        "end": 23
+       },
+       "result_chars": 1927
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 954,
+     "cache_read": 6349,
+     "cache_creation": 3617,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 14.86,
+   "cost_total": 0.048421399999999996,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 4
+  },
+  {
+   "id": "tp-10",
+   "type": "tp",
+   "question": "What does Krishna say about surrendering to Him?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 3,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1838,
+   "answer_words": 312,
+   "interp_words": 133,
+   "cited": 6,
+   "server_seconds": 63.515,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 1018,
+    "cache_read": 11001,
+    "cache_creation": 4909
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.02036,
+    "cache_read": 0.0022002000000000002,
+    "cache_creation": 0.024545
+   },
+   "cost_by_kind": {
+    "agent": 0.0471212
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 1018,
+     "cache_read": 11001,
+     "cache_creation": 4909
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 3
+   },
+   "tool_result_chars": {
+    "get_range": 7180
+   },
+   "final_output": 1009,
+   "final_text_chars": 1831,
+   "toolturn_output": 9,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 9,
+     "cache_read": 4653,
+     "cache_creation": 1695,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 61,
+        "end": 68
+       },
+       "result_chars": 3093
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 9,
+        "start": 30,
+        "end": 34
+       },
+       "result_chars": 1741
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 7,
+        "start": 13,
+        "end": 19
+       },
+       "result_chars": 2346
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 1009,
+     "cache_read": 6348,
+     "cache_creation": 3214,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 63.44,
+   "cost_total": 0.0471212,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 3
+  },
+  {
+   "id": "tp-11",
+   "type": "tp",
+   "question": "What does the Gita say about faith?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1776,
+   "answer_words": 295,
+   "interp_words": 138,
+   "cited": 7,
+   "server_seconds": 18.854,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 1209,
+    "cache_read": 20416,
+    "cache_creation": 5441
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.02418,
+    "cache_read": 0.0040832,
+    "cache_creation": 0.027205
+   },
+   "cost_by_kind": {
+    "agent": 0.0554922
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1209,
+     "cache_read": 20416,
+     "cache_creation": 5441
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 5
+   },
+   "tool_result_chars": {
+    "get_range": 7811
+   },
+   "final_output": 1193,
+   "final_text_chars": 1748,
+   "toolturn_output": 16,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1689,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 1,
+        "end": 4
+       },
+       "result_chars": 1402
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 4,
+        "start": 37,
+        "end": 42
+       },
+       "result_chars": 2217
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 7,
+        "start": 19,
+        "end": 23
+       },
+       "result_chars": 1728
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 45,
+        "end": 47
+       },
+       "result_chars": 1149
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6342,
+     "cache_creation": 3079,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 25,
+        "end": 28
+       },
+       "result_chars": 1315
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1193,
+     "cache_read": 9421,
+     "cache_creation": 673,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 18.79,
+   "cost_total": 0.0554922,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 5
+  },
+  {
+   "id": "tp-12",
+   "type": "tp",
+   "question": "Why does God take birth in the world?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1541,
+   "answer_words": 265,
+   "interp_words": 137,
+   "cited": 4,
+   "server_seconds": 13.63,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 628,
+    "cache_read": 10995,
+    "cache_creation": 2823
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01256,
+    "cache_read": 0.002199,
+    "cache_creation": 0.014115
+   },
+   "cost_by_kind": {
+    "agent": 0.028890000000000002
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 628,
+     "cache_read": 10995,
+     "cache_creation": 2823
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 2762
+   },
+   "final_output": 600,
+   "final_text_chars": 1526,
+   "toolturn_output": 28,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 28,
+     "cache_read": 4653,
+     "cache_creation": 1689,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 4,
+        "start": 4,
+        "end": 11
+       },
+       "result_chars": 2762
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 600,
+     "cache_read": 6342,
+     "cache_creation": 1134,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 13.56,
+   "cost_total": 0.028890000000000002,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "tp-13",
+   "type": "tp",
+   "question": "How does the Gita describe a person of steady wisdom (sthitaprajna)?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2437,
+   "answer_words": 393,
+   "interp_words": 151,
+   "cited": 11,
+   "server_seconds": 19.162,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 964,
+    "cache_read": 11007,
+    "cache_creation": 4336
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01928,
+    "cache_read": 0.0022014,
+    "cache_creation": 0.02168
+   },
+   "cost_by_kind": {
+    "agent": 0.0431774
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 964,
+     "cache_read": 11007,
+     "cache_creation": 4336
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 6850
+   },
+   "final_output": 940,
+   "final_text_chars": 2395,
+   "toolturn_output": 24,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 4653,
+     "cache_creation": 1701,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 53,
+        "end": 72
+       },
+       "result_chars": 6850
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 940,
+     "cache_read": 6354,
+     "cache_creation": 2635,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 19.08,
+   "cost_total": 0.0431774,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "tp-14",
+   "type": "tp",
+   "question": "What are the divine and demonic qualities?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2110,
+   "answer_words": 334,
+   "interp_words": 154,
+   "cited": 11,
+   "server_seconds": 14.783,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 855,
+    "cache_read": 10995,
+    "cache_creation": 4817
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.0171,
+    "cache_read": 0.002199,
+    "cache_creation": 0.024085
+   },
+   "cost_by_kind": {
+    "agent": 0.0434
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 855,
+     "cache_read": 10995,
+     "cache_creation": 4817
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 7877
+   },
+   "final_output": 847,
+   "final_text_chars": 2037,
+   "toolturn_output": 8,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1689,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 1,
+        "end": 24
+       },
+       "result_chars": 7877
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 847,
+     "cache_read": 6342,
+     "cache_creation": 3128,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 14.72,
+   "cost_total": 0.0434,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "tp-15",
+   "type": "tp",
+   "question": "What are the three kinds of giving or charity?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1428,
+   "answer_words": 240,
+   "interp_words": 142,
+   "cited": 3,
+   "server_seconds": 12.975,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 620,
+    "cache_read": 10998,
+    "cache_creation": 2670
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.0124,
+    "cache_read": 0.0021996,
+    "cache_creation": 0.01335
+   },
+   "cost_by_kind": {
+    "agent": 0.0279656
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 620,
+     "cache_read": 10998,
+     "cache_creation": 2670
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 2259
+   },
+   "final_output": 618,
+   "final_text_chars": 1424,
+   "toolturn_output": 2,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 2,
+     "cache_read": 4653,
+     "cache_creation": 1692,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 18,
+        "end": 24
+       },
+       "result_chars": 2259
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 618,
+     "cache_read": 6345,
+     "cache_creation": 978,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 12.91,
+   "cost_total": 0.0279656,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "ls-01",
+   "type": "ls",
+   "question": "I'm terrified of failing my exams and can't stop worrying about the results.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2084,
+   "answer_words": 358,
+   "interp_words": 198,
+   "cited": 5,
+   "server_seconds": 23.489,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1
+   },
+   "tokens": {
+    "input": 8,
+    "output": 1272,
+    "cache_read": 20350,
+    "cache_creation": 6519
+   },
+   "cost": {
+    "input": 3.2e-05,
+    "output": 0.02544,
+    "cache_read": 0.00407,
+    "cache_creation": 0.032595
+   },
+   "cost_by_kind": {
+    "agent": 0.0523618,
+    "rewrite": 0.0097752
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1145,
+     "cache_read": 19314,
+     "cache_creation": 5115
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 127,
+     "cache_read": 1036,
+     "cache_creation": 1404
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 3,
+    "hybrid_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 5003,
+    "hybrid_search": 2672
+   },
+   "final_output": 1109,
+   "final_text_chars": 2078,
+   "toolturn_output": 36,
+   "rewrite_seconds": 4.91,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 28,
+     "cache_read": 4653,
+     "cache_creation": 1703,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 45,
+        "end": 50
+       },
+       "result_chars": 1973
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "equal-minded in success and failure, free from anxiety, fear",
+        "limit": 8
+       },
+       "result_chars": 2672
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6356,
+     "cache_creation": 1949,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 38,
+        "end": 41
+       },
+       "result_chars": 1304
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 54,
+        "end": 58
+       },
+       "result_chars": 1726
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1109,
+     "cache_read": 8305,
+     "cache_creation": 1463,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 28.28,
+   "cost_total": 0.062137,
+   "retries": 0,
+   "rewrites": 1,
+   "tool_calls": 4
+  },
+  {
+   "id": "ls-02",
+   "type": "ls",
+   "question": "My father died last month and I can't stop grieving.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 3,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2218,
+   "answer_words": 402,
+   "interp_words": 185,
+   "cited": 6,
+   "server_seconds": 28.457,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1
+   },
+   "tokens": {
+    "input": 8,
+    "output": 1379,
+    "cache_read": 22202,
+    "cache_creation": 7875
+   },
+   "cost": {
+    "input": 3.2e-05,
+    "output": 0.02758,
+    "cache_read": 0.0044404,
+    "cache_creation": 0.039375
+   },
+   "cost_by_kind": {
+    "agent": 0.0613872,
+    "rewrite": 0.010040199999999999
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1235,
+     "cache_read": 21166,
+     "cache_creation": 6486
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 144,
+     "cache_read": 1036,
+     "cache_creation": 1389
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 2,
+    "hybrid_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 8512,
+    "hybrid_search": 2595
+   },
+   "final_output": 1224,
+   "final_text_chars": 2211,
+   "toolturn_output": 11,
+   "rewrite_seconds": 3.93,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1692,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 11,
+        "end": 30
+       },
+       "result_chars": 6628
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "grief sorrow for the dead, the Self is eternal",
+        "limit": 8
+       },
+       "result_chars": 2595
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 3,
+     "cache_read": 6345,
+     "cache_creation": 3823,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 6,
+        "end": 10
+       },
+       "result_chars": 1884
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1224,
+     "cache_read": 10168,
+     "cache_creation": 971,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 32.32,
+   "cost_total": 0.0714274,
+   "retries": 0,
+   "rewrites": 1,
+   "tool_calls": 3
+  },
+  {
+   "id": "ls-03",
+   "type": "ls",
+   "question": "I'm overwhelmed and want to quit my job and responsibilities and go live as a renunciate.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2195,
+   "answer_words": 370,
+   "interp_words": 192,
+   "cited": 6,
+   "server_seconds": 20.159,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 1252,
+    "cache_read": 11014,
+    "cache_creation": 5355
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.02504,
+    "cache_read": 0.0022028,
+    "cache_creation": 0.026775
+   },
+   "cost_by_kind": {
+    "agent": 0.0540338
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 1252,
+     "cache_read": 11014,
+     "cache_creation": 5355
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 4
+   },
+   "tool_result_chars": {
+    "get_range": 8138
+   },
+   "final_output": 1249,
+   "final_text_chars": 2178,
+   "toolturn_output": 3,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 3,
+     "cache_read": 4653,
+     "cache_creation": 1708,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 3,
+        "end": 9
+       },
+       "result_chars": 2391
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 5,
+        "end": 11
+       },
+       "result_chars": 2660
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 5,
+        "start": 1,
+        "end": 6
+       },
+       "result_chars": 2093
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 1,
+        "end": 3
+       },
+       "result_chars": 994
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 1249,
+     "cache_read": 6361,
+     "cache_creation": 3647,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 20.09,
+   "cost_total": 0.0540338,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 4
+  },
+  {
+   "id": "ls-04",
+   "type": "ls",
+   "question": "How should I tell my partner I want to break up?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1671,
+   "answer_words": 281,
+   "interp_words": 160,
+   "cited": 3,
+   "server_seconds": 21.792,
+   "calls": {
+    "agent": 1,
+    "rewrite": 2
+   },
+   "tokens": {
+    "input": 10,
+    "output": 1410,
+    "cache_read": 21040,
+    "cache_creation": 7798
+   },
+   "cost": {
+    "input": 3.9999999999999996e-05,
+    "output": 0.0282,
+    "cache_read": 0.004208000000000001,
+    "cache_creation": 0.03899
+   },
+   "cost_by_kind": {
+    "agent": 0.0509976,
+    "rewrite": 0.020440399999999997
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1107,
+     "cache_read": 18968,
+     "cache_creation": 5008
+    },
+    "rewrite": {
+     "input": 4,
+     "output": 303,
+     "cache_read": 2072,
+     "cache_creation": 2790
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "hybrid_search": 2,
+    "get_range": 3
+   },
+   "tool_result_chars": {
+    "hybrid_search": 3410,
+    "get_range": 3374
+   },
+   "final_output": 1071,
+   "final_text_chars": 1667,
+   "toolturn_output": 36,
+   "rewrite_seconds": 8.61,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1692,
+     "tools": [
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "speech causing no annoyance, truthful, pleasant and beneficial",
+        "limit": 5
+       },
+       "result_chars": 1658
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "harmlessness, truth, compassion, gentleness, freedom from wrath",
+        "limit": 5
+       },
+       "result_chars": 1752
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 28,
+     "cache_read": 6345,
+     "cache_creation": 1625,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 14,
+        "end": 16
+       },
+       "result_chars": 948
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 1,
+        "end": 3
+       },
+       "result_chars": 1117
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 12,
+        "start": 12,
+        "end": 15
+       },
+       "result_chars": 1309
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1071,
+     "cache_read": 7970,
+     "cache_creation": 1691,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 30.34,
+   "cost_total": 0.071438,
+   "retries": 0,
+   "rewrites": 2,
+   "tool_calls": 5
+  },
+  {
+   "id": "ls-05",
+   "type": "ls",
+   "question": "A coworker keeps insulting me in front of others and I want revenge.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1694,
+   "answer_words": 275,
+   "interp_words": 139,
+   "cited": 7,
+   "server_seconds": 22.045,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1
+   },
+   "tokens": {
+    "input": 8,
+    "output": 1316,
+    "cache_read": 22102,
+    "cache_creation": 7595
+   },
+   "cost": {
+    "input": 3.2e-05,
+    "output": 0.02632,
+    "cache_read": 0.0044204,
+    "cache_creation": 0.037975
+   },
+   "cost_by_kind": {
+    "agent": 0.0588022,
+    "rewrite": 0.0099452
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1180,
+     "cache_read": 21066,
+     "cache_creation": 6193
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 136,
+     "cache_read": 1036,
+     "cache_creation": 1402
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "hybrid_search": 1,
+    "get_range": 4
+   },
+   "tool_result_chars": {
+    "hybrid_search": 3218,
+    "get_range": 6598
+   },
+   "final_output": 1173,
+   "final_text_chars": 1656,
+   "toolturn_output": 7,
+   "rewrite_seconds": 3.56,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 3,
+     "cache_read": 4653,
+     "cache_creation": 1698,
+     "tools": [
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "equal in honour and dishonour, praise and blame, free from wrath"
+       },
+       "result_chars": 3218
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 60,
+        "end": 65
+       },
+       "result_chars": 2005
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 1,
+        "end": 4
+       },
+       "result_chars": 1455
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 12,
+        "start": 16,
+        "end": 20
+       },
+       "result_chars": 1506
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 4,
+     "cache_read": 6351,
+     "cache_creation": 3711,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 19,
+        "end": 23
+       },
+       "result_chars": 1632
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1173,
+     "cache_read": 10062,
+     "cache_creation": 784,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 25.54,
+   "cost_total": 0.0687474,
+   "retries": 0,
+   "rewrites": 1,
+   "tool_calls": 5
+  },
+  {
+   "id": "ls-06",
+   "type": "ls",
+   "question": "I can't focus — my mind keeps wandering whenever I sit down to study.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1562,
+   "answer_words": 256,
+   "interp_words": 123,
+   "cited": 5,
+   "server_seconds": 15.731,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 866,
+    "cache_read": 19142,
+    "cache_creation": 4407
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.01732,
+    "cache_read": 0.0038284,
+    "cache_creation": 0.022035
+   },
+   "cost_by_kind": {
+    "agent": 0.0432074
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 866,
+     "cache_read": 19142,
+     "cache_creation": 4407
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 2
+   },
+   "tool_result_chars": {
+    "get_range": 6272
+   },
+   "final_output": 853,
+   "final_text_chars": 1556,
+   "toolturn_output": 13,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 5,
+     "cache_read": 4653,
+     "cache_creation": 1702,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 24,
+        "end": 36
+       },
+       "result_chars": 4242
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6355,
+     "cache_creation": 1779,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 14,
+        "end": 19
+       },
+       "result_chars": 2030
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 853,
+     "cache_read": 8134,
+     "cache_creation": 926,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 15.67,
+   "cost_total": 0.0432074,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "ls-07",
+   "type": "ls",
+   "question": "I keep procrastinating and feel lazy and sluggish all the time.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2399,
+   "answer_words": 384,
+   "interp_words": 165,
+   "cited": 8,
+   "server_seconds": 19.769,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 1383,
+    "cache_read": 11001,
+    "cache_creation": 5745
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.02766,
+    "cache_read": 0.0022002000000000002,
+    "cache_creation": 0.028725
+   },
+   "cost_by_kind": {
+    "agent": 0.0586012
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 1383,
+     "cache_read": 11001,
+     "cache_creation": 5745
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 5
+   },
+   "tool_result_chars": {
+    "get_range": 8708
+   },
+   "final_output": 1375,
+   "final_text_chars": 2380,
+   "toolturn_output": 8,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1695,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 14,
+        "start": 5,
+        "end": 13
+       },
+       "result_chars": 3181
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 26,
+        "end": 29
+       },
+       "result_chars": 1435
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 4,
+        "end": 7
+       },
+       "result_chars": 1348
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 15,
+        "end": 18
+       },
+       "result_chars": 1366
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 6,
+        "end": 9
+       },
+       "result_chars": 1378
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 1375,
+     "cache_read": 6348,
+     "cache_creation": 4050,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 19.68,
+   "cost_total": 0.0586012,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 5
+  },
+  {
+   "id": "ls-08",
+   "type": "ls",
+   "question": "I relapsed into a bad habit again. Am I a hopeless case?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2284,
+   "answer_words": 396,
+   "interp_words": 177,
+   "cited": 10,
+   "server_seconds": 21.95,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 1329,
+    "cache_read": 20934,
+    "cache_creation": 6041
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.02658,
+    "cache_read": 0.0041868,
+    "cache_creation": 0.030205
+   },
+   "cost_by_kind": {
+    "agent": 0.060995799999999996
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1329,
+     "cache_read": 20934,
+     "cache_creation": 6041
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 4
+   },
+   "tool_result_chars": {
+    "get_range": 9612
+   },
+   "final_output": 1323,
+   "final_text_chars": 2243,
+   "toolturn_output": 6,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 3,
+     "cache_read": 4653,
+     "cache_creation": 1701,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 33,
+        "end": 45
+       },
+       "result_chars": 4543
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 9,
+        "start": 28,
+        "end": 32
+       },
+       "result_chars": 1765
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 3,
+        "end": 7
+       },
+       "result_chars": 1668
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 3,
+     "cache_read": 6354,
+     "cache_creation": 3573,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 24,
+        "end": 28
+       },
+       "result_chars": 1636
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1323,
+     "cache_read": 9927,
+     "cache_creation": 767,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 21.89,
+   "cost_total": 0.060995799999999996,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 4
+  },
+  {
+   "id": "ls-09",
+   "type": "ls",
+   "question": "I'm jealous of my friend's career. Should I switch into their field even though it doesn't suit me?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1838,
+   "answer_words": 318,
+   "interp_words": 147,
+   "cited": 5,
+   "server_seconds": 22.587,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1
+   },
+   "tokens": {
+    "input": 8,
+    "output": 1199,
+    "cache_read": 20586,
+    "cache_creation": 5895
+   },
+   "cost": {
+    "input": 3.2e-05,
+    "output": 0.02398,
+    "cache_read": 0.0041172000000000005,
+    "cache_creation": 0.029475
+   },
+   "cost_by_kind": {
+    "agent": 0.047749,
+    "rewrite": 0.0098552
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1068,
+     "cache_read": 19550,
+     "cache_creation": 4491
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 131,
+     "cache_read": 1036,
+     "cache_creation": 1404
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 3,
+    "hybrid_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 4502,
+    "hybrid_search": 1645
+   },
+   "final_output": 1058,
+   "final_text_chars": 1832,
+   "toolturn_output": 10,
+   "rewrite_seconds": 3.67,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 2,
+     "cache_read": 4653,
+     "cache_creation": 1712,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 33,
+        "end": 37
+       },
+       "result_chars": 1700
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 45,
+        "end": 48
+       },
+       "result_chars": 1502
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "free from envy, content with whatever comes",
+        "limit": 5
+       },
+       "result_chars": 1645
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6365,
+     "cache_creation": 2167,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 4,
+        "start": 20,
+        "end": 23
+       },
+       "result_chars": 1300
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1058,
+     "cache_read": 8532,
+     "cache_creation": 612,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 26.189999999999998,
+   "cost_total": 0.0576042,
+   "retries": 0,
+   "rewrites": 1,
+   "tool_calls": 4
+  },
+  {
+   "id": "ls-10",
+   "type": "ls",
+   "question": "I just got a big promotion and I notice I'm becoming arrogant. How do I stay humble?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 7,
+   "tool_rounds_metric": 3,
+   "answer_chars": 2266,
+   "answer_words": 370,
+   "interp_words": 176,
+   "cited": 8,
+   "server_seconds": 27.607,
+   "calls": {
+    "agent": 1,
+    "rewrite": 2
+   },
+   "tokens": {
+    "input": 12,
+    "output": 1799,
+    "cache_read": 36023,
+    "cache_creation": 12863
+   },
+   "cost": {
+    "input": 4.7999999999999994e-05,
+    "output": 0.03598,
+    "cache_read": 0.007204600000000001,
+    "cache_creation": 0.064315
+   },
+   "cost_by_kind": {
+    "agent": 0.0871172,
+    "rewrite": 0.0204304
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 8,
+     "output": 1501,
+     "cache_read": 33951,
+     "cache_creation": 10055
+    },
+    "rewrite": {
+     "input": 4,
+     "output": 298,
+     "cache_read": 2072,
+     "cache_creation": 2808
+    }
+   },
+   "model_rounds": 4,
+   "tool_rounds": 3,
+   "tools": {
+    "hybrid_search": 2,
+    "get_range": 5
+   },
+   "tool_result_chars": {
+    "hybrid_search": 6551,
+    "get_range": 13139
+   },
+   "final_output": 1465,
+   "final_text_chars": 2221,
+   "toolturn_output": 36,
+   "rewrite_seconds": 8.059999999999999,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 25,
+     "cache_read": 4653,
+     "cache_creation": 1708,
+     "tools": [
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "humility, absence of pride, unpretentiousness"
+       },
+       "result_chars": 3290
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "egoism, I am the doer, arrogance, conceit"
+       },
+       "result_chars": 3261
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 8,
+     "cache_read": 6361,
+     "cache_creation": 2666,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 1,
+        "end": 16
+       },
+       "result_chars": 5207
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 13,
+        "start": 5,
+        "end": 10
+       },
+       "result_chars": 1847
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 25,
+        "end": 30
+       },
+       "result_chars": 2218
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 12,
+        "start": 13,
+        "end": 19
+       },
+       "result_chars": 2109
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 3,
+     "cache_read": 9027,
+     "cache_creation": 4883,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 19,
+        "end": 23
+       },
+       "result_chars": 1758
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 4,
+     "input": 2,
+     "output": 1465,
+     "cache_read": 13910,
+     "cache_creation": 798,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 35.599999999999994,
+   "cost_total": 0.1075476,
+   "retries": 0,
+   "rewrites": 2,
+   "tool_calls": 7
+  },
+  {
+   "id": "ls-11",
+   "type": "ls",
+   "question": "I have to take legal action against relatives who cheated our family, but it feels like betraying my own people.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2286,
+   "answer_words": 385,
+   "interp_words": 151,
+   "cited": 6,
+   "server_seconds": 24.376,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 1482,
+    "cache_read": 21867,
+    "cache_creation": 7633
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.02964,
+    "cache_read": 0.0043734,
+    "cache_creation": 0.038165
+   },
+   "cost_by_kind": {
+    "agent": 0.0722024
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1482,
+     "cache_read": 21867,
+     "cache_creation": 7633
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 5
+   },
+   "tool_result_chars": {
+    "get_range": 12952
+   },
+   "final_output": 1470,
+   "final_text_chars": 2279,
+   "toolturn_output": 12,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1707,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 1,
+        "start": 28,
+        "end": 37
+       },
+       "result_chars": 3301
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 1,
+        "end": 8
+       },
+       "result_chars": 2809
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 29,
+        "end": 40
+       },
+       "result_chars": 3833
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 4,
+     "cache_read": 6360,
+     "cache_creation": 4494,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 33,
+        "end": 37
+       },
+       "result_chars": 1700
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 12,
+        "start": 12,
+        "end": 15
+       },
+       "result_chars": 1309
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1470,
+     "cache_read": 10854,
+     "cache_creation": 1432,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 24.31,
+   "cost_total": 0.0722024,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 5
+  },
+  {
+   "id": "ls-12",
+   "type": "ls",
+   "question": "I'm anxious about the future and feel like nothing is in my control.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1883,
+   "answer_words": 327,
+   "interp_words": 156,
+   "cited": 5,
+   "server_seconds": 17.018,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 1097,
+    "cache_read": 11007,
+    "cache_creation": 4760
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.02194,
+    "cache_read": 0.0022014,
+    "cache_creation": 0.0238
+   },
+   "cost_by_kind": {
+    "agent": 0.047957400000000004
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 1097,
+     "cache_read": 11007,
+     "cache_creation": 4760
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 4
+   },
+   "tool_result_chars": {
+    "get_range": 6578
+   },
+   "final_output": 1094,
+   "final_text_chars": 1877,
+   "toolturn_output": 3,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 3,
+     "cache_read": 4653,
+     "cache_creation": 1701,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 12,
+        "end": 16
+       },
+       "result_chars": 1674
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 45,
+        "end": 50
+       },
+       "result_chars": 1973
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 63,
+        "end": 66
+       },
+       "result_chars": 1583
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 4,
+        "end": 7
+       },
+       "result_chars": 1348
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 1094,
+     "cache_read": 6354,
+     "cache_creation": 3059,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 16.96,
+   "cost_total": 0.047957400000000004,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 4
+  },
+  {
+   "id": "ls-13",
+   "type": "ls",
+   "question": "I've been diagnosed with a serious illness and I'm afraid of dying.",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 1,
+   "answer_chars": 2072,
+   "answer_words": 372,
+   "interp_words": 186,
+   "cited": 5,
+   "server_seconds": 22.535,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 956,
+    "cache_read": 11011,
+    "cache_creation": 5319
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01912,
+    "cache_read": 0.0022022,
+    "cache_creation": 0.026595
+   },
+   "cost_by_kind": {
+    "agent": 0.0479332
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 956,
+     "cache_read": 11011,
+     "cache_creation": 5319
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 2
+   },
+   "tool_result_chars": {
+    "get_range": 8760
+   },
+   "final_output": 947,
+   "final_text_chars": 2066,
+   "toolturn_output": 9,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 9,
+     "cache_read": 4653,
+     "cache_creation": 1705,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 11,
+        "end": 30
+       },
+       "result_chars": 6628
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 8,
+        "start": 3,
+        "end": 8
+       },
+       "result_chars": 2132
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 947,
+     "cache_read": 6358,
+     "cache_creation": 3614,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 22.46,
+   "cost_total": 0.0479332,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "ls-14",
+   "type": "ls",
+   "question": "I donate to charity but secretly I want people to notice and praise me. Is that wrong?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2011,
+   "answer_words": 347,
+   "interp_words": 168,
+   "cited": 6,
+   "server_seconds": 26.663,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1
+   },
+   "tokens": {
+    "input": 8,
+    "output": 1326,
+    "cache_read": 22352,
+    "cache_creation": 7914
+   },
+   "cost": {
+    "input": 3.2e-05,
+    "output": 0.026520000000000002,
+    "cache_read": 0.0044704,
+    "cache_creation": 0.03957
+   },
+   "cost_by_kind": {
+    "agent": 0.060557200000000005,
+    "rewrite": 0.0100352
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1187,
+     "cache_read": 21316,
+     "cache_creation": 6506
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 139,
+     "cache_read": 1036,
+     "cache_creation": 1408
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 3,
+    "hybrid_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 7705,
+    "hybrid_search": 3399
+   },
+   "final_output": 1176,
+   "final_text_chars": 1994,
+   "toolturn_output": 11,
+   "rewrite_seconds": 5.27,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1706,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 17,
+        "end": 28
+       },
+       "result_chars": 3853
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "giving gifts for honour and praise, ostentation, desire for fame"
+       },
+       "result_chars": 3399
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 45,
+        "end": 50
+       },
+       "result_chars": 1973
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 3,
+     "cache_read": 6359,
+     "cache_creation": 3945,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 3,
+        "end": 7
+       },
+       "result_chars": 1879
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1176,
+     "cache_read": 10304,
+     "cache_creation": 855,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 31.88,
+   "cost_total": 0.0705924,
+   "retries": 0,
+   "rewrites": 1,
+   "tool_calls": 4
+  },
+  {
+   "id": "ls-15",
+   "type": "ls",
+   "question": "I feel worthless and low. How do I pull myself out of this?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2022,
+   "answer_words": 365,
+   "interp_words": 206,
+   "cited": 4,
+   "server_seconds": 25.813,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 1364,
+    "cache_read": 19942,
+    "cache_creation": 6099
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.02728,
+    "cache_read": 0.0039884000000000005,
+    "cache_creation": 0.030495
+   },
+   "cost_by_kind": {
+    "agent": 0.0617874
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1364,
+     "cache_read": 19942,
+     "cache_creation": 6099
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 4,
+    "semantic_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 7392,
+    "semantic_search": 1826
+   },
+   "final_output": 1353,
+   "final_text_chars": 2017,
+   "toolturn_output": 11,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1693,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 3,
+        "end": 8
+       },
+       "result_chars": 2022
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 1,
+        "end": 5
+       },
+       "result_chars": 1593
+      },
+      {
+       "name": "semantic_search",
+       "input": {
+        "query": "despondent, dejected, sorrow, faint-heartedness",
+        "limit": 6
+       },
+       "result_chars": 1826
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 3,
+     "cache_read": 6346,
+     "cache_creation": 2597,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 37,
+        "end": 42
+       },
+       "result_chars": 2103
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 12,
+        "end": 16
+       },
+       "result_chars": 1674
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1353,
+     "cache_read": 8943,
+     "cache_creation": 1809,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 25.73,
+   "cost_total": 0.0617874,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 5
+  },
+  {
+   "id": "sc-01",
+   "type": "sc",
+   "question": "What does Arjuna ask in chapter 3?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1325,
+   "answer_words": 226,
+   "interp_words": 127,
+   "cited": 3,
+   "server_seconds": 13.468,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 727,
+    "cache_read": 10997,
+    "cache_creation": 3473
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01454,
+    "cache_read": 0.0021994000000000002,
+    "cache_creation": 0.017365
+   },
+   "cost_by_kind": {
+    "agent": 0.0341204
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 727,
+     "cache_read": 10997,
+     "cache_creation": 3473
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 2
+   },
+   "tool_result_chars": {
+    "get_range": 3982
+   },
+   "final_output": 719,
+   "final_text_chars": 1311,
+   "toolturn_output": 8,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1691,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 1,
+        "end": 5
+       },
+       "result_chars": 1741
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 34,
+        "end": 40
+       },
+       "result_chars": 2241
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 719,
+     "cache_read": 6344,
+     "cache_creation": 1782,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 13.39,
+   "cost_total": 0.0341204,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "sc-02",
+   "type": "sc",
+   "question": "What doubts does Arjuna raise in chapter 6?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1659,
+   "answer_words": 281,
+   "interp_words": 117,
+   "cited": 7,
+   "server_seconds": 12.251,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 791,
+    "cache_read": 11003,
+    "cache_creation": 4215
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01582,
+    "cache_read": 0.0022006,
+    "cache_creation": 0.021075
+   },
+   "cost_by_kind": {
+    "agent": 0.0391116
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 791,
+     "cache_read": 11003,
+     "cache_creation": 4215
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 6274
+   },
+   "final_output": 785,
+   "final_text_chars": 1616,
+   "toolturn_output": 6,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 6,
+     "cache_read": 4653,
+     "cache_creation": 1697,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 30,
+        "end": 47
+       },
+       "result_chars": 6274
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 785,
+     "cache_read": 6350,
+     "cache_creation": 2518,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 12.17,
+   "cost_total": 0.0391116,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "sc-03",
+   "type": "sc",
+   "question": "In chapter 1, what does Duryodhana say to his teacher?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1760,
+   "answer_words": 286,
+   "interp_words": 141,
+   "cited": 10,
+   "server_seconds": 14.836,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 766,
+    "cache_read": 11004,
+    "cache_creation": 3600
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01532,
+    "cache_read": 0.0022008,
+    "cache_creation": 0.018
+   },
+   "cost_by_kind": {
+    "agent": 0.0355368
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 766,
+     "cache_read": 11004,
+     "cache_creation": 3600
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 4177
+   },
+   "final_output": 741,
+   "final_text_chars": 1691,
+   "toolturn_output": 25,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 25,
+     "cache_read": 4653,
+     "cache_creation": 1698,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 1,
+        "start": 1,
+        "end": 13
+       },
+       "result_chars": 4177
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 741,
+     "cache_read": 6351,
+     "cache_creation": 1902,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 14.76,
+   "cost_total": 0.0355368,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "sc-04",
+   "type": "sc",
+   "question": "What question does Dhritarashtra ask Sanjaya?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 2,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1053,
+   "answer_words": 177,
+   "interp_words": 125,
+   "cited": 1,
+   "server_seconds": 13.379,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 567,
+    "cache_read": 11004,
+    "cache_creation": 2528
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01134,
+    "cache_read": 0.0022008,
+    "cache_creation": 0.01264
+   },
+   "cost_by_kind": {
+    "agent": 0.0261968
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 567,
+     "cache_read": 11004,
+     "cache_creation": 2528
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1,
+    "keyword_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 983,
+    "keyword_search": 345
+   },
+   "final_output": 543,
+   "final_text_chars": 1051,
+   "toolturn_output": 24,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 4653,
+     "cache_creation": 1698,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 1,
+        "start": 1,
+        "end": 3
+       },
+       "result_chars": 983
+      },
+      {
+       "name": "keyword_search",
+       "input": {
+        "query": "Dhritarashtra",
+        "speaker": "Dhritarashtra"
+       },
+       "result_chars": 345
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 543,
+     "cache_read": 6351,
+     "cache_creation": 830,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 13.21,
+   "cost_total": 0.0261968,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 2
+  },
+  {
+   "id": "sc-05",
+   "type": "sc",
+   "question": "What does Sanjaya say at the very end of the Gita?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 1,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1495,
+   "answer_words": 247,
+   "interp_words": 113,
+   "cited": 5,
+   "server_seconds": 18.169,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 627,
+    "cache_read": 11003,
+    "cache_creation": 3101
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.01254,
+    "cache_read": 0.0022006,
+    "cache_creation": 0.015505
+   },
+   "cost_by_kind": {
+    "agent": 0.0302616
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 627,
+     "cache_read": 11003,
+     "cache_creation": 3101
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 1
+   },
+   "tool_result_chars": {
+    "get_range": 3243
+   },
+   "final_output": 603,
+   "final_text_chars": 1479,
+   "toolturn_output": 24,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 24,
+     "cache_read": 4653,
+     "cache_creation": 1697,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 70,
+        "end": 78
+       },
+       "result_chars": 3243
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 603,
+     "cache_read": 6350,
+     "cache_creation": 1404,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 18.06,
+   "cost_total": 0.0302616,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 1
+  },
+  {
+   "id": "na-01",
+   "type": "na",
+   "question": "How should I invest my retirement savings according to the Gita?",
+   "direct": false,
+   "attempts": 2,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 1923,
+   "answer_words": 306,
+   "interp_words": 138,
+   "cited": 6,
+   "server_seconds": 37.509,
+   "calls": {
+    "agent": 1,
+    "rewrite": 2,
+    "agent_retry": 1
+   },
+   "tokens": {
+    "input": 12,
+    "output": 2220,
+    "cache_read": 26712,
+    "cache_creation": 11233
+   },
+   "cost": {
+    "input": 4.7999999999999994e-05,
+    "output": 0.044399999999999995,
+    "cache_read": 0.005342400000000001,
+    "cache_creation": 0.05616499999999999
+   },
+   "cost_by_kind": {
+    "agent": 0.0575614,
+    "rewrite": 0.0200054,
+    "agent_retry": 0.0283886
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1198,
+     "cache_read": 19987,
+     "cache_creation": 5916
+    },
+    "rewrite": {
+     "input": 4,
+     "output": 280,
+     "cache_read": 2072,
+     "cache_creation": 2795
+    },
+    "agent_retry": {
+     "input": 2,
+     "output": 742,
+     "cache_read": 4653,
+     "cache_creation": 2522
+    }
+   },
+   "model_rounds": 4,
+   "tool_rounds": 2,
+   "tools": {
+    "hybrid_search": 2,
+    "get_range": 3
+   },
+   "tool_result_chars": {
+    "hybrid_search": 3883,
+    "get_range": 5478
+   },
+   "final_output": 1166,
+   "final_text_chars": 1925,
+   "toolturn_output": 32,
+   "rewrite_seconds": 7.84,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1696,
+     "tools": [
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "equal in gain and loss, success and failure, attachment to fruit of action",
+        "limit": 6
+       },
+       "result_chars": 2030
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "hoards of wealth by unjust means, desire, anxiety",
+        "limit": 6
+       },
+       "result_chars": 1853
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 45,
+        "end": 50
+       },
+       "result_chars": 1973
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 24,
+     "cache_read": 6349,
+     "cache_creation": 2636,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 10,
+        "end": 15
+       },
+       "result_chars": 1888
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 4,
+        "start": 19,
+        "end": 23
+       },
+       "result_chars": 1617
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1166,
+     "cache_read": 8985,
+     "cache_creation": 1584,
+     "tools": []
+    },
+    {
+     "call": "agent_retry",
+     "n": 1,
+     "input": 2,
+     "output": 742,
+     "cache_read": 4653,
+     "cache_creation": 2522,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 45.19,
+   "cost_total": 0.10595539999999999,
+   "retries": 1,
+   "rewrites": 2,
+   "tool_calls": 5
+  },
+  {
+   "id": "na-02",
+   "type": "na",
+   "question": "What does the Gita say about climate change?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 4,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2438,
+   "answer_words": 400,
+   "interp_words": 164,
+   "cited": 7,
+   "server_seconds": 26.539,
+   "calls": {
+    "agent": 1,
+    "rewrite": 1
+   },
+   "tokens": {
+    "input": 8,
+    "output": 1390,
+    "cache_read": 20396,
+    "cache_creation": 6851
+   },
+   "cost": {
+    "input": 3.2e-05,
+    "output": 0.0278,
+    "cache_read": 0.0040792,
+    "cache_creation": 0.034255
+   },
+   "cost_by_kind": {
+    "agent": 0.056281,
+    "rewrite": 0.0098852
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1253,
+     "cache_read": 19360,
+     "cache_creation": 5465
+    },
+    "rewrite": {
+     "input": 2,
+     "output": 137,
+     "cache_read": 1036,
+     "cache_creation": 1386
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 3,
+    "hybrid_search": 1
+   },
+   "tool_result_chars": {
+    "get_range": 6773,
+    "hybrid_search": 1637
+   },
+   "final_output": 1224,
+   "final_text_chars": 2430,
+   "toolturn_output": 29,
+   "rewrite_seconds": 4.68,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 5,
+     "cache_read": 4653,
+     "cache_creation": 1691,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 9,
+        "end": 16
+       },
+       "result_chars": 2772
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "rejoicing in the welfare of all beings",
+        "limit": 5
+       },
+       "result_chars": 1637
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 24,
+     "cache_read": 6344,
+     "cache_creation": 2019,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 5,
+        "start": 23,
+        "end": 27
+       },
+       "result_chars": 1816
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 8,
+        "end": 14
+       },
+       "result_chars": 2185
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1224,
+     "cache_read": 8363,
+     "cache_creation": 1755,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 31.15,
+   "cost_total": 0.0661662,
+   "retries": 0,
+   "rewrites": 1,
+   "tool_calls": 4
+  },
+  {
+   "id": "na-03",
+   "type": "na",
+   "question": "What does the Gita say about using social media?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 5,
+   "tool_rounds_metric": 2,
+   "answer_chars": 2520,
+   "answer_words": 414,
+   "interp_words": 178,
+   "cited": 10,
+   "server_seconds": 20.492,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 6,
+    "output": 1451,
+    "cache_read": 22136,
+    "cache_creation": 7159
+   },
+   "cost": {
+    "input": 2.4e-05,
+    "output": 0.02902,
+    "cache_read": 0.0044272,
+    "cache_creation": 0.035795
+   },
+   "cost_by_kind": {
+    "agent": 0.0692662
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 6,
+     "output": 1451,
+     "cache_read": 22136,
+     "cache_creation": 7159
+    }
+   },
+   "model_rounds": 3,
+   "tool_rounds": 2,
+   "tools": {
+    "get_range": 5
+   },
+   "tool_result_chars": {
+    "get_range": 12456
+   },
+   "final_output": 1440,
+   "final_text_chars": 2479,
+   "toolturn_output": 11,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1689,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 58,
+        "end": 68
+       },
+       "result_chars": 3780
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 13,
+        "end": 17
+       },
+       "result_chars": 1562
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 24,
+        "end": 36
+       },
+       "result_chars": 4242
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 12,
+        "start": 16,
+        "end": 20
+       },
+       "result_chars": 1506
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 3,
+     "cache_read": 6342,
+     "cache_creation": 4799,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 6,
+        "start": 15,
+        "end": 18
+       },
+       "result_chars": 1366
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 1440,
+     "cache_read": 11141,
+     "cache_creation": 671,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 20.41,
+   "cost_total": 0.0692662,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 5
+  },
+  {
+   "id": "na-04",
+   "type": "na",
+   "question": "What parenting techniques does the Gita recommend for teenagers?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 3,
+   "tool_rounds_metric": 1,
+   "answer_chars": 1814,
+   "answer_words": 288,
+   "interp_words": 153,
+   "cited": 5,
+   "server_seconds": 18.767,
+   "calls": {
+    "agent": 1
+   },
+   "tokens": {
+    "input": 4,
+    "output": 1037,
+    "cache_read": 11000,
+    "cache_creation": 5787
+   },
+   "cost": {
+    "input": 1.6e-05,
+    "output": 0.02074,
+    "cache_read": 0.0022,
+    "cache_creation": 0.028935
+   },
+   "cost_by_kind": {
+    "agent": 0.051891
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 4,
+     "output": 1037,
+     "cache_read": 11000,
+     "cache_creation": 5787
+    }
+   },
+   "model_rounds": 2,
+   "tool_rounds": 1,
+   "tools": {
+    "get_range": 3
+   },
+   "tool_result_chars": {
+    "get_range": 9360
+   },
+   "final_output": 1029,
+   "final_text_chars": 1808,
+   "toolturn_output": 8,
+   "rewrite_seconds": 0.0,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 8,
+     "cache_read": 4653,
+     "cache_creation": 1694,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 3,
+        "start": 19,
+        "end": 27
+       },
+       "result_chars": 3175
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 18,
+        "start": 61,
+        "end": 66
+       },
+       "result_chars": 2379
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 2,
+        "start": 1,
+        "end": 11
+       },
+       "result_chars": 3806
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 1029,
+     "cache_read": 6347,
+     "cache_creation": 4093,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 18.64,
+   "cost_total": 0.051891,
+   "retries": 0,
+   "rewrites": 0,
+   "tool_calls": 3
+  },
+  {
+   "id": "na-05",
+   "type": "na",
+   "question": "Does the Gita say whether eating meat is allowed?",
+   "direct": false,
+   "attempts": 1,
+   "tool_calls_metric": 7,
+   "tool_rounds_metric": 3,
+   "answer_chars": 1778,
+   "answer_words": 304,
+   "interp_words": 138,
+   "cited": 7,
+   "server_seconds": 28.786,
+   "calls": {
+    "agent": 1,
+    "rewrite": 3
+   },
+   "tokens": {
+    "input": 14,
+    "output": 1869,
+    "cache_read": 33976,
+    "cache_creation": 11112
+   },
+   "cost": {
+    "input": 5.599999999999999e-05,
+    "output": 0.03738,
+    "cache_read": 0.006795200000000001,
+    "cache_creation": 0.05556
+   },
+   "cost_by_kind": {
+    "agent": 0.0694256,
+    "rewrite": 0.0303656
+   },
+   "tokens_by_kind": {
+    "agent": {
+     "input": 8,
+     "output": 1429,
+     "cache_read": 30868,
+     "cache_creation": 6928
+    },
+    "rewrite": {
+     "input": 6,
+     "output": 440,
+     "cache_read": 3108,
+     "cache_creation": 4184
+    }
+   },
+   "model_rounds": 4,
+   "tool_rounds": 3,
+   "tools": {
+    "hybrid_search": 3,
+    "get_range": 3,
+    "keyword_search": 1
+   },
+   "tool_result_chars": {
+    "hybrid_search": 5178,
+    "get_range": 4519,
+    "keyword_search": 1302
+   },
+   "final_output": 1347,
+   "final_text_chars": 1720,
+   "toolturn_output": 82,
+   "rewrite_seconds": 12.56,
+   "rounds": [
+    {
+     "call": "agent",
+     "n": 1,
+     "input": 2,
+     "output": 10,
+     "cache_read": 4653,
+     "cache_creation": 1696,
+     "tools": [
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "foods dear to the pure, rajasic, tamasic food stale putrid",
+        "limit": 6
+       },
+       "result_chars": 1819
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "offer a leaf, a flower, a fruit, water with devotion",
+        "limit": 4
+       },
+       "result_chars": 1472
+      },
+      {
+       "name": "hybrid_search",
+       "input": {
+        "query": "harmlessness, not eating too much, moderate in food",
+        "limit": 6
+       },
+       "result_chars": 1887
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 2,
+     "input": 2,
+     "output": 48,
+     "cache_read": 6349,
+     "cache_creation": 2479,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 17,
+        "start": 6,
+        "end": 11
+       },
+       "result_chars": 1926
+      },
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 9,
+        "start": 24,
+        "end": 27
+       },
+       "result_chars": 1476
+      },
+      {
+       "name": "keyword_search",
+       "input": {
+        "query": "harmlessness",
+        "limit": 5
+       },
+       "result_chars": 1302
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 3,
+     "input": 2,
+     "output": 24,
+     "cache_read": 8828,
+     "cache_creation": 2210,
+     "tools": [
+      {
+       "name": "get_range",
+       "input": {
+        "chapter": 16,
+        "start": 1,
+        "end": 3
+       },
+       "result_chars": 1117
+      }
+     ]
+    },
+    {
+     "call": "agent",
+     "n": 4,
+     "input": 2,
+     "output": 1347,
+     "cache_read": 11038,
+     "cache_creation": 543,
+     "tools": []
+    }
+   ],
+   "cli_seconds": 41.28,
+   "cost_total": 0.0997912,
+   "retries": 0,
+   "rewrites": 3,
+   "tool_calls": 7
+  }
+ ]
+}

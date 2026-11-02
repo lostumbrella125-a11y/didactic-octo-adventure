@@ -1,0 +1,215 @@
+{
+ "constants": {
+  "IN": 4e-06,
+  "OUT": 2e-05,
+  "READ": 2.0000000000000002e-07,
+  "WRITE": 4.9999999999999996e-06,
+  "H_IN": 1.0000000000000001e-07,
+  "H_OUT": 5e-07,
+  "H_READ": 1e-08,
+  "CHARS_PER_TOKEN_ANSWER": 2.44,
+  "CHARS_PER_TOKEN_TOOL": 2.28,
+  "SDK_COST": 0.038,
+  "SDK_SECONDS": 12.5,
+  "S_PER_1K_OUT": 10.5,
+  "S_PER_ROUND": [
+   0.6,
+   2.3
+  ],
+  "S_PER_REWRITE": 1.5,
+  "API_REWRITE_TOKENS": [
+   816,
+   110
+  ]
+ },
+ "baseline": {
+  "cli_mean_usd": 0.05148,
+  "sdk_mean_usd": 0.038,
+  "n": 50,
+  "final_output_tokens_mean": 932,
+  "est_text_tokens_mean": 729,
+  "tool_result_tokens_mean": 2897,
+  "interp_words_mean": 152,
+  "chars_per_word": 5.87,
+  "round1_cost_mean": 0.00115
+ },
+ "attribution": {
+  "final answer output, visible text (est.)": {
+   "usd_per_answer": 0.01458,
+   "pct_cli": 28.3,
+   "pct_sdk": 38.4
+  },
+  "final answer output, hidden thinking (est.)": {
+   "usd_per_answer": 0.00406,
+   "pct_cli": 7.9,
+   "pct_sdk": 10.7
+  },
+  "tool results written to cache": {
+   "usd_per_answer": 0.01447,
+   "pct_cli": 28.1,
+   "pct_sdk": 38.1
+  },
+  "first-round prompt write (system + question)": {
+   "usd_per_answer": 0.00873,
+   "pct_cli": 17.0,
+   "pct_sdk": 23.0
+  },
+  "other cache writes (earlier turns re-sent)": {
+   "usd_per_answer": 0.0,
+   "pct_cli": 0.0,
+   "pct_sdk": 0.0
+  },
+  "cache reads (prefix re-read every round)": {
+   "usd_per_answer": 0.00286,
+   "pct_cli": 5.6,
+   "pct_sdk": 7.5
+  },
+  "tool-call turns output": {
+   "usd_per_answer": 0.00035,
+   "pct_cli": 0.7,
+   "pct_sdk": 0.9
+  },
+  "query rewrite calls": {
+   "usd_per_answer": 0.00352,
+   "pct_cli": 6.8,
+   "pct_sdk": 9.3
+  },
+  "validator retries": {
+   "usd_per_answer": 0.00201,
+   "pct_cli": 3.9,
+   "pct_sdk": 5.3
+  },
+  "direct-lookup calls, input side": {
+   "usd_per_answer": 0.0009,
+   "pct_cli": 1.7,
+   "pct_sdk": 2.4
+  }
+ },
+ "attribution_sum": 0.05148,
+ "levers": {
+  "shorter answers: interp ~50 words (short)": {
+   "usd_per_answer": 0.00491,
+   "pct_cli": 9.5,
+   "pct_sdk": 12.9,
+   "output_tokens_saved": 246,
+   "seconds_saved_api": 2.6
+  },
+  "shorter answers: interp ~100 words": {
+   "usd_per_answer": 0.0025,
+   "pct_cli": 4.9,
+   "pct_sdk": 6.6,
+   "output_tokens_saved": 125,
+   "seconds_saved_api": 1.3
+  },
+  "prefetch retrieval before the agent": {
+   "usd_per_answer": -0.00968,
+   "pct_cli": -18.8,
+   "pct_sdk": -25.5,
+   "agent_answers": 46,
+   "first_round_has_search": 14,
+   "first_round_search_only": 3,
+   "prefetch_tokens_added": 1027
+  },
+  "skip query rewriting in agent searches": {
+   "usd_per_answer": 0.00352,
+   "pct_cli": 6.8,
+   "pct_sdk": 9.3,
+   "api_equivalent": {
+    "usd_per_answer": 0.00186,
+    "pct_cli": 3.6,
+    "pct_sdk": 4.9
+   },
+   "rewrite_calls_per_answer": 0.34,
+   "seconds_saved_api": 0.5,
+   "haiku_rewriter_instead_api": {
+    "usd_per_answer": 0.00181,
+    "pct_cli": 3.5,
+    "pct_sdk": 4.8
+   }
+  },
+  "leaner tool results: drop repeated context sentences": {
+   "usd_per_answer": 0.00292,
+   "pct_cli": 5.7,
+   "pct_sdk": 7.7,
+   "fraction_of_tool_text": 0.202
+  },
+  "leaner tool results: drop verses already sent": {
+   "usd_per_answer": 0.00104,
+   "pct_cli": 2.0,
+   "pct_sdk": 2.7,
+   "fraction_of_tool_text": 0.072
+  },
+  "leaner tool results: speaker/addressee/chapter once per range (not per verse)": {
+   "usd_per_answer": 0.00174,
+   "pct_cli": 3.4,
+   "pct_sdk": 4.6,
+   "fraction_of_tool_text": 0.12
+  },
+  "leaner tool results: narrower neighbour window (mean 7.1 -> 5 verses)": {
+   "usd_per_answer": 0.00372,
+   "pct_cli": 7.2,
+   "pct_sdk": 9.8,
+   "fraction_of_tool_text": 0.257
+  },
+  "one fewer tool round (answers with 2+ rounds)": {
+   "usd_per_answer": 0.00351,
+   "pct_cli": 6.8,
+   "pct_sdk": 9.2,
+   "answers_affected": 22,
+   "seconds_saved_api_mean": [
+    0.3,
+    1.0
+   ]
+  },
+  "route 'dl' questions to Haiku": {
+   "usd_per_answer": 0.00604,
+   "pct_cli": 11.7,
+   "pct_sdk": 15.9,
+   "questions": 10,
+   "mean_cost_opus": 0.0313
+  },
+  "route 'tp' questions to Haiku": {
+   "usd_per_answer": 0.01443,
+   "pct_cli": 28.0,
+   "pct_sdk": 38.0,
+   "questions": 15,
+   "mean_cost_opus": 0.0498
+  },
+  "route 'sc' questions to Haiku": {
+   "usd_per_answer": 0.00319,
+   "pct_cli": 6.2,
+   "pct_sdk": 8.4,
+   "questions": 5,
+   "mean_cost_opus": 0.033
+  },
+  "direct-lookup shares the agent's cached prefix (API)": {
+   "usd_per_cold_direct_lookup": 0.013,
+   "upper_bound": {
+    "usd_per_answer": 0.00104,
+    "pct_cli": 2.0,
+    "pct_sdk": 2.7
+   }
+  },
+  "CLI-only first-round re-write (not in production)": {
+   "usd_per_answer": 0.00614,
+   "pct_cli": 11.9,
+   "pct_sdk": 16.2
+  },
+  "wider direct-lookup detection (verse questions via agent today)": {
+   "usd_per_answer": 0.00254,
+   "pct_cli": 4.9,
+   "pct_sdk": 6.7,
+   "verse_questions_missed": 6,
+   "mean_cost_agent": 0.0397,
+   "mean_cost_direct": 0.0186,
+   "mean_output_agent": 670,
+   "mean_output_direct": 369
+  },
+  "lower effort / less thinking (final turn)": {
+   "usd_per_answer": 0.00203,
+   "pct_cli": 3.9,
+   "pct_sdk": 5.3,
+   "note": "assumes half the estimated thinking tokens go"
+  }
+ }
+}
