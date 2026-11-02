@@ -1,7 +1,7 @@
 # Verification
 
 Gita chatbot MVP (native Android app + self-hosted backend), branch `claude/peaceful-johnson-gdbxm6`.
-Contract: [`docs/CONTRACT.md`](docs/CONTRACT.md) (1.1). Date: 2026-11-01.
+Contract: [`docs/CONTRACT.md`](docs/CONTRACT.md) (1.1). Date: 2026-11-01; SDK backend runs against the real API: 2026-11-02.
 
 ## Summary
 
@@ -12,17 +12,24 @@ Contract: [`docs/CONTRACT.md`](docs/CONTRACT.md) (1.1). Date: 2026-11-01.
 | Lint / types | ruff clean on every file this work added or changed; mypy clean for `src/pipeline` and `server/gita_server` |
 | Android | `./gradlew assembleDebug lintDebug testDebugUnitTest bundleRelease`: BUILD SUCCESSFUL; 115 unit tests (72 of them screenshots); signed AAB verifies (`jar verified`) |
 | Deployment | `deploy/test/verify.sh --real`: 31 passed, 0 failed (reviewer, fresh build of `db94885`) |
-| E2E, real model | `e2e/run_e2e.py`: 12/12 steps (`e2e/results/e2e-run.json`). **The agent behind the API was the Claude Code CLI backend**, see open issue 1 |
-| E2E, Docker stack | 12/12 with `--fake-pipeline` (`e2e/results/e2e-docker-fake.json`). No real-model answers through Docker, see open issue 2 |
-| English eval | Passes every bar: grounding failures 0, must-have recall 96.7%, not_addressed 5/5, typo mentions 0 |
-| Multilingual eval | All 9 sets ready (hi, Hinglish, ta, te, kn, ml, mr, bn, gu) |
+| Live tests, SDK | `ANTHROPIC_API_KEY=… GITA_AGENT_BACKEND=api python3 -m pytest -m live tests/pipeline/test_live.py -s`: **4 passed** (135 s), every answer `backend: api` (`reports/sdk/live-answers.jsonl`) |
+| E2E, real model | SDK backend, local server: **12/12** (`e2e/results/e2e-sdk-local.json`). CLI backend, earlier run: 12/12 (`e2e/results/e2e-run.json`) |
+| E2E, Docker stack | SDK backend, real pipeline through Caddy (`http://127.0.0.1`): **12/12** (`e2e/results/e2e-docker-sdk.json`). Fake pipeline: 12/12 (`e2e/results/e2e-docker-fake.json`). See open issue 2 |
+| English eval | CLI backend: passes every bar. **SDK backend: does not pass.** Grounding failures 0 and typo mentions 0, but must-have recall is 94.4% (CLI: 96.7%) and not_addressed is 4/5. Two more SDK runs: 95.6% and 95.6%, both 5/5. See open issue 1 |
+| Multilingual eval | All 9 sets ready (hi, Hinglish, ta, te, kn, ml, mr, bn, gu), with the CLI backend and with the SDK backend |
+| Prompt caching, SDK | `cache_read_input_tokens` > 0 on every agent model call after the first, except the first direct lookup of a session (live: 22/22 calls after the first; evals: 872/872, cache already warm; E2E: 19/20). Open issue 1 has the per-request numbers |
 
-**Most important caveat.** This sandbox has no `ANTHROPIC_API_KEY`. So every real-model answer behind
-the HTTP API (E2E and both evals) came from the pipeline's `cli` backend. That backend uses the
-same prompts, tools, validator, renderer and SSE events, but runs the agent through an
-authenticated Claude Code CLI. The production `api` backend (Anthropic SDK, prompt caching,
-`src/pipeline/api_backend.py`) is covered only by unit tests with a scripted fake client. It has
-never called the real API. The first thing to do with a key is open issue 1.
+**Most important caveat.** The production `api` backend (Anthropic SDK, `src/pipeline/api_backend.py`) has
+now answered against the real API: live tests, E2E locally and through Docker, and both evals. It is
+grounded (0 grounding failures in 330 eval answers) and works in all 9 languages, and it is faster and
+cheaper than the CLI backend. **It does not meet the English recall bar.** In three SDK runs, must-have recall was
+94.4%, 95.6% and 95.6%, against 96.7% for the CLI run (CLI runs on 2026-11-01: 96.7–97.8%). That is one or
+two must-have verses out of 45 questions. In every run the model cited a neighbouring verse instead
+(ls-11: 2.33 instead of 2.31; ls-10: 16.13–15 instead of 16.4). Both backends get the same tools,
+lean results and query rewriting. Raising the effort to `high` did not close the gap. The one
+not_addressed miss (na-04, first run) is a correct answer, "The Gita has no advice on parenting or
+on teenagers", which `eval/score.py`'s English regex doesn't match. The scorer and the bar were left
+unchanged, so this counts as a miss. Details are in open issue 1.
 
 ## English eval through the API (50 questions) vs the last run (r3)
 
@@ -45,9 +52,8 @@ doesn't expose it.
 | Errors | 0/50 | 0/50 | |
 
 Lower cost and fewer tokens come from the lean tool results (id, translation, speaker, chapter,
-context only) and fewer tool calls. Cost is what the CLI reports. With the `api` backend, prompt
-caching on the system prompt and tool definitions should lower it further, but that is unmeasured
-(open issue 1). Time to first SSE status event was 0.01–0.03 s (E2E `first_status_s`).
+context only) and fewer tool calls. Cost is what the CLI reports. The SDK backend's measured numbers
+are in "CLI backend vs SDK backend" below. Time to first SSE status event was 0.01–0.03 s (E2E `first_status_s`).
 
 ## Multilingual eval (20 questions × 9 language sets)
 
@@ -84,25 +90,154 @@ pass bar unchanged (`aaeb145`):
 `eval/score.py`'s not_addressed check is an English regex, so it is reported for other languages but
 not counted in the pass bar.
 
+## CLI backend vs SDK backend (2026-11-02)
+
+The same 50 English questions and 20 × 9 translated questions, through the HTTP API, scored with the same
+`eval/score.py` / `score_ml.py` and the hidden key. CLI numbers come from the existing files
+(`eval/results/run-api-2026-11-01/`, `eval/scores/scores-api-2026-11-01.json`,
+`eval/scores/ml/scores-ml-2026-11-01.json`). SDK files: `eval/results/run-sdk-2026-11-02/`,
+`eval/scores/scores-sdk-2026-11-02{,-medium-2,-high}.json`, `eval/scores/ml/scores-ml-sdk-2026-11-02.{json,md}`.
+SDK run 1 is the production configuration (`GITA_AGENT_EFFORT=medium`) and is the SDK run of record. Runs 2
+and 3 are fix attempts (open issue 1). Same model in every run: `claude-opus-5-5`. Time is client-measured until
+`done`. Tokens are per answer, summed over its model calls (agent and query rewriting): input / output /
+cache read / cache creation.
+
+| | CLI (2026-11-01) | **SDK run 1** (medium) | SDK run 2 (medium) | SDK run 3 (high) | Bar |
+|---|---|---|---|---|---|
+| **English, 50 questions** | | | | | |
+| Grounding failures | 0 | **0** | 0 | 0 | 0 |
+| Must-have recall | 96.7% | **94.4%** ✗ | 95.6% ✗ | 95.6% ✗ | ≥ CLI (96.7%) |
+| not_addressed | 5/5 | **4/5** ✗ | 5/5 | 5/5 | 5/5 |
+| Typo / stored-text mentions | 0 | **0** | 0 | 0 | 0 |
+| Citation precision | 83.2% | 85.4% | 83.3% | 82.7% | |
+| Mean / worst time per answer | 18.8 s / 39.4 s | **12.5 s / 25.2 s** | 12.7 s / 26.7 s | 15.3 s / 36.6 s | |
+| Mean / worst cost per answer | $0.067 / $0.143 (re-priced: $0.051 / $0.107) | **$0.038 / $0.082** | $0.037 / $0.072 | $0.048 / $0.129 | |
+| Mean tokens per answer | 6 / 1,055 / 15,793 / 5,330 | **193 / 1,003 / 12,165 / 2,980** | 225 / 1,033 / 12,485 / 2,628 | 496 / 1,207 / 15,508 / 3,691 | |
+| Total tokens, 50 answers | 284 / 52,769 / 789,670 / 266,512 | **9,632 / 50,145 / 608,256 / 148,992** | 11,236 / 51,645 / 624,238 / 131,379 | 24,776 / 60,338 / 775,392 / 184,554 | |
+| Errors | 0/50 | 0/50 | 0/50 | 0/50 | |
+| **Multilingual, 20 × 9 = 180** | | | | | |
+| Grounding failures | 0 | **0** | | | 0 |
+| Language sets ready | 9/9 | **9/9** | | | 9/9 |
+| Recall range across sets (same 20 ids) | 94.4–97.2% | 91.7–97.2% | | | within 10 pts of English |
+| Mean / worst time per answer | 27.6 s / 51.1 s | **21.3 s / 46.4 s** | | | |
+| Mean / worst cost per answer | $0.088 / $0.197 (re-priced: $0.071 / $0.155) | **$0.060 / $0.144** | | | |
+| Mean tokens per answer | 6 / 1,924 / 15,288 / 5,813 | **312 / 1,975 / 13,033 / 3,396** | | | |
+| Total tokens, 180 answers | 1,002 / 346,334 / 2,751,895 / 1,046,313 | **56,104 / 355,443 / 2,346,013 / 611,248** | | | |
+
+Cost: the CLI column is what the CLI reported. The CLI writes its cache with the 1-hour TTL, billed at 2 × input,
+so its cache creation costs more than the SDK's 5-minute writes. "Re-priced" puts the CLI's tokens through
+`src/pipeline/usage.py`, the same price table the SDK numbers use (1.25 × input for cache writes), so the
+two columns can be compared directly. The SDK's higher uncached input comes from the query-rewrite calls
+(~860 tokens each, too short to cache) and the uncached per-request system block. With the CLI, both of
+these sit inside its cached prompt. With the SDK, answers took 34% less time on average in English and 23%
+less in the multilingual set. Re-priced, they cost 25% less in English and 15% less in the multilingual
+set. English recall is 1–2 must-have verses lower in every SDK run.
+
 ## Open issues
 
-1. **Anthropic SDK backend never run against the real API (FAIL-UNVERIFIABLE).** No API key here. With a key:
-   `GITA_AGENT_BACKEND=api python3 -m pytest -m live tests/pipeline/test_live.py -s`, then
-   `e2e/run_e2e.py` against a server with `GITA_AGENT_BACKEND=api`, then rerun the evals (commands in
-   `eval/multilingual/README.md`). Check that the stream events and `fallbacks` / `tool_choice: none`
-   are accepted, and that `usage.cache_read_input_tokens` > 0 from the second request on.
-   **Attempted 2026-11-01 (follow-up session): still not run.** The session that was meant to run it
-   had no `ANTHROPIC_API_KEY` in its environment, and `api.anthropic.com` bypasses the proxy, so no key
-   was injected there either. `GITA_AGENT_BACKEND=api python3 -m pytest -m live tests/pipeline/test_live.py -s`
-   gave 4 failed: each request ended in `service_unavailable` with 0 model calls, logged as
-   `TypeError: Could not resolve authentication method`. The SDK E2E, the Docker real-pipeline E2E, both
-   SDK evals, the cache-hit check and the CLI vs SDK comparison table are therefore still open. No SDK
-   numbers are reported anywhere in this file. A key set in the environment settings reaches only
-   sessions started after it was added.
-2. **No real-model answers through the Docker stack (FAIL-UNVERIFIABLE).** The Docker image runs only the `api` backend.
-   Here it was verified with the fake pipeline: E2E 12/12, `verify.sh --real` 31/31. Without a key the
-   stack returns a clean `503 service_unavailable`. With a key: `./deploy/local-up.sh`, then
-   `e2e/run_e2e.py --base-url http://127.0.0.1 --users-db <copy of the users volume>`.
+1. **Anthropic SDK backend against the real API: run 2026-11-02. Works; English recall bar not met (OPEN).**
+   Key passed per command as `ANTHROPIC_API_KEY="$GITA_ANTHROPIC_API_KEY"` and never written to the repo.
+   Per-call usage was logged by wrapping `pipeline.usage.Usage.add` (`reports/sdk/calllog.py`, server started with
+   `reports/sdk/serve.py`), so no product code changed. The logs are `reports/sdk/*-calls.jsonl`, summarised in
+   `reports/sdk/summary.json` (`python3 reports/sdk/summarize.py`).
+   - **Live tests:** `GITA_AGENT_BACKEND=api python3 -m pytest -m live tests/pipeline/test_live.py -s` gave
+     **4 passed** in 135.7 s (8 answers, `reports/sdk/live-answers.jsonl`), every one `backend: api`, none redacted.
+   - **E2E, local server** (`GITA_AGENT_BACKEND=api`, `RATE_LIMIT_PER_DAY=8`): **12/12** (`e2e/results/e2e-sdk-local.json`).
+   - **Stream and request shape:** the real API accepted `betas=[server-side-fallback-2026-07-01]`, `fallbacks="default"`,
+     `output_config.effort`, top-level `cache_control` and the system/tool cache breakpoints on every request
+     (over 1,000 logged model calls across the live tests, local E2E and evals, 0 API errors). No fallback was triggered (all 330 eval answers were served by
+     `claude-opus-5-5`). The forced final round (`tool_choice: none` after 8 tool rounds) never came up in real
+     runs. The most rounds any answer used was 5, so that path is still covered only by unit tests.
+     Validation retries: 32/330 answers took 2 attempts (CLI: 24/230). 0 redactions.
+   - **English eval:** **not passed.** Grounding failures 0 and typo mentions 0 in all three runs. Must-have recall
+     was 94.4% / 95.6% / 95.6% against the CLI's 96.7% (comparison table below). Fix attempts (3 of 5): (1) a
+     second full run with the same settings, to measure variance: 95.6%; (2) a full run with `GITA_AGENT_EFFORT=high`
+     (the CLI backend passes no effort flag, so it runs at the CLI's default): 95.6%, slower and dearer;
+     (3) a check that both backends see the same thing: same `gita_search.lean` results, same tool definitions,
+     query rewriting active (87 rewrite calls). Missed must-haves, SDK: ls-02 2.11, ls-03 3.8, ls-10 16.4, ls-11 2.31,
+     ls-13 2.27 (run 1); CLI run: ls-02 2.11, ls-03 3.8, ls-13 2.27. In each SDK miss the model cited a neighbouring verse
+     (ls-11: 2.33 and 2.38; ls-10: 16.13–15 and 13.7–8). I stopped there. The remaining levers are prompt edits aimed at
+     specific answer-key verses, which would be fitting the prompt to the test set. not_addressed was 4/5 in run 1:
+     na-04 opens "The Gita has no advice on parenting or on teenagers", which `NA_RE` doesn't match (runs 2 and 3:
+     5/5). Neither the scorer nor the bar was changed. **What a human should decide:** whether a 1–2 verse
+     recall gap (in 45 scored questions) blocks the SDK backend, and whether `NA_RE` should accept "has no advice on".
+   - **Multilingual eval:** all 9 sets **ready** (`eval/scores/ml/scores-ml-sdk-2026-11-02.md`), compared against the SDK
+     English run.
+   - **Prompt caching: works; one cold miss per session on the first direct lookup.** Every agent call after the
+     first in a session read from the cache: live 22/22, evals 872/872 (cache already warm from the E2E run),
+     E2E 19/20. The exception is the first direct lookup ("2.47") in both E2E runs: `cache_read` 0,
+     `cache_creation` 2,709. The direct-lookup call sends no tools, so the cached tools + core-prompt prefix isn't a
+     prefix of it. The next direct lookup (18.66) read 2,315 from its own cache entry. The 87 query-rewrite calls
+     never read the cache, because their prompt (~860 input tokens) is below the minimum cacheable length.
+     Possible fix, not made (it changes the direct-lookup request): send the tools with `tool_choice: none` on
+     direct lookups too, so they share the agent's cached prefix.
+
+   Live tests, per model call (one row = one Messages API request, in order):
+
+   | Call | Input | Output | Cache read | Cache creation |
+   |---|---|---|---|---|
+   | 1 | 4 | 267 | 0 | 4362 |
+   | 2 | 2 | 453 | 4362 | 1543 |
+   | 3 | 2 | 91 | 5905 | 3411 |
+   | 4 | 2 | 684 | 9316 | 883 |
+   | 5 | 4 | 247 | 4362 | 675 |
+   | 6 | 2 | 179 | 5037 | 2449 |
+   | 7 | 2 | 738 | 7486 | 2455 |
+   | 8 | 4 | 321 | 4127 | 307 |
+   | 9 | 2 | 91 | 4434 | 2448 |
+   | 10 | 2 | 1101 | 6882 | 890 |
+   | 11 | 4 | 249 | 4434 | 1091 |
+   | 12 | 2 | 1207 | 5525 | 1554 |
+   | 13 | 4 | 230 | 4127 | 223 |
+   | 14 | 2 | 465 | 4350 | 1632 |
+   | 15 | 4 | 194 | 4350 | 476 |
+   | 16 | 2 | 91 | 4826 | 243 |
+   | 17 | 2 | 550 | 5069 | 807 |
+   | 18 | 4 | 179 | 4127 | 244 |
+   | 19 | 2 | 361 | 4371 | 1111 |
+   | 20 | 4 | 255 | 4127 | 254 |
+   | 21 | 2 | 179 | 4381 | 2115 |
+   | 22 | 2 | 145 | 6496 | 1720 |
+   | 23 | 2 | 1070 | 8216 | 648 |
+
+   E2E, local server, per answer (`reports/sdk/e2e-local-answer-logs.json`; tokens are summed over the answer's model calls):
+
+   | # | Language | Time | Cost | Input | Output | Cache read | Cache creation |
+   |---|---|---|---|---|---|---|---|
+   | 1 | en | 23.3 s | $0.059 | 826 | 1391 | 21880 | 4602 |
+   | 2 | hi | 10.6 s | $0.030 | 6 | 1017 | 8550 | 1648 |
+   | 3 | ta | 25.7 s | $0.069 | 10 | 2055 | 23686 | 4629 |
+   | 4 | en (direct lookup) | 4.4 s | $0.019 | 4 | 269 | 0 | 2709 |
+   | 5 | en | 23.6 s | $0.074 | 2518 | 1650 | 15198 | 5659 |
+   | 6 | en | 15.3 s | $0.049 | 8 | 1310 | 16997 | 3947 |
+   | 7 | ml | 20.7 s | $0.073 | 839 | 2059 | 16364 | 5029 |
+   | 8 | ml (direct lookup) | 7.3 s | $0.018 | 4 | 726 | 2315 | 503 |
+
+   E2E through Docker, per answer (`reports/sdk/e2e-docker-answer-logs.json`):
+
+   | # | Language | Time | Cost | Input | Output | Cache read | Cache creation |
+   |---|---|---|---|---|---|---|---|
+   | 1 | en | 19.6 s | $0.078 | 826 | 1337 | 17895 | 8946 |
+   | 2 | hi | 16.5 s | $0.053 | 872 | 1503 | 14659 | 3343 |
+   | 3 | ta | 24.2 s | $0.059 | 8 | 1893 | 15551 | 3605 |
+   | 4 | en (direct lookup) | 4.8 s | $0.020 | 4 | 300 | 0 | 2709 |
+   | 5 | en | 21.6 s | $0.077 | 2511 | 1738 | 15189 | 5762 |
+   | 6 | en | 19.0 s | $0.059 | 10 | 1837 | 16522 | 3690 |
+   | 7 | ml | 20.2 s | $0.076 | 840 | 2159 | 16617 | 5282 |
+   | 8 | ml (direct lookup) | 7.6 s | $0.019 | 4 | 814 | 2315 | 503 |
+
+   History: on 2026-11-01 a follow-up session had no key, and the same live test gave 4 failed
+   (`TypeError: Could not resolve authentication method`, 0 model calls).
+2. **Real-model answers through the Docker stack: 12/12 (2026-11-02).** `.env` from `.env.example`, with the key and
+   `RATE_LIMIT_PER_DAY=8` (`.env` is git-ignored and was never staged). Images built through the proxy override as
+   `verify.sh` does. Then `./deploy/local-up.sh --no-build`, and `e2e/run_e2e.py --base-url http://127.0.0.1
+   --users-db <host path of the gita_users_data volume, opened read-only>`: **12/12** (`e2e/results/e2e-docker-sdk.json`).
+   The first try failed 4/12 with `APIConnectionError` (`reports/sdk/e2e-docker-sdk-attempt1-tls.json`). This
+   sandbox intercepts outbound TLS, and the image doesn't trust the sandbox CA. That's an artifact of the
+   sandbox, not a product bug: on a normal host the image's CA bundle verifies api.anthropic.com. For the run, a
+   compose override that wasn't committed mounted `/root/.ccr/ca-bundle.crt` into the backend and set
+   `SSL_CERT_FILE`, through `COMPOSE_FILE=docker-compose.yml:<override>`. The Docker answers matched the local
+   ones in shape and cost (table above).
 3. **App not run on a device or emulator (FAIL-UNVERIFIABLE).** There is no KVM here. What was checked instead:
    Robolectric unit, ViewModel and screenshot tests, and the Android `ContractTest` against the real
    local backend (`-PcontractBaseUrl`): full flow and 429 passed, and the mock-only SSE error-hook test
@@ -223,7 +358,7 @@ Lines marked "done after round 2" were PENDING at round 2 and are completed by t
   - history and feedback
 
   The script checks schemas, verse-card completeness, the validator on the stored placeholder answer, langdetect, and leak markers (`e2e/run_e2e.py:49`). The server behind it ran with `GITA_AGENT_BACKEND=cli`.
-- [FAIL-UNVERIFIABLE] "Run the full stack locally with docker compose" + E2E: the Docker E2E (`e2e/results/e2e-docker-fake.json`, re-run: 12/12, ok) used `--fake-pipeline`, so no model content was checked through Docker. With no ANTHROPIC_API_KEY, Docker can only run the `api` backend, which cannot answer here. **What a human should do:** with a key, run `./deploy/local-up.sh` and then `e2e/run_e2e.py --base-url https://localhost …`.
+- [FAIL-UNVERIFIABLE] "Run the full stack locally with docker compose" + E2E: the Docker E2E (`e2e/results/e2e-docker-fake.json`, re-run: 12/12, ok) used `--fake-pipeline`, so no model content was checked through Docker. With no ANTHROPIC_API_KEY, Docker can only run the `api` backend, which cannot answer here. **What a human should do:** with a key, run `./deploy/local-up.sh` and then `e2e/run_e2e.py --base-url https://localhost …`. **Update 2026-11-02:** done with the real pipeline: `e2e/results/e2e-docker-sdk.json`, 12/12 (open issue 2).
 - [FAIL-UNVERIFIABLE] "Run the app against the real local backend end to end": there is no emulator, and no earlier evidence that anyone did this. What I checked instead: Android `ContractTest` with `-PcontractBaseUrl=http://localhost:8000` (the real server, CLI agent) → 3 passed, 0 failed, 2 skipped (the rate-limit test needs ≤3/day; one test needs a mock-only hook). The same test against a real server with `GITA_AGENT_BACKEND=fake` fails at `ContractTest.kt:171` (`expected ta but was en`), because `FakePipeline` labels its English meaning line `"en"`. That is a fake-data artifact, not an app bug, but it means `-PcontractBaseUrl` cannot be pointed at a fake-backed server.
 - [PASS] Release AAB and debug APK built: `app-release.aab` (`jarsigner -verify` → "jar verified"; signer CN=Gita Chat Upload) and `app-debug.apk`, both rebuilt by me.
 - [PASS] English eval pass bar (`eval/scores/scores-api-2026-11-01.json`): grounding_failures 0, must_have_recall 0.9667 (≥ 95%), not_addressed 5/5, stored_text_mentions (typos) 0, errors 0/50. Caveat: CLI agent behind the HTTP API.
@@ -235,9 +370,9 @@ Lines marked "done after round 2" were PENDING at round 2 and are completed by t
 
 ### Backend
 - [PASS] Uses the repo's language (Python, FastAPI); question in, rendered answer out over SSE: `server/gita_server/app.py:236`, `ask.py`. Checked live with my own `fake`-backend server on :8031.
-- [FAIL-UNVERIFIABLE] Agent calls the Claude API directly via the Anthropic SDK: the code is in `src/pipeline/api_backend.py:132` (`client.beta.messages.stream`). Installed anthropic 2.3.0 accepts every kwarg it uses (`output_config`, `fallbacks`, `cache_control`, `betas`). But every real answer in the repo (E2E and evals) went through `GITA_AGENT_BACKEND=cli`. A missing key gives `service_unavailable` (verified on :8033). **Needs:** one small live run with an API key: `GITA_AGENT_BACKEND=api pytest -m live tests/pipeline/test_live.py`, plus a couple of E2E questions.
+- [FAIL-UNVERIFIABLE] Agent calls the Claude API directly via the Anthropic SDK: the code is in `src/pipeline/api_backend.py:132` (`client.beta.messages.stream`). Installed anthropic 2.3.0 accepts every kwarg it uses (`output_config`, `fallbacks`, `cache_control`, `betas`). But every real answer in the repo (E2E and evals) went through `GITA_AGENT_BACKEND=cli`. A missing key gives `service_unavailable` (verified on :8033). **Needs:** one small live run with an API key: `GITA_AGENT_BACKEND=api pytest -m live tests/pipeline/test_live.py`, plus a couple of E2E questions. **Update 2026-11-02:** run against the real API: live tests 4 passed, E2E 12/12 locally and through Docker, both evals (open issue 1).
 - [PASS] Same tools, rules, validator and renderer: `core.py` uses `validator.Validator`, `render.Renderer`, and `gita_search` tools via `tools.py`.
-- [PASS] Prompt caching on the system prompt and tools: `api_backend.py:127` (CORE_PROMPT `cache_control`), `tools.py:102-104` (last tool), and the `test_cache_control_on_system_prompt_and_tools` and `test_cached_prefix_shared_across_users_and_languages` tests. Real cache hit rates were not measured, since the API was never called.
+- [PASS] Prompt caching on the system prompt and tools: `api_backend.py:127` (CORE_PROMPT `cache_control`), `tools.py:102-104` (last tool), and the `test_cache_control_on_system_prompt_and_tools` and `test_cached_prefix_shared_across_users_and_languages` tests. Real cache hit rates were not measured, since the API was never called. **Update 2026-11-02:** measured. Cache reads > 0 on every agent call after the first, except the first direct lookup of a session (open issue 1).
 - [PASS] Search tools return only id/translation/speaker/chapter/context, and the renderer still shows full verses: `src/gita_search/lean.py:18` `SEARCH_FIELDS`, and `test_tool_results_are_lean`. get_verse/get_range also return the addressee (documented in `lean.py`), which goes slightly beyond the literal list but is harmless.
 - [PASS] Direct-lookup shortcut with one model call and no tools: `src/pipeline/direct.py` detection (localized "chapter N verse M", Indic digits), `core.py:118-124`, `api_backend._single` (`tools=False`), and `test_direct_lookup_is_one_call_without_tools`. E2E "2.47" got 1 cited verse in 8.4 s.
 - [PASS] Secrets come from .env and are never committed: `.env` is gitignored, `.env.example` has empty values, and `git log -S sk-ant` finds only test fixtures. `android/keystore.properties` and `local.properties` are ignored (`git check-ignore`).

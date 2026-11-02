@@ -1,0 +1,448 @@
+{
+ "en": {
+  "cli": {
+   "n": 50,
+   "mean_s": 18.8,
+   "worst_s": 39.4,
+   "mean_cost": 0.0669,
+   "worst_cost": 0.1435,
+   "total_cost": 3.35,
+   "mean_tokens": {
+    "input": 6,
+    "output": 1055,
+    "cache_read": 15793,
+    "cache_creation": 5330
+   },
+   "total_tokens": {
+    "input": 284,
+    "output": 52769,
+    "cache_read": 789670,
+    "cache_creation": 266512
+   },
+   "answers_cache_read_0": []
+  },
+  "sdk_medium_1": {
+   "n": 50,
+   "mean_s": 12.5,
+   "worst_s": 25.2,
+   "mean_cost": 0.0382,
+   "worst_cost": 0.0817,
+   "total_cost": 1.91,
+   "mean_tokens": {
+    "input": 193,
+    "output": 1003,
+    "cache_read": 12165,
+    "cache_creation": 2980
+   },
+   "total_tokens": {
+    "input": 9632,
+    "output": 50145,
+    "cache_read": 608256,
+    "cache_creation": 148992
+   },
+   "answers_cache_read_0": []
+  },
+  "sdk_medium_2": {
+   "n": 50,
+   "mean_s": 12.7,
+   "worst_s": 26.7,
+   "mean_cost": 0.0372,
+   "worst_cost": 0.0725,
+   "total_cost": 1.86,
+   "mean_tokens": {
+    "input": 225,
+    "output": 1033,
+    "cache_read": 12485,
+    "cache_creation": 2628
+   },
+   "total_tokens": {
+    "input": 11236,
+    "output": 51645,
+    "cache_read": 624238,
+    "cache_creation": 131379
+   },
+   "answers_cache_read_0": []
+  },
+  "sdk_high": {
+   "n": 50,
+   "mean_s": 15.3,
+   "worst_s": 36.6,
+   "mean_cost": 0.0477,
+   "worst_cost": 0.1288,
+   "total_cost": 2.38,
+   "mean_tokens": {
+    "input": 496,
+    "output": 1207,
+    "cache_read": 15508,
+    "cache_creation": 3691
+   },
+   "total_tokens": {
+    "input": 24776,
+    "output": 60338,
+    "cache_read": 775392,
+    "cache_creation": 184554
+   },
+   "answers_cache_read_0": []
+  }
+ },
+ "ml": {
+  "cli": {
+   "n": 180,
+   "mean_s": 27.6,
+   "worst_s": 51.1,
+   "mean_cost": 0.0881,
+   "worst_cost": 0.1968,
+   "total_cost": 15.85,
+   "mean_tokens": {
+    "input": 6,
+    "output": 1924,
+    "cache_read": 15288,
+    "cache_creation": 5813
+   },
+   "total_tokens": {
+    "input": 1002,
+    "output": 346334,
+    "cache_read": 2751895,
+    "cache_creation": 1046313
+   },
+   "answers_cache_read_0": [
+    "dl-04",
+    "dl-04",
+    "dl-03",
+    "dl-04",
+    "dl-04",
+    "dl-03",
+    "dl-04",
+    "dl-04",
+    "dl-04"
+   ]
+  },
+  "sdk": {
+   "n": 180,
+   "mean_s": 21.3,
+   "worst_s": 46.4,
+   "mean_cost": 0.0603,
+   "worst_cost": 0.1445,
+   "total_cost": 10.86,
+   "mean_tokens": {
+    "input": 312,
+    "output": 1975,
+    "cache_read": 13033,
+    "cache_creation": 3396
+   },
+   "total_tokens": {
+    "input": 56104,
+    "output": 355443,
+    "cache_read": 2346013,
+    "cache_creation": 611248
+   },
+   "answers_cache_read_0": []
+  }
+ },
+ "calls": {
+  "e2e-calls": {
+   "calls": 26,
+   "agent_calls": 21,
+   "rewrite_calls": 5,
+   "agent_calls_cache_read_0_positions": [
+    11
+   ],
+   "agent_calls_from_2nd_with_cache_read": 19,
+   "first_10_agent_calls": [
+    {
+     "input": 4,
+     "output": 78,
+     "cache_read": 4127,
+     "cache_creation": 214
+    },
+    {
+     "input": 2,
+     "output": 267,
+     "cache_read": 4341,
+     "cache_creation": 1020
+    },
+    {
+     "input": 2,
+     "output": 198,
+     "cache_read": 5361,
+     "cache_creation": 2690
+    },
+    {
+     "input": 2,
+     "output": 741,
+     "cache_read": 8051,
+     "cache_creation": 678
+    },
+    {
+     "input": 4,
+     "output": 179,
+     "cache_read": 4127,
+     "cache_creation": 296
+    },
+    {
+     "input": 2,
+     "output": 838,
+     "cache_read": 4423,
+     "cache_creation": 1352
+    },
+    {
+     "input": 4,
+     "output": 159,
+     "cache_read": 4127,
+     "cache_creation": 308
+    },
+    {
+     "input": 2,
+     "output": 107,
+     "cache_read": 4435,
+     "cache_creation": 2676
+    },
+    {
+     "input": 2,
+     "output": 128,
+     "cache_read": 7111,
+     "cache_creation": 902
+    },
+    {
+     "input": 2,
+     "output": 1661,
+     "cache_read": 8013,
+     "cache_creation": 743
+    }
+   ],
+   "total": {
+    "input": 4215,
+    "output": 10477,
+    "cache_read": 104990,
+    "cache_creation": 28726
+   }
+  },
+  "eval-calls": {
+   "calls": 818,
+   "agent_calls": 731,
+   "rewrite_calls": 87,
+   "agent_calls_cache_read_0_positions": [],
+   "agent_calls_from_2nd_with_cache_read": 730,
+   "first_10_agent_calls": [
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4127,
+     "cache_creation": 222
+    },
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4127,
+     "cache_creation": 214
+    },
+    {
+     "input": 4,
+     "output": 351,
+     "cache_read": 2315,
+     "cache_creation": 401
+    },
+    {
+     "input": 4,
+     "output": 352,
+     "cache_read": 2315,
+     "cache_creation": 402
+    },
+    {
+     "input": 2,
+     "output": 398,
+     "cache_read": 4349,
+     "cache_creation": 752
+    },
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4127,
+     "cache_creation": 233
+    },
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4127,
+     "cache_creation": 216
+    },
+    {
+     "input": 2,
+     "output": 390,
+     "cache_read": 4341,
+     "cache_creation": 705
+    },
+    {
+     "input": 4,
+     "output": 314,
+     "cache_read": 2315,
+     "cache_creation": 403
+    },
+    {
+     "input": 2,
+     "output": 327,
+     "cache_read": 4360,
+     "cache_creation": 833
+    }
+   ],
+   "total": {
+    "input": 76972,
+    "output": 457233,
+    "cache_read": 3578507,
+    "cache_creation": 891619
+   }
+  },
+  "eval-high-calls": {
+   "calls": 170,
+   "agent_calls": 141,
+   "rewrite_calls": 29,
+   "agent_calls_cache_read_0_positions": [],
+   "agent_calls_from_2nd_with_cache_read": 140,
+   "first_10_agent_calls": [
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4349,
+     "cache_creation": 0
+    },
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4341,
+     "cache_creation": 0
+    },
+    {
+     "input": 4,
+     "output": 352,
+     "cache_read": 2716,
+     "cache_creation": 0
+    },
+    {
+     "input": 4,
+     "output": 317,
+     "cache_read": 2717,
+     "cache_creation": 0
+    },
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4360,
+     "cache_creation": 0
+    },
+    {
+     "input": 2,
+     "output": 409,
+     "cache_read": 4341,
+     "cache_creation": 705
+    },
+    {
+     "input": 2,
+     "output": 526,
+     "cache_read": 4349,
+     "cache_creation": 752
+    },
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4343,
+     "cache_creation": 0
+    },
+    {
+     "input": 4,
+     "output": 91,
+     "cache_read": 4345,
+     "cache_creation": 0
+    },
+    {
+     "input": 2,
+     "output": 304,
+     "cache_read": 4360,
+     "cache_creation": 833
+    }
+   ],
+   "total": {
+    "input": 24776,
+    "output": 60338,
+    "cache_read": 775392,
+    "cache_creation": 184554
+   }
+  },
+  "live-calls": {
+   "calls": 23,
+   "agent_calls": 23,
+   "rewrite_calls": 0,
+   "agent_calls_cache_read_0_positions": [
+    1
+   ],
+   "agent_calls_from_2nd_with_cache_read": 22,
+   "first_10_agent_calls": [
+    {
+     "input": 4,
+     "output": 267,
+     "cache_read": 0,
+     "cache_creation": 4362
+    },
+    {
+     "input": 2,
+     "output": 453,
+     "cache_read": 4362,
+     "cache_creation": 1543
+    },
+    {
+     "input": 2,
+     "output": 91,
+     "cache_read": 5905,
+     "cache_creation": 3411
+    },
+    {
+     "input": 2,
+     "output": 684,
+     "cache_read": 9316,
+     "cache_creation": 883
+    },
+    {
+     "input": 4,
+     "output": 247,
+     "cache_read": 4362,
+     "cache_creation": 675
+    },
+    {
+     "input": 2,
+     "output": 179,
+     "cache_read": 5037,
+     "cache_creation": 2449
+    },
+    {
+     "input": 2,
+     "output": 738,
+     "cache_read": 7486,
+     "cache_creation": 2455
+    },
+    {
+     "input": 4,
+     "output": 321,
+     "cache_read": 4127,
+     "cache_creation": 307
+    },
+    {
+     "input": 2,
+     "output": 91,
+     "cache_read": 4434,
+     "cache_creation": 2448
+    },
+    {
+     "input": 2,
+     "output": 1101,
+     "cache_read": 6882,
+     "cache_creation": 890
+    }
+   ],
+   "total": {
+    "input": 62,
+    "output": 9347,
+    "cache_read": 116310,
+    "cache_creation": 31541
+   }
+  }
+ }
+}
