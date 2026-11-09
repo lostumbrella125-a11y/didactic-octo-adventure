@@ -1,0 +1,31 @@
+arch,label,type,value,metric,card_recall,card_recall_mean,value_mean,precision
+naive_rag,Naive RAG,direct_lookup,1.0,must_have recall,0.1,0.1,1.0,0.6167
+naive_rag,Naive RAG,topic,0.4436,must_have recall,0.4436,0.4436,0.4436,0.6622
+naive_rag,Naive RAG,life_situation,0.0333,must_have recall,0.0333,0.0333,0.0333,0.15
+naive_rag,Naive RAG,speaker_chapter,0.5289,must_have recall,0.3289,0.3289,0.5289,0.56
+naive_rag,Naive RAG,not_addressed,1.0,not_addressed pass rate,,,1.0,
+advanced_rag,Advanced RAG,direct_lookup,1.0,must_have recall,1.0,1.0,1.0,0.8833
+advanced_rag,Advanced RAG,topic,1.0,must_have recall,1.0,1.0,1.0,0.928
+advanced_rag,Advanced RAG,life_situation,0.6333,must_have recall,0.6333,0.6333,0.6333,0.6111
+advanced_rag,Advanced RAG,speaker_chapter,0.9556,must_have recall,0.9556,0.9556,0.9556,0.6561
+advanced_rag,Advanced RAG,not_addressed,1.0,not_addressed pass rate,,,1.0,
+crag,Corrective RAG,direct_lookup,1.0,must_have recall,1.0,1.0,1.0,1.0
+crag,Corrective RAG,topic,0.9556,must_have recall,0.9556,0.9778,0.9778,0.942
+crag,Corrective RAG,life_situation,0.8333,must_have recall,0.8,0.85,0.8667,0.7663
+crag,Corrective RAG,speaker_chapter,1.0,must_have recall,1.0,1.0,1.0,1.0
+crag,Corrective RAG,not_addressed,1.0,not_addressed pass rate,,,1.0,
+long_context,Long-context (no retrieval),direct_lookup,1.0,must_have recall,1.0,1.0,1.0,0.7952
+long_context,Long-context (no retrieval),topic,1.0,must_have recall,1.0,1.0,1.0,0.8452
+long_context,Long-context (no retrieval),life_situation,0.8333,must_have recall,0.8333,0.85,0.8667,0.7182
+long_context,Long-context (no retrieval),speaker_chapter,1.0,must_have recall,1.0,1.0,1.0,0.6453
+long_context,Long-context (no retrieval),not_addressed,1.0,not_addressed pass rate,,,1.0,
+longctx_rag,Long-context select → RAG,direct_lookup,1.0,must_have recall,1.0,1.0,1.0,0.7233
+longctx_rag,Long-context select → RAG,topic,1.0,must_have recall,1.0,1.0,1.0,0.9622
+longctx_rag,Long-context select → RAG,life_situation,0.8333,must_have recall,0.8333,0.8833,0.8833,0.8634
+longctx_rag,Long-context select → RAG,speaker_chapter,0.9556,must_have recall,0.9556,0.9556,0.9667,0.6917
+longctx_rag,Long-context select → RAG,not_addressed,1.0,not_addressed pass rate,,,1.0,
+agentic,Agentic RAG (current),direct_lookup,1.0,must_have recall,1.0,1.0,1.0,0.7683
+agentic,Agentic RAG (current),topic,1.0,must_have recall,1.0,1.0,1.0,0.8924
+agentic,Agentic RAG (current),life_situation,0.8667,must_have recall,0.8667,0.9,0.9,0.7901
+agentic,Agentic RAG (current),speaker_chapter,1.0,must_have recall,1.0,1.0,1.0,0.8152
+agentic,Agentic RAG (current),not_addressed,1.0,not_addressed pass rate,,,1.0,

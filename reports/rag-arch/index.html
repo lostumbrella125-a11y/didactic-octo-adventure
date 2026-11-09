@@ -1,0 +1,476 @@
+<meta name="dash-one-writer">
+<style>
+  .ra { --ra-gap: var(--cds-gap-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .ra h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .ra h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .ra p { margin: 0; max-width: 72ch; line-height: 1.5; }
+  .ra .ra-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ra .ra-lede { font-size: var(--cds-font-size-body); }
+  .ra .ra-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .ra .ra-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--cds-gap-md); }
+  .ra .ra-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+  .ra .ra-tile .ra-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .ra .ra-tile .ra-lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  .ra section { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+  .ra .ra-chart { position: relative; min-height: 220px; min-width: 0; }
+  .ra .ra-chart svg { display: block; overflow: visible; }
+  .ra .ra-chart text { font-family: var(--font-anthropic-sans); }
+  .ra .ra-axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .ra .ra-axis path, .ra .ra-axis line { stroke: var(--cds-chart-axis); }
+  .ra .ra-grid line { stroke: var(--cds-chart-grid); }
+  .ra .ra-grid path { display: none; }
+  .ra .ra-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .ra .ra-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .ra .ra-sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .ra .ra-sw-sq { border-radius: 2px; }
+  .ra .ra-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); color: var(--color-fg); max-width: 260px; z-index: 5; line-height: 1.4; }
+  .ra .ra-tip b { font-weight: var(--cds-font-weight-medium); }
+  .ra .ra-tablewrap { overflow-x: auto; min-width: 0; }
+  .ra table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .ra th, .ra td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .ra th:first-child, .ra td:first-child { text-align: left; }
+  .ra th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+  .ra td.ra-wrap { white-space: normal; min-width: 14ch; text-align: left; }
+  .ra .ra-hl { font-weight: var(--cds-font-weight-medium); }
+  .ra .ra-callout { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+  .ra .ra-callout ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; line-height: 1.45; max-width: 80ch; }
+  .ra details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+  .ra summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .ra details ul { line-height: 1.5; max-width: 80ch; }
+  .ra .ra-cell { stroke: var(--color-bg); stroke-width: 2px; }
+  .ra .ra-fail { color: var(--color-bad); }
+  [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="ra">
+  <header class="ra-head" id="top">
+    <h1>Which RAG architecture should answer Gita questions?</h1>
+    <p class="ra-lede">Same 50-question benchmark, same hidden answer key, same answer prompt, validator and Opus 5.5 model. Only the retrieval architecture changes. <span data-draw="lede">—</span></p>
+    <p class="ra-muted">Run on 9 Nov 2026 through the Claude Code CLI. One run per architecture; earlier agentic runs show about ±2 points of run-to-run noise in recall.</p>
+  </header>
+
+  <div class="ra-tiles" id="tiles">
+    <div class="ra-tile" id="tile-agentic">
+      <span class="ra-lab">Agentic RAG · must-have recall, mean of 2 runs</span>
+      <span class="ra-big" data-draw="t-agentic" data-source="generators" data-field="card_recall_mean" data-where="id=agentic">—</span>
+      <span class="ra-muted">at <span data-draw="t-agentic-cost" data-source="generators" data-field="cost_mean" data-where="id=agentic">—</span> and <span data-draw="t-agentic-s" data-source="generators" data-field="seconds_mean" data-where="id=agentic">—</span> per answer</span>
+    </div>
+    <div class="ra-tile" id="tile-best">
+      <span class="ra-lab">Best non-agentic architecture · recall</span>
+      <span class="ra-big" data-draw="t-best">—</span>
+      <span class="ra-muted" data-draw="t-best-sub">—</span>
+    </div>
+    <div class="ra-tile" id="tile-naive">
+      <span class="ra-lab">Naive RAG (hybrid top 5, one call) · recall</span>
+      <span class="ra-big" data-draw="t-naive" data-source="generators" data-field="card_recall_mean" data-where="id=naive_rag">—</span>
+      <span class="ra-muted">the floor without query understanding</span>
+    </div>
+    <div class="ra-tile" id="tile-ground">
+      <span class="ra-lab">Real grounding failures, every architecture</span>
+      <span class="ra-big" data-draw="t-ground" data-source="c_ground">—</span>
+      <span class="ra-muted"><span data-draw="t-flags" data-source="c_flags">—</span> scorer flags, all reviewed: the model's own phrases in quote marks, never verse text</span>
+    </div>
+  </div>
+
+  <section id="e2e">
+    <h2>End to end: recall and precision of the verses each architecture shows</h2>
+    <p class="ra-muted">Recall: share of the answer key's must-have verses that appear as verse cards. Precision: share of verse cards that the key lists as must-have or acceptable. The four closest architectures ran twice and show the mean; hover for each run. Not-addressed questions are scored separately (all architectures got 5 of 5).</p>
+    <div class="ra-legend" aria-hidden="true">
+      <span><i class="ra-sw" data-draw="sw0"></i>Must-have recall</span>
+      <span><i class="ra-sw" data-draw="sw1"></i>Citation precision</span>
+    </div>
+    <div class="ra-chart" data-draw="dots-e2e" data-source="generators" style="min-height:240px"></div>
+  </section>
+
+  <section id="cost">
+    <h2>Quality against cost per answer</h2>
+    <p class="ra-muted">Each dot is one architecture. Cost is the CLI's reported spend per answer, retrieval calls included. Every CLI call is a cold session that writes its prompt to the 1-hour cache, which inflates the agent most (about 13k cache-write tokens per answer). The same agent cost $0.037 to $0.048 per answer through the production SDK on 2 Nov, so read the horizontal axis as relative. It is logarithmic.</p>
+    <div class="ra-chart" data-draw="scatter" data-source="generators" style="min-height:300px"></div>
+  </section>
+
+  <section id="types">
+    <h2>Where the architectures differ: recall by question type</h2>
+    <p class="ra-muted">Direct lookups and topic questions are easy for anything with query understanding. Life-situation questions ("I keep procrastinating…") are where architectures separate. The last column is the share of not-addressed questions answered correctly.</p>
+    <div class="ra-chart" data-draw="heat" data-source="generators_by_type" style="min-height:250px"></div>
+  </section>
+
+  <section id="misses">
+    <h2>Every question an architecture missed</h2>
+    <p class="ra-muted">Must-have verses that did not appear as a verse card, with the run that missed them where an architecture ran twice. A blank cell means it showed all of them. The misses cluster on the same few life-situation questions, and they move between runs. Naive RAG is left out: it misses most questions.</p>
+    <div class="ra-tablewrap" data-draw="misses" data-source="generator_questions"></div>
+  </section>
+
+  <section id="retrieval">
+    <h2>Retrieval stage only: does the right verse make the top 5?</h2>
+    <p class="ra-muted">Eight retrievers ranked by hit@5 (at least one must-have verse in the top 5) with recall@10 (share of must-have verses in the top 10). No answer is written here; this isolates the search step.</p>
+    <div class="ra-legend" aria-hidden="true">
+      <span><i class="ra-sw" data-draw="sw2"></i>hit@5</span>
+      <span><i class="ra-sw" data-draw="sw3"></i>recall@10</span>
+    </div>
+    <div class="ra-chart" data-draw="dots-ret" data-source="retrievers" style="min-height:300px"></div>
+  </section>
+
+  <section id="prior">
+    <h2>The earlier benchmark runs</h2>
+    <p class="ra-muted">Everything in eval/scores before today. All of them are the agentic pipeline: r1 to r3 changed the search tools, the API and SDK runs changed the backend, and the model-compare runs swapped models. Recall here is score.py's (it also counts verse numbers mentioned in prose), so compare it with the score.py column in the table below, not with the card recall above.</p>
+    <div class="ra-chart" data-draw="prior" data-source="prior_runs" style="min-height:300px"></div>
+  </section>
+
+  <section id="table">
+    <h2>All the numbers</h2>
+    <div class="ra-tablewrap">
+      <table data-source="generators" data-row-key="id">
+        <thead><tr>
+          <th data-field="label">Architecture</th>
+          <th data-field="runs">Runs</th>
+          <th data-field="card_recall_mean">Recall, mean</th>
+          <th data-field="card_precision_mean">Precision, mean</th>
+          <th data-field="card_recall">Recall, run 1</th>
+          <th data-field="card_recall_r2">Recall, run 2</th>
+          <th data-field="recall">score.py recall, run 1</th>
+          <th data-field="precision">score.py precision, run 1</th>
+          <th data-field="not_addressed">Not addressed</th>
+          <th data-field="grounding_failures">Scorer flags, run 1</th>
+          <th data-field="grounding_real">Real grounding fails</th>
+          <th data-field="failed_questions">Failed questions, run 1</th>
+          <th data-field="cost_mean_both">$ / answer</th>
+          <th data-field="seconds_mean">Seconds</th>
+          <th data-field="validator_retries">Retries</th>
+        </tr></thead>
+        <tbody data-draw="gen-table"></tbody>
+      </table>
+    </div>
+    <div class="ra-tablewrap">
+      <table data-source="retrievers" data-row-key="id">
+        <thead><tr>
+          <th data-field="label">Retriever</th>
+          <th data-field="family">Family</th>
+          <th data-field="hit5">hit@5</th>
+          <th data-field="hit10">hit@10</th>
+          <th data-field="recall10">recall@10</th>
+          <th data-field="recall10_life_situation">recall@10, life situations</th>
+          <th data-field="cost_mean">$ / query</th>
+          <th data-field="seconds_mean">Seconds</th>
+        </tr></thead>
+        <tbody data-draw="ret-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verdict" class="ra-callout">
+    <h2>What this means for the pipeline</h2>
+    <div data-draw="verdict"></div>
+  </section>
+
+  <details id="method">
+    <summary>How it was run</summary>
+    <ul>
+      <li>Questions: eval/questions.json (10 direct lookups, 15 topics, 15 life situations, 5 speaker/chapter, 5 not addressed). Key: origin/eval-key:eval/answer_key.json, read with git show and never merged.</li>
+      <li>Every generator uses the agent's own answer rules (verse placeholders, three-part structure), then the same validator with one retry and the same renderer as production. Only how the verses reach the model differs.</li>
+      <li>Naive RAG: hybrid BM25 + bge-small embeddings, reciprocal rank fusion, top 5, no routing or rewriting. Advanced RAG: production query rewriting, LLM rerank of the top 30, top 8 plus neighbouring verses as context. Corrective RAG: rewriting, top 10, an LLM grader keeps relevant verses and writes up to 3 follow-up queries for missing parts. Long context: all 700 verses (about 30k tokens) in a cached system prompt, no search. Agentic: the unchanged ClaudeCLIAgent with the gita MCP tools.</li>
+      <li>All calls use Opus 5.5 through the Claude Code CLI (generation at medium effort, rewriting, HyDE, reranking, grading and selection at low effort). Costs are the CLI's reported cost, which prices cache writes at the 1-hour rate; the production SDK uses 5-minute writes and runs cheaper.</li>
+      <li>Not tested: GraphRAG (the Gita is a 700-verse linear text whose only structure is chapter order and speaker, which routing, filters and neighbour expansion already use) and fine-tuned retrievers (no training data beyond the 50 test questions).</li>
+      <li>Code: eval/rag_arch/. Raw answers: eval/results/rag-arch-2026-11-09/. Scores: eval/scores/rag-arch-2026-11-09.json.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  window.RA = (() => {
+    const pct = (v) => (v == null || v === '' ? '—' : `${Math.round(+v * 1000) / 10}%`);
+    const usd = (v) => (v == null || v === '' ? '—' : `$${(+v).toFixed(+v < 0.01 ? 4 : 3)}`);
+    const sec = (v) => (v == null || v === '' ? '—' : `${(+v).toFixed(1)} s`);
+    const rows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+    const TYPES = [['direct_lookup', 'Direct lookup'], ['topic', 'Topic'], ['life_situation', 'Life situation'], ['speaker_chapter', 'Speaker / chapter'], ['not_addressed', 'Not addressed']];
+    function tip(box) {
+      let t = box.querySelector('.ra-tip');
+      if (!t) { t = document.createElement('div'); t.className = 'ra-tip'; t.hidden = true; box.appendChild(t); }
+      return {
+        show(ev, lines) {
+          t.replaceChildren(...lines.map((l, i) => { const e = document.createElement(i ? 'div' : 'b'); e.textContent = l; return e; }));
+          t.hidden = false;
+          const r = box.getBoundingClientRect(); const w = t.offsetWidth; const h = t.offsetHeight;
+          let x = ev.clientX - r.left + 12; let y = ev.clientY - r.top + 12;
+          if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12);
+          if (y + h > r.height + 40) y = Math.max(0, ev.clientY - r.top - h - 12);
+          t.style.left = `${x}px`; t.style.top = `${y}px`;
+        },
+        hide() { t.hidden = true; },
+      };
+    }
+    function placeholder(el, d) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'ra-muted'; p.textContent = d && d.status === 'error' ? 'Failed to load' : '—'; el.appendChild(p); }
+    function labelWidth(svg, texts) {
+      const g = svg.append('g').attr('class', 'ra-axis');
+      let m = 0; texts.forEach((s) => { const n = g.append('text').text(s); m = Math.max(m, n.node().getComputedTextLength()); });
+      g.remove(); return m;
+    }
+    function dotplot(el, src, items, series, opts = {}) {
+      const W = el.clientWidth || 600;
+      const svg = d3.select(el).append('svg').attr('width', '100%').attr('role', 'img').attr('aria-label', opts.aria || '');
+      const narrow = W < 520;
+      const lw = narrow ? 0 : Math.min(W * 0.42, labelWidth(svg, items.map((d) => d.label)) + 14);
+      const rowH = narrow ? 46 : 32; const top = 22; const H = top + items.length * rowH + 8;
+      svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+      const lo = opts.lo ?? Math.max(0, Math.floor((d3.min(items, (d) => d3.min(series, (s) => +d[s.key])) - 0.05) * 10) / 10);
+      const x = d3.scaleLinear().domain([lo, 1]).range([lw + 8, W - 58]);
+      svg.append('g').attr('class', 'ra-grid').attr('transform', `translate(0,${top - 6})`).call(d3.axisTop(x).ticks(narrow ? 4 : 6).tickSize(-(H - top)).tickFormat(''));
+      svg.append('g').attr('class', 'ra-axis').attr('transform', `translate(0,${top - 6})`).call(d3.axisTop(x).ticks(narrow ? 4 : 6).tickFormat(d3.format('.0%'))).call((g) => g.select('.domain').remove());
+      const t = tip(el);
+      items.forEach((d, i) => {
+        const y0 = top + i * rowH + (narrow ? 30 : rowH / 2);
+        const emph = opts.emph ? opts.emph(d) : true;
+        svg.append('text').attr('x', narrow ? x(lo) : 0).attr('y', narrow ? y0 - 16 : y0 + 4).text(d.label)
+          .style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', emph && opts.emph ? '600' : '400');
+        const vals = series.map((s) => +d[s.key]);
+        svg.append('line').attr('x1', x(d3.min(vals))).attr('x2', x(d3.max(vals))).attr('y1', y0).attr('y2', y0).style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+        series.forEach((s, j) => {
+          svg.append('circle').attr('cx', x(+d[s.key])).attr('cy', y0).attr('r', 6).style('fill', dash.colors[s.c]).style('stroke', 'var(--color-bg)').style('stroke-width', 2).style('opacity', emph ? 1 : 0.55)
+            .attr('data-source', src).attr('data-field', s.key).attr('data-where', `id=${d.id}`);
+        });
+        const best = series[0];
+        svg.append('text').attr('x', W - 2).attr('y', y0 + 4).text(pct(d[best.key])).attr('text-anchor', 'end').style('font-variant-numeric', 'tabular-nums')
+          .style('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)');
+        svg.append('rect').attr('x', 0).attr('y', y0 - rowH / 2).attr('width', W).attr('height', rowH).style('fill', 'transparent')
+          .on('pointermove', (ev) => t.show(ev, [d.label, ...series.map((s) => `${s.name}: ${pct(d[s.key])}`), ...(opts.extra ? opts.extra(d) : [])]))
+          .on('pointerleave', () => t.hide());
+      });
+    }
+    return { pct, usd, sec, rows, TYPES, tip, placeholder, dotplot };
+  })();
+
+  dash.calc('c_ground', {
+    title: 'Real grounding failures, all architectures',
+    description: 'Sum of grounding_real: score.py flags that remained after reading each flagged quote (none did).',
+    inputs: ['generators'],
+    fn: (generators) => generators.reduce((s, g) => s + (+g.grounding_real || 0), 0),
+  });
+  dash.calc('c_flags', {
+    title: 'Scorer grounding flags, both runs',
+    description: 'Sum of score.py grounding flags over all architectures and both runs, before review.',
+    inputs: ['generators'],
+    fn: (generators) => generators.reduce((s, g) => s + (+g.grounding_failures || 0) + (+g.grounding_flags_r2 || 0), 0),
+  });
+  dash.calc('c_best', {
+    title: 'Best non-agentic architecture',
+    description: 'The non-agentic end-to-end architecture with the highest mean verse-card recall (ties broken by precision).',
+    inputs: ['generators'],
+    fn: (generators) => {
+      const r = generators.filter((g) => g.id !== 'agentic').sort((a, b) => (+b.card_recall_mean - +a.card_recall_mean) || (+b.card_precision_mean - +a.card_precision_mean))[0];
+      return r ? [{ id: r.id, label: r.label, card_recall: +r.card_recall_mean, card_precision: +r.card_precision_mean, cost_mean: +r.cost_mean_both, seconds_mean: +r.seconds_mean }] : [];
+    },
+  });
+
+  ['sw0', 'sw1', 'sw2', 'sw3'].forEach((n, i) => dash.draw(n, (el) => { el.style.background = dash.colors[i % 2]; }));
+
+  const one = (src, field, fmt) => (el) => {
+    const r = RA.rows(src); const where = el.getAttribute('data-where');
+    if (!r) { el.textContent = '—'; return; }
+    const [k, v] = (where || '').split('=');
+    const row = where ? r.find((x) => String(x[k]) === v) : r[0];
+    el.textContent = row ? fmt(row[field]) : '—';
+  };
+  dash.draw('t-agentic', one('generators', 'card_recall_mean', RA.pct));
+  dash.draw('t-agentic-cost', one('generators', 'cost_mean', RA.usd));
+  dash.draw('t-agentic-s', one('generators', 'seconds_mean', RA.sec));
+  dash.draw('t-naive', one('generators', 'card_recall_mean', RA.pct));
+  dash.draw('t-ground', (el) => { const d = dash.data('c_ground'); el.textContent = d.status === 'ok' && d.data != null ? String(d.data) : '—'; });
+  dash.draw('t-flags', (el) => { const d = dash.data('c_flags'); el.textContent = d.status === 'ok' && d.data != null ? String(d.data) : '—'; });
+  dash.draw('t-best', (el) => {
+    const d = dash.data('c_best'); const r = d.status === 'ok' && d.data && d.data[0];
+    el.replaceChildren(); if (!r) { el.textContent = '—'; return; }
+    const s = document.createElement('span'); s.textContent = RA.pct(r.card_recall);
+    s.setAttribute('data-source', 'c_best'); s.setAttribute('data-field', 'card_recall'); s.setAttribute('data-row', '0'); el.appendChild(s);
+  });
+  dash.draw('t-best-sub', (el) => {
+    const d = dash.data('c_best'); const r = d.status === 'ok' && d.data && d.data[0];
+    el.textContent = r ? `${r.label}, ${RA.pct(r.card_precision)} precision, ${RA.usd(r.cost_mean)} per answer` : '—';
+  });
+
+  dash.draw('lede', (el) => {
+    const g = RA.rows('generators'); if (!g) { el.textContent = '—'; return; }
+    const byId = Object.fromEntries(g.map((r) => [r.id, r]));
+    const a = byId.agentic; const sorted = [...g].sort((x, y) => (+y.card_recall_mean - +x.card_recall_mean) || (+y.card_precision_mean - +x.card_precision_mean));
+    const rank = sorted.findIndex((r) => r.id === 'agentic') + 1;
+    const top = sorted[0]; const lc = byId.long_context; const cr = byId.crag;
+    let s;
+    if (!a) { el.textContent = '—'; return; }
+    const close = sorted.filter((r) => r.id !== 'agentic' && Math.abs(+r.card_recall_mean - +a.card_recall_mean) <= 0.025);
+    const names = close.map((r) => `${r.label} (${RA.pct(r.card_recall_mean)})`);
+    const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+    if (rank === 1 && !close.length) s = `Agentic RAG leads on recall (${RA.pct(a.card_recall_mean)}); no other architecture comes within 2.5 points.`;
+    else if (rank === 1) s = `Agentic RAG has the highest recall (${RA.pct(a.card_recall_mean)}, mean of two runs) and precision, but ${list} are within 2.5 points, which is inside run-to-run noise. It is the best choice on quality, not a clear winner.`;
+    else s = `${top.label} beats agentic RAG on recall: ${RA.pct(top.card_recall_mean)} against ${RA.pct(a.card_recall_mean)}.`;
+    el.textContent = s;
+  });
+
+  dash.draw('dots-e2e', (el) => {
+    const d = dash.data('generators'); el.replaceChildren();
+    if (d.status !== 'ok') { RA.placeholder(el, d); return; }
+    const items = [...d.data].sort((a, b) => (+b.card_recall_mean - +a.card_recall_mean) || (+b.card_precision_mean - +a.card_precision_mean))
+      .map((r) => ({ ...r, label: +r.runs > 1 ? r.label : `${r.label} (1 run)` }));
+    RA.dotplot(el, 'generators', items, [{ key: 'card_recall_mean', name: 'Must-have recall', c: 0 }, { key: 'card_precision_mean', name: 'Citation precision', c: 1 }], {
+      aria: 'Dot plot of must-have recall and citation precision for each end-to-end RAG architecture',
+      emph: (r) => r.id === 'agentic',
+      extra: (r) => [r.how, +r.runs > 1 ? `Run 1: ${RA.pct(r.card_recall)} / ${RA.pct(r.card_precision)} · run 2: ${RA.pct(r.card_recall_r2)} / ${RA.pct(r.card_precision_r2)}` : 'One run', `Cost ${RA.usd(r.cost_mean_both)} · ${RA.sec(r.seconds_mean)} per answer`],
+    });
+  });
+
+  dash.draw('scatter', (el) => {
+    const d = dash.data('generators'); el.replaceChildren();
+    if (d.status !== 'ok') { RA.placeholder(el, d); return; }
+    const W = el.clientWidth || 600; const H = Math.max(280, Math.min(380, W * 0.55));
+    const m = { l: 48, r: 24, t: 16, b: 40 };
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Scatter of verse-card recall against cost per answer for each architecture');
+    const pts = d.data.map((r) => ({ ...r, c: +r.cost_mean_both, y: +r.card_recall_mean }));
+    const x = d3.scaleLog().domain([d3.min(pts, (p) => p.c) / 1.6, d3.max(pts, (p) => p.c) * 1.6]).range([m.l, W - m.r]);
+    const ylo = Math.max(0, Math.floor((d3.min(pts, (p) => p.y) - 0.05) * 10) / 10);
+    const y = d3.scaleLinear().domain([ylo, 1]).range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'ra-grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'ra-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.0%'))).call((g) => g.select('.domain').remove());
+    const xt = x.ticks(W < 500 ? 3 : 5).filter((v) => [1, 2, 5].includes(+String(v.toExponential()).split('e')[0][0]) && String(v.toExponential()).split('e')[0].length <= 1);
+    svg.append('g').attr('class', 'ra-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(xt.length ? xt : x.ticks(3)).tickFormat((v) => `$${v < 0.01 ? v.toFixed(3) : v.toFixed(2)}`));
+    svg.append('text').attr('x', W - m.r).attr('y', H - 6).attr('text-anchor', 'end').text('cost per answer (log scale)').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)');
+    const t = RA.tip(el);
+    const placed = [];
+    pts.sort((a, b) => a.c - b.c).forEach((p) => {
+      const cx = x(p.c); const cy = y(p.y); const emph = p.id === 'agentic';
+      svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', emph ? 8 : 6).style('fill', emph ? dash.colors[0] : 'var(--cds-chart-muted)').style('stroke', 'var(--color-bg)').style('stroke-width', 2)
+        .attr('data-source', 'generators').attr('data-field', 'card_recall_mean').attr('data-where', `id=${p.id}`);
+      const lab = svg.append('text').text(p.label).style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', emph ? '600' : '400');
+      const tw = lab.node().getComputedTextLength() || p.label.length * 6.5;
+      const cands = [[cx + 12, cy + 4], [cx - 12 - tw, cy + 4], [cx - tw / 2, cy - 14], [cx - tw / 2, cy + 22], [cx + 12, cy - 12], [cx - 12 - tw, cy - 12], [cx + 12, cy + 20], [cx - 12 - tw, cy + 20]];
+      const fits = ([lx, ly]) => lx >= m.l && lx + tw <= W - 2 && ly - 10 >= 0 && ly <= H - m.b - 2
+        && !placed.some((q) => lx < q.x + q.w + 4 && lx + tw + 4 > q.x && ly - 11 < q.y + 2 && ly + 2 > q.y - 11)
+        && !pts.some((o) => Math.abs(x(o.c) - (lx + tw / 2)) < tw / 2 + 6 && Math.abs(y(o.y) - (ly - 4)) < 9);
+      const [lx, ly] = cands.find(fits) || cands[0];
+      lab.attr('x', lx).attr('y', ly);
+      placed.push({ x: lx, y: ly, w: tw });
+      svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 16).style('fill', 'transparent')
+        .on('pointermove', (ev) => t.show(ev, [p.label, `Recall ${RA.pct(p.card_recall_mean)} · precision ${RA.pct(p.card_precision_mean)}`, `${RA.usd(p.cost_mean_both)} per answer (${+p.runs > 1 ? 'mean of 2 runs' : '1 run'})`, `${RA.sec(p.seconds_mean)} mean latency`]))
+        .on('pointerleave', () => t.hide());
+    });
+  });
+
+  dash.draw('heat', (el) => {
+    const d = dash.data('generators_by_type'); const g = dash.data('generators'); el.replaceChildren();
+    if (d.status !== 'ok' || g.status !== 'ok') { RA.placeholder(el, d.status !== 'ok' ? d : g); return; }
+    const order = [...g.data].sort((a, b) => +b.card_recall_mean - +a.card_recall_mean).map((r) => r.id);
+    const labels = Object.fromEntries(g.data.map((r) => [r.id, r.label]));
+    const W = el.clientWidth || 600; const narrow = W < 560;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('role', 'img').attr('aria-label', 'Heatmap of recall by question type and architecture');
+    const tw = (s) => { const n = svg.append('text').text(s).style('font-size', 'var(--cds-font-size-caption)'); const w = n.node().getComputedTextLength(); n.remove(); return w; };
+    const lw = Math.min(W * 0.38, d3.max(order, (id) => tw(labels[id])) + 12);
+    const cols = RA.TYPES; const cw = (W - lw) / cols.length; const ch = 34; const top = narrow ? 44 : 28;
+    const H = top + order.length * ch + 4; svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    cols.forEach(([k, name], j) => {
+      const words = narrow ? name.split(' ') : [name];
+      words.forEach((w, wi) => svg.append('text').attr('x', lw + j * cw + cw / 2).attr('y', 14 + wi * 14).attr('text-anchor', 'middle').text(w).style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)'));
+    });
+    const t = RA.tip(el);
+    order.forEach((id, i) => {
+      svg.append('text').attr('x', 0).attr('y', top + i * ch + ch / 2 + 4).text(labels[id]).style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-weight', id === 'agentic' ? '600' : '400');
+      cols.forEach(([k, name], j) => {
+        const c = d.data.find((r) => r.arch === id && r.type === k); if (!c) return;
+        const v = k === 'not_addressed' ? +c.value_mean : +c.card_recall_mean;
+        const shade = Math.round(15 + 85 * Math.max(0, (v - 0.4) / 0.6));
+        svg.append('rect').attr('class', 'ra-cell').attr('x', lw + j * cw).attr('y', top + i * ch).attr('width', cw).attr('height', ch).attr('rx', 4)
+          .style('fill', `color-mix(in oklab, ${dash.colors[0]} ${shade}%, var(--color-panel))`)
+          .attr('data-source', 'generators_by_type').attr('data-field', k === 'not_addressed' ? 'value_mean' : 'card_recall_mean').attr('data-where', `arch=${id}&type=${k}`)
+          .on('pointermove', (ev) => t.show(ev, [`${labels[id]} · ${name}`, k === 'not_addressed' ? `Answered "not addressed" correctly: ${RA.pct(v)}` : `Card recall ${RA.pct(v)}`, k === 'not_addressed' ? '' : `Run 1 card recall ${RA.pct(c.card_recall)} · score.py recall ${RA.pct(c.value)}`].filter(Boolean)))
+          .on('pointerleave', () => t.hide());
+        svg.append('text').attr('x', lw + j * cw + cw / 2).attr('y', top + i * ch + ch / 2 + 4).attr('text-anchor', 'middle').text(RA.pct(v)).style('pointer-events', 'none')
+          .style('fill', shade > 60 ? 'var(--color-bg)' : 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums');
+      });
+    });
+  });
+
+  dash.draw('misses', (el) => {
+    const d = dash.data('generator_questions'); const g = dash.data('generators'); el.replaceChildren();
+    if (d.status !== 'ok' || g.status !== 'ok') { RA.placeholder(el, d.status !== 'ok' ? d : g); return; }
+    const order = [...g.data].filter((r) => r.id !== 'naive_rag').sort((a, b) => +b.card_recall_mean - +a.card_recall_mean).map((r) => [r.id, r.label]);
+    const byQ = d3.group(d.data.filter((r) => r.arch !== 'naive_rag'), (r) => r.qid);
+    const miss = (r, f) => r && r[f] !== '' && r[f] != null && +r[f] < 1;
+    const qs = [...byQ.keys()].filter((q) => byQ.get(q).some((r) => miss(r, 'card_recall') || miss(r, 'card_recall_r2')));
+    const table = document.createElement('table'); table.setAttribute('data-source', 'generator_questions');
+    const head = table.createTHead().insertRow();
+    ['Question', 'Type', ...order.map((o) => o[1])].forEach((h) => { const th = document.createElement('th'); th.textContent = h; head.appendChild(th); });
+    const tb = table.createTBody();
+    const tname = Object.fromEntries(RA.TYPES);
+    qs.forEach((q) => {
+      const tr = tb.insertRow(); const rs = byQ.get(q);
+      tr.insertCell().textContent = q; tr.insertCell().textContent = tname[rs[0].type] || rs[0].type;
+      order.forEach(([id]) => {
+        const r = rs.find((x) => x.arch === id); const td = tr.insertCell(); td.className = 'ra-wrap';
+        if (!r) return;
+        const two = r.card_recall_r2 !== '' && r.card_recall_r2 != null;
+        const parts = [];
+        if (miss(r, 'card_recall')) parts.push(`${two ? 'run 1: ' : ''}${r.missing_cards}`);
+        if (two && miss(r, 'card_recall_r2')) parts.push(`run 2: ${r.missing_cards_r2}`);
+        if (parts.length) {
+          td.textContent = parts.join(' · '); td.classList.add('ra-fail');
+          td.setAttribute('data-source', 'generator_questions'); td.setAttribute('data-field', 'missing_cards'); td.setAttribute('data-where', `arch=${id}&qid=${q}`);
+        }
+      });
+    });
+    if (!qs.length) { const p = document.createElement('p'); p.textContent = 'No architecture missed a must-have verse.'; el.appendChild(p); return; }
+    el.appendChild(table);
+  });
+
+  dash.draw('dots-ret', (el) => {
+    const d = dash.data('retrievers'); el.replaceChildren();
+    if (d.status !== 'ok') { RA.placeholder(el, d); return; }
+    const items = [...d.data].sort((a, b) => (+b.hit5 - +a.hit5) || (+b.recall10 - +a.recall10));
+    RA.dotplot(el, 'retrievers', items, [{ key: 'hit5', name: 'hit@5', c: 0 }, { key: 'recall10', name: 'recall@10', c: 1 }], {
+      aria: 'Dot plot of hit at 5 and recall at 10 for eight retrievers', lo: 0,
+      emph: (r) => r.id === 'multiquery',
+      extra: (r) => [`${r.family} · life situations recall@10 ${RA.pct(r.recall10_life_situation)}`, `${RA.usd(r.cost_mean)} · ${RA.sec(r.seconds_mean)} per query`],
+    });
+  });
+
+  dash.draw('prior', (el) => {
+    const d = dash.data('prior_runs'); el.replaceChildren();
+    if (d.status !== 'ok') { RA.placeholder(el, d); return; }
+    const items = d.data.map((r, i) => ({ ...r, id: r.label, label: r.label }));
+    RA.dotplot(el, 'prior_runs', items, [{ key: 'recall', name: 'score.py recall', c: 0 }, { key: 'precision', name: 'score.py precision', c: 1 }], {
+      aria: 'Dot plot of recall and precision for each earlier agentic benchmark run',
+      extra: (r) => [`${r.date} · life situations recall ${RA.pct(r.life_situation_recall)}`, `Grounding failures ${r.grounding_failures} · not addressed ${r.not_addressed}`, r.cost_mean ? `${RA.usd(r.cost_mean)} · ${RA.sec(r.seconds_mean)} per answer` : 'no cost recorded'],
+    });
+    el.querySelectorAll('circle').forEach((c) => { c.setAttribute('data-where', `label=${encodeURIComponent(c.getAttribute('data-where').slice(3))}`); });
+  });
+
+  const fmtCell = { card_recall_mean: RA.pct, card_precision_mean: RA.pct, card_recall_r2: RA.pct, cost_mean_both: RA.usd, card_recall: RA.pct, card_precision: RA.pct, recall: RA.pct, precision: RA.pct, cost_mean: RA.usd, seconds_mean: RA.sec, hit5: RA.pct, hit10: RA.pct, recall10: RA.pct, recall10_life_situation: RA.pct };
+  function tableDraw(src, cols, emphId) {
+    return (tb) => {
+      const r = RA.rows(src); tb.replaceChildren(); if (!r) return;
+      r.forEach((row) => {
+        const tr = tb.insertRow(); if (row.id === emphId) tr.className = 'ra-hl';
+        cols.forEach((c) => { const td = tr.insertCell(); td.textContent = (fmtCell[c] || String)(row[c] ?? ''); });
+      });
+    };
+  }
+  dash.draw('gen-table', tableDraw('generators', ['label', 'runs', 'card_recall_mean', 'card_precision_mean', 'card_recall', 'card_recall_r2', 'recall', 'precision', 'not_addressed', 'grounding_failures', 'grounding_real', 'failed_questions', 'cost_mean_both', 'seconds_mean', 'validator_retries'], 'agentic'));
+  dash.draw('ret-table', tableDraw('retrievers', ['label', 'family', 'hit5', 'hit10', 'recall10', 'recall10_life_situation', 'cost_mean', 'seconds_mean'], 'multiquery'));
+
+  window.RA_VERDICT = (g, r, RA) => {
+    const p = RA.pct; const u = RA.usd;
+    const out = [];
+    const a = g.agentic; const lr = g.longctx_rag; const lc = g.long_context; const cr = g.crag; const ad = g.advanced_rag; const nv = g.naive_rag;
+    if (a && lr && lc && cr) out.push(`Is agentic RAG the best? On quality, yes, narrowly. It has the highest recall (${p(a.card_recall_mean)}) and precision (${p(a.card_precision_mean)}). Long-context select → RAG (${p(lr.card_recall_mean)} / ${p(lr.card_precision_mean)}), long context (${p(lc.card_recall_mean)} / ${p(lc.card_precision_mean)}) and corrective RAG (${p(cr.card_recall_mean)} / ${p(cr.card_precision_mean)}) trail by less than the swing between two runs of the same architecture (agentic itself went ${p(a.card_recall)} then ${p(a.card_recall_r2)}).`);
+    if (nv && r.hybrid && r.multiquery && r.hybrid_route) out.push(`Query understanding is what matters, and the agent gets it from its tools. Naive RAG shows only ${p(nv.card_recall_mean)} of must-have verses. At the search step, plain hybrid search puts a must-have verse in the top 5 for ${p(r.hybrid.hit5)} of questions, reference routing lifts that to ${p(r.hybrid_route.hit5)} and LLM query rewriting to ${p(r.multiquery.hit5)}.`);
+    if (r.hyde && r.multiquery) out.push(`HyDE beats the current rewriter at retrieval: ${p(r.hyde.hit5)} hit@5 against ${p(r.multiquery.hit5)}, at about the same cost (${u(r.hyde.cost_mean)} against ${u(r.multiquery.cost_mean)} per query). Asking the model to write Besant-style hypothetical verses matches the 1922 English better than short concept queries. This is the cheapest change to try inside the agent's search tool.`);
+    if (r.longctx_select && lc) out.push(`The whole Gita fits in one prompt (about 30k tokens), and an LLM reading all of it found a must-have verse in its top 5 for ${p(r.longctx_select.hit5)} of questions, with ${p(r.longctx_select.recall10)} recall@10, better than any search pipeline. Answering straight from that prompt costs ${u(lc.cost_mean_both)} per answer, the cheapest of the leading group, but it shows more loosely related verses (precision ${p(lc.card_precision_mean)}).`);
+    if (ad && r.rerank) out.push(`One-shot pipelines are capped by what they retrieve. Advanced RAG reranks well (${p(r.rerank.hit5)} hit@5) but reaches only ${p(ad.card_recall_mean)} recall, because the answer can only use the 8 verses it was handed. The agent and the long-context variants can look further when a question has several parts.`);
+    if (a && lc && lr) out.push(`Recommendation: keep agentic RAG as the default; nothing tested is clearly better. Two follow-ups are worth an A/B run: give the agent's search tool HyDE probes, and add a tool that lets it read the whole Gita for selection (the select → RAG variant matched it at ${u(lr.cost_mean_both)} against ${u(a.cost_mean_both)} per answer in this CLI setup). If cost or latency becomes the priority, long context in one call is the fallback that loses the least quality.`);
+    return out;
+  };
+
+  dash.draw('verdict', (el) => {
+    const g = RA.rows('generators'); const rt = RA.rows('retrievers'); el.replaceChildren();
+    if (!g || !rt) { el.textContent = '—'; return; }
+    const by = Object.fromEntries(g.map((r) => [r.id, r])); const rb = Object.fromEntries(rt.map((r) => [r.id, r]));
+    const items = (window.RA_VERDICT || (() => []))(by, rb, RA);
+    const ul = document.createElement('ul');
+    items.forEach((s) => { const li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+    el.appendChild(ul);
+  });
+</script>

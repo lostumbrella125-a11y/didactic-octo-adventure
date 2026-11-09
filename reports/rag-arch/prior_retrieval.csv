@@ -1,0 +1,4 @@
+label,hit5,hit10,recall10
+"r1 hybrid (no routing, no rewriting)",0.3333,0.5111,0.3777
+"r3 hybrid + routing, rewriting off",0.5778,0.7333,0.6256
+r3 hybrid + routing + rewriting,0.8444,0.9556,0.8864

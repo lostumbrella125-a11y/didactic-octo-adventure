@@ -1,0 +1,13 @@
+label,date,recall,precision,life_situation_recall,not_addressed,grounding_failures,cost_mean,seconds_mean,file
+r1 · CLI agent (first run),2026-11-01,0.9778,0.8964,0.9333,5/5,5,,,eval/scores/scores-2026-11-01.json
+r2 · CLI agent + routing/filters,2026-11-01,0.9778,0.8997,0.9333,5/5,0,0.0833,15.738,eval/scores/scores-2026-11-01-r2-rescored.json
+r3 · CLI agent + rewriting in tools,2026-11-01,0.9667,0.8136,0.9,5/5,4,0.138,20.6034,eval/scores/scores-2026-11-01-r3.json
+API backend (production pipeline),2026-11-01,0.9667,0.8317,0.9,5/5,0,0.0669,18.8083,eval/scores/scores-api-2026-11-01.json
+"SDK backend, effort medium",2026-11-02,0.9444,0.8538,0.8333,5/5,0,0.0382,12.5071,eval/scores/scores-sdk-2026-11-02.json
+"SDK backend, effort medium (repeat)",2026-11-02,0.9556,0.8326,0.8667,5/5,0,0.0372,12.7224,eval/scores/scores-sdk-2026-11-02-medium-2.json
+"SDK backend, effort high",2026-11-02,0.9556,0.8267,0.8667,5/5,0,0.0477,15.2755,eval/scores/scores-sdk-2026-11-02-high.json
+Model compare A · all Opus 5.5,2026-11-02,0.9667,0.8509,0.9,5/5,0,0.0661,21.6509,eval/scores/model-compare-2026-11-02/scores-A-en.json
+Model compare B · all Haiku 5.5,2026-11-02,0.9089,0.9154,0.8333,5/5,0,0.0027,21.6357,eval/scores/model-compare-2026-11-02/scores-B-en.json
+"Model compare C · Haiku rewrite, Opus agent",2026-11-02,0.9778,0.8654,0.9333,5/5,0,0.0572,19.9641,eval/scores/model-compare-2026-11-02/scores-C-en.json
+Today · agentic run 1 (this benchmark),2026-11-09,0.9556,0.8221,0.8667,5/5,0,0.1312,18.5338,eval/scores/rag-arch-2026-11-09.json
+Today · agentic run 2 (this benchmark),2026-11-09,0.9778,0.8406,0.9333,5/5,4,0.1342,19.5336,eval/scores/rag-arch-2026-11-09-rep2.json

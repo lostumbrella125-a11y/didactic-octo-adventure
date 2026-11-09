@@ -1,0 +1,301 @@
+card_recall_r2,missing_cards_r2,arch,label,qid,type,recall,precision,card_recall,failed,missing_cards,missing,off_key,na_ok,cost,seconds
+,,naive_rag,Naive RAG,dl-01,direct_lookup,1.0,0.5,0.0,False,2.47,,18.3,,0.025767,10.83
+,,naive_rag,Naive RAG,dl-02,direct_lookup,1.0,0.3333,0.0,True,18.66,,10.10 4.42,,0.025527,11.87
+,,naive_rag,Naive RAG,dl-03,direct_lookup,1.0,1.0,0.0,False,4.7,,,,0.024399,10.55
+,,naive_rag,Naive RAG,dl-04,direct_lookup,1.0,0.1667,0.0,True,2.22,,4.17 16.24 2.47 5.12 3.42,,0.049467,17.21
+,,naive_rag,Naive RAG,dl-05,direct_lookup,1.0,1.0,1.0,False,,,,,0.021115,6.23
+,,naive_rag,Naive RAG,dl-06,direct_lookup,1.0,1.0,0.0,False,6.5,,,,0.022307,8.48
+,,naive_rag,Naive RAG,dl-07,direct_lookup,1.0,0.5,0.0,False,3.35,,2.7,,0.052979,19.76
+,,naive_rag,Naive RAG,dl-08,direct_lookup,1.0,1.0,0.0,False,11.32,,,,0.024475,8.76
+,,naive_rag,Naive RAG,dl-09,direct_lookup,1.0,0.3333,0.0,True,2.62 2.63,,8.23 8.25 13.4 18.65,,0.022491,8.38
+,,naive_rag,Naive RAG,dl-10,direct_lookup,1.0,0.3333,0.0,True,12.13,,18.65 9.27,,0.024735,9.19
+,,naive_rag,Naive RAG,tp-01,topic,0.5,1.0,0.5,True,2.62 16.21,2.62 16.21,,,0.025935,10.63
+,,naive_rag,Naive RAG,tp-02,topic,1.0,1.0,1.0,False,,,,,0.063187,20.99
+,,naive_rag,Naive RAG,tp-03,topic,0.0,0.0,0.0,True,2.20 2.22 2.23,2.20 2.22 2.23,8.3 13.12 8.6 2.72,,0.032131,13.2
+,,naive_rag,Naive RAG,tp-04,topic,0.5,0.8,0.5,True,6.26,6.26,6.15,,0.026219,9.95
+,,naive_rag,Naive RAG,tp-05,topic,0.0,0.2,0.0,True,6.10 6.11 6.12 6.13,6.10 6.11 6.12 6.13,8.8 6.20 12.12 2.54,,0.030527,12.44
+,,naive_rag,Naive RAG,tp-06,topic,1.0,0.6667,1.0,False,,,6.15,,0.023971,10.93
+,,naive_rag,Naive RAG,tp-07,topic,0.5714,1.0,0.5714,True,12.13 12.15 12.18,12.13 12.15 12.18,,,0.025771,10.46
+,,naive_rag,Naive RAG,tp-08,topic,0.25,0.3333,0.25,True,14.6 14.7 14.8,14.6 14.7 14.8,2.45 14.21,,0.027203,12.43
+,,naive_rag,Naive RAG,tp-09,topic,0.5,0.6,0.5,True,2.47,2.47,4.22 3.26,,0.026811,11.43
+,,naive_rag,Naive RAG,tp-10,topic,0.0,0.3333,0.0,True,18.66,18.66,4.20 16.10,,0.027855,10.95
+,,naive_rag,Naive RAG,tp-11,topic,1.0,1.0,1.0,False,,,,,0.027143,10.54
+,,naive_rag,Naive RAG,tp-12,topic,0.0,0.5,0.0,True,4.7 4.8,4.7 4.8,2.43,,0.028007,10.92
+,,naive_rag,Naive RAG,tp-13,topic,0.0,1.0,0.0,True,2.55 2.56,2.55 2.56,,,0.027651,11.02
+,,naive_rag,Naive RAG,tp-14,topic,1.0,1.0,1.0,False,,,,,0.027391,10.05
+,,naive_rag,Naive RAG,tp-15,topic,0.3333,0.5,0.3333,True,17.21 17.22,17.21 17.22,17.13,,0.058031,19.92
+,,naive_rag,Naive RAG,ls-01,life_situation,0.0,0.3333,0.0,True,2.47 2.48,2.47 2.48,6.34 2.52,,0.021009,11.8
+,,naive_rag,Naive RAG,ls-02,life_situation,0.0,0.0,0.0,True,2.11 2.27,2.11 2.27,2.26 14.3 14.4 6.34,,0.030567,12.21
+,,naive_rag,Naive RAG,ls-03,life_situation,0.0,0.0,0.0,True,3.4 3.8,3.4 3.8,2.6 18.6 18.57,,0.031471,13.14
+,,naive_rag,Naive RAG,ls-04,life_situation,0.0,0.0,0.0,True,17.15,17.15,2.7 18.6 3.2,,0.030823,12.95
+,,naive_rag,Naive RAG,ls-05,life_situation,0.0,0.0,0.0,True,12.18 2.63,12.18 2.63,16.14 16.18,,0.026019,9.5
+,,naive_rag,Naive RAG,ls-06,life_situation,0.5,1.0,0.5,True,6.26,6.26,,,0.026931,10.25
+,,naive_rag,Naive RAG,ls-07,life_situation,0.0,0.0,0.0,True,14.8 18.28,14.8 18.28,3.22 3.24,,0.026335,10.79
+,,naive_rag,Naive RAG,ls-08,life_situation,0.0,0.3333,0.0,True,6.40 9.30,6.40 9.30,18.73 11.51,,0.028115,11.37
+,,naive_rag,Naive RAG,ls-09,life_situation,0.0,0.0,0.0,True,3.35 18.47,3.35 18.47,13.6 6.5 18.6 14.25,,0.027899,12.03
+,,naive_rag,Naive RAG,ls-10,life_situation,0.0,0.3333,0.0,True,13.7 16.4,13.7 16.4,18.58 2.67,,0.027479,11.7
+,,naive_rag,Naive RAG,ls-11,life_situation,0.0,0.25,0.0,True,2.31 2.38,2.31 2.38,1.40 1.42 1.43,,0.033415,14.42
+,,naive_rag,Naive RAG,ls-12,life_situation,0.0,0.0,0.0,True,18.66 2.47,18.66 2.47,6.34 6.26 17.16 16.13,,0.030075,17.17
+,,naive_rag,Naive RAG,ls-13,life_situation,0.0,0.0,0.0,True,2.20 2.27,2.20 2.27,2.26 11.49,,0.028999,12.68
+,,naive_rag,Naive RAG,ls-14,life_situation,0.0,0.0,0.0,True,17.20 17.21,17.20 17.21,16.15 12.19 16.18,,0.029659,16.63
+,,naive_rag,Naive RAG,ls-15,life_situation,0.0,0.0,0.0,True,6.5,6.5,10.11 11.1 3.27 18.6,,0.032311,13.25
+,,naive_rag,Naive RAG,sc-01,speaker_chapter,1.0,0.6,0.0,False,3.1 3.2 3.36,,2.7 18.1,,0.026639,10.7
+,,naive_rag,Naive RAG,sc-02,speaker_chapter,0.0,0.0,0.0,True,6.33 6.34 6.37 6.38 6.39,6.33 6.34 6.37 6.38 6.39,18.73,,0.029503,12.33
+,,naive_rag,Naive RAG,sc-03,speaker_chapter,0.4444,1.0,0.4444,True,1.4 1.6 1.7 1.9 1.11,1.4 1.6 1.7 1.9 1.11,,,0.026155,9.29
+,,naive_rag,Naive RAG,sc-04,speaker_chapter,1.0,0.2,1.0,True,,,11.12 11.14 18.74 18.76,,0.022107,7.94
+,,naive_rag,Naive RAG,sc-05,speaker_chapter,0.2,1.0,0.2,True,18.75 18.76 18.77 18.78,18.75 18.76 18.77 18.78,,,0.023899,7.89
+,,naive_rag,Naive RAG,na-01,not_addressed,,,,False,,,,True,0.019628,10.5
+,,naive_rag,Naive RAG,na-02,not_addressed,,,,False,,,,True,0.025607,9.69
+,,naive_rag,Naive RAG,na-03,not_addressed,,,,False,,,,True,0.026059,9.65
+,,naive_rag,Naive RAG,na-04,not_addressed,,,,False,,,,True,0.026315,10.84
+,,naive_rag,Naive RAG,na-05,not_addressed,,,,False,,,,True,0.026671,9.54
+,,advanced_rag,Advanced RAG,dl-01,direct_lookup,1.0,1.0,1.0,False,,,,,0.021359,7.85
+,,advanced_rag,Advanced RAG,dl-02,direct_lookup,1.0,1.0,1.0,False,,,,,0.019727,8.08
+,,advanced_rag,Advanced RAG,dl-03,direct_lookup,1.0,0.6667,1.0,False,,,4.6,,0.023203,8.2
+,,advanced_rag,Advanced RAG,dl-04,direct_lookup,1.0,1.0,1.0,False,,,,,0.023247,8.73
+,,advanced_rag,Advanced RAG,dl-05,direct_lookup,1.0,1.0,1.0,False,,,,,0.018715,6.97
+,,advanced_rag,Advanced RAG,dl-06,direct_lookup,1.0,1.0,1.0,False,,,,,0.022771,8.38
+,,advanced_rag,Advanced RAG,dl-07,direct_lookup,1.0,0.5,1.0,False,,,3.34,,0.018123,6.32
+,,advanced_rag,Advanced RAG,dl-08,direct_lookup,1.0,0.6667,1.0,False,,,11.31,,0.022883,8.86
+,,advanced_rag,Advanced RAG,dl-09,direct_lookup,1.0,1.0,1.0,False,,,,,0.020347,7.53
+,,advanced_rag,Advanced RAG,dl-10,direct_lookup,1.0,1.0,1.0,False,,,,,0.020491,8.29
+,,advanced_rag,Advanced RAG,tp-01,topic,1.0,1.0,1.0,False,,,,,0.136723,18.12
+,,advanced_rag,Advanced RAG,tp-02,topic,1.0,1.0,1.0,False,,,,,0.085527,11.76
+,,advanced_rag,Advanced RAG,tp-03,topic,1.0,1.0,1.0,False,,,,,0.086919,9.5
+,,advanced_rag,Advanced RAG,tp-04,topic,1.0,1.0,1.0,False,,,,,0.089035,9.2
+,,advanced_rag,Advanced RAG,tp-05,topic,1.0,1.0,1.0,False,,,,,0.085531,10.72
+,,advanced_rag,Advanced RAG,tp-06,topic,1.0,0.8571,1.0,False,,,14.8,,0.089571,11.82
+,,advanced_rag,Advanced RAG,tp-07,topic,1.0,1.0,1.0,False,,,,,0.083795,9.81
+,,advanced_rag,Advanced RAG,tp-08,topic,1.0,1.0,1.0,False,,,,,0.091299,11.14
+,,advanced_rag,Advanced RAG,tp-09,topic,1.0,1.0,1.0,False,,,,,0.095955,12.8
+,,advanced_rag,Advanced RAG,tp-10,topic,1.0,0.7778,1.0,False,,,9.27 18.63,,0.096811,10.77
+,,advanced_rag,Advanced RAG,tp-11,topic,1.0,1.0,1.0,False,,,,,0.090203,10.12
+,,advanced_rag,Advanced RAG,tp-12,topic,1.0,0.5714,1.0,False,,,4.14 10.3 4.15,,0.088207,9.17
+,,advanced_rag,Advanced RAG,tp-13,topic,1.0,1.0,1.0,False,,,,,0.089283,13.23
+,,advanced_rag,Advanced RAG,tp-14,topic,1.0,1.0,1.0,False,,,,,0.085743,10.63
+,,advanced_rag,Advanced RAG,tp-15,topic,1.0,0.7143,1.0,False,,,17.28 17.25,,0.095055,10.74
+,,advanced_rag,Advanced RAG,ls-01,life_situation,0.5,0.8333,0.5,True,2.48,2.48,6.26,,0.088408,10.12
+,,advanced_rag,Advanced RAG,ls-02,life_situation,0.5,0.8333,0.5,True,2.11,2.11,2.26,,0.092495,13.99
+,,advanced_rag,Advanced RAG,ls-03,life_situation,0.5,0.5,0.5,True,3.8,3.8,5.6 2.47 3.19,,0.101703,14.71
+,,advanced_rag,Advanced RAG,ls-04,life_situation,0.0,0.3333,0.0,True,17.15,17.15,18.10 2.56,,0.100439,11.63
+,,advanced_rag,Advanced RAG,ls-05,life_situation,0.5,0.6667,0.5,True,2.63,2.63,5.23 3.43,,0.093659,12.48
+,,advanced_rag,Advanced RAG,ls-06,life_situation,1.0,0.8333,1.0,False,,,6.12,,0.093503,11.41
+,,advanced_rag,Advanced RAG,ls-07,life_situation,0.5,0.5,0.5,True,18.28,18.28,6.35 6.26 3.19,,0.096547,12.97
+,,advanced_rag,Advanced RAG,ls-08,life_situation,0.0,0.1429,0.0,True,6.40 9.30,6.40 9.30,6.34 6.35 6.36 6.25 12.9 3.34,,0.094567,14.16
+,,advanced_rag,Advanced RAG,ls-09,life_situation,1.0,0.8,1.0,False,,,3.34,,0.090811,12.1
+,,advanced_rag,Advanced RAG,ls-10,life_situation,0.5,0.5,0.5,True,16.4,16.4,13.8 4.22 16.10,,0.095011,12.58
+,,advanced_rag,Advanced RAG,ls-11,life_situation,1.0,0.8571,1.0,False,,,1.36,,0.099239,14.67
+,,advanced_rag,Advanced RAG,ls-12,life_situation,0.5,0.3333,0.5,True,18.66,18.66,4.20 2.15 3.30 6.35,,0.098755,13.46
+,,advanced_rag,Advanced RAG,ls-13,life_situation,1.0,0.8333,1.0,False,,,2.30,,0.098935,16.73
+,,advanced_rag,Advanced RAG,ls-14,life_situation,1.0,0.6,1.0,False,,,5.12 12.19,,0.096611,13.06
+,,advanced_rag,Advanced RAG,ls-15,life_situation,1.0,0.6,1.0,False,,,6.26 6.36,,0.150939,25.2
+,,advanced_rag,Advanced RAG,sc-01,speaker_chapter,1.0,0.6,1.0,False,,,3.3 3.37,,0.042486,9.25
+,,advanced_rag,Advanced RAG,sc-02,speaker_chapter,1.0,0.625,1.0,False,,,6.35 6.36 6.40,,0.061959,9.81
+,,advanced_rag,Advanced RAG,sc-03,speaker_chapter,0.7778,1.0,0.7778,True,1.5 1.6,1.5 1.6,,,0.089199,9.12
+,,advanced_rag,Advanced RAG,sc-04,speaker_chapter,1.0,0.5,1.0,False,,,1.2,,0.032814,6.14
+,,advanced_rag,Advanced RAG,sc-05,speaker_chapter,1.0,0.5556,1.0,False,,,11.9 11.10 11.11 11.12,,0.088143,9.04
+,,advanced_rag,Advanced RAG,na-01,not_addressed,,,,False,,,,True,0.089731,11.06
+,,advanced_rag,Advanced RAG,na-02,not_addressed,,,,False,,,,True,0.091875,11.07
+,,advanced_rag,Advanced RAG,na-03,not_addressed,,,,False,,,,True,0.100995,16.52
+,,advanced_rag,Advanced RAG,na-04,not_addressed,,,,False,,,,True,0.096383,11.65
+,,advanced_rag,Advanced RAG,na-05,not_addressed,,,,False,,,,True,0.094059,11.7
+1.0,,crag,Corrective RAG,dl-01,direct_lookup,1.0,1.0,1.0,False,,,,,0.031672,11.1
+1.0,,crag,Corrective RAG,dl-02,direct_lookup,1.0,1.0,1.0,False,,,,,0.032568,10.58
+1.0,,crag,Corrective RAG,dl-03,direct_lookup,1.0,1.0,1.0,False,,,,,0.032852,9.81
+1.0,,crag,Corrective RAG,dl-04,direct_lookup,1.0,1.0,1.0,False,,,,,0.034388,12.09
+1.0,,crag,Corrective RAG,dl-05,direct_lookup,1.0,1.0,1.0,False,,,,,0.030332,9.02
+1.0,,crag,Corrective RAG,dl-06,direct_lookup,1.0,1.0,1.0,False,,,,,0.034308,11.17
+1.0,,crag,Corrective RAG,dl-07,direct_lookup,1.0,1.0,1.0,False,,,,,0.031128,9.31
+1.0,,crag,Corrective RAG,dl-08,direct_lookup,1.0,1.0,1.0,False,,,,,0.033008,10.49
+1.0,,crag,Corrective RAG,dl-09,direct_lookup,1.0,1.0,1.0,False,,,,,0.03348,10.93
+1.0,,crag,Corrective RAG,dl-10,direct_lookup,1.0,1.0,1.0,False,,,,,0.032968,11.45
+1.0,,crag,Corrective RAG,tp-01,topic,1.0,1.0,1.0,False,,,,,0.092043,22.46
+1.0,,crag,Corrective RAG,tp-02,topic,1.0,0.8889,1.0,False,,,6.24,,0.106211,23.52
+1.0,,crag,Corrective RAG,tp-03,topic,0.3333,0.875,0.3333,True,2.22 2.23,2.22 2.23,2.27,,0.115735,30.86
+1.0,,crag,Corrective RAG,tp-04,topic,1.0,0.8333,1.0,False,,,6.18,,0.065679,12.49
+1.0,,crag,Corrective RAG,tp-05,topic,1.0,1.0,1.0,False,,,,,0.085915,21.52
+1.0,,crag,Corrective RAG,tp-06,topic,1.0,1.0,1.0,False,,,,,0.062575,16.13
+1.0,,crag,Corrective RAG,tp-07,topic,1.0,1.0,1.0,False,,,,,0.069123,17.1
+1.0,,crag,Corrective RAG,tp-08,topic,1.0,1.0,1.0,False,,,,,0.077387,17.97
+1.0,,crag,Corrective RAG,tp-09,topic,1.0,0.875,1.0,False,,,4.22,,0.078183,25.56
+1.0,,crag,Corrective RAG,tp-10,topic,1.0,0.8571,1.0,False,,,12.11,,0.068035,17.96
+1.0,,crag,Corrective RAG,tp-11,topic,1.0,1.0,1.0,False,,,,,0.091883,24.97
+1.0,,crag,Corrective RAG,tp-12,topic,1.0,0.8,1.0,False,,,4.14,,0.100307,27.37
+1.0,,crag,Corrective RAG,tp-13,topic,1.0,1.0,1.0,False,,,,,0.094627,21.05
+1.0,,crag,Corrective RAG,tp-14,topic,1.0,1.0,1.0,False,,,,,0.067019,16.22
+1.0,,crag,Corrective RAG,tp-15,topic,1.0,1.0,1.0,False,,,,,0.059671,13.47
+1.0,,crag,Corrective RAG,ls-01,life_situation,1.0,0.8333,1.0,False,,,6.34,,0.070952,14.97
+1.0,,crag,Corrective RAG,ls-02,life_situation,1.0,1.0,0.5,False,2.11,,,,0.085251,19.28
+0.5,3.8,crag,Corrective RAG,ls-03,life_situation,0.5,0.5,0.5,True,3.8,3.8,4.20 3.19 2.56 6.34,,0.092351,24.76
+1.0,,crag,Corrective RAG,ls-04,life_situation,1.0,1.0,1.0,False,,,,,0.064279,18.9
+0.5,12.18,crag,Corrective RAG,ls-05,life_situation,0.5,0.8333,0.5,True,2.63,2.63,3.43,,0.084019,21.66
+1.0,,crag,Corrective RAG,ls-06,life_situation,1.0,1.0,1.0,False,,,,,0.068275,19.18
+1.0,,crag,Corrective RAG,ls-07,life_situation,1.0,0.5714,1.0,False,,,6.35 6.26 18.26,,0.092035,23.65
+1.0,,crag,Corrective RAG,ls-08,life_situation,1.0,0.6667,1.0,False,,,2.60 6.34 6.35,,0.091123,22.37
+1.0,,crag,Corrective RAG,ls-09,life_situation,1.0,0.8,1.0,False,,,3.34,,0.079615,17.43
+1.0,,crag,Corrective RAG,ls-10,life_situation,0.5,0.625,0.5,True,16.4,16.4,3.21 16.10 2.47,,0.087139,18.4
+1.0,,crag,Corrective RAG,ls-11,life_situation,1.0,0.8571,1.0,False,,,1.39,,0.091699,20.79
+0.5,18.66,crag,Corrective RAG,ls-12,life_situation,0.5,0.375,0.5,True,18.66,18.66,6.34 6.35 6.26 2.70 3.8,,0.084823,20.25
+1.0,,crag,Corrective RAG,ls-13,life_situation,0.5,1.0,0.5,True,2.27,2.27,,,0.091699,23.42
+1.0,,crag,Corrective RAG,ls-14,life_situation,1.0,0.8333,1.0,False,,,12.19,,0.080963,19.22
+1.0,,crag,Corrective RAG,ls-15,life_situation,1.0,0.6,1.0,False,,,6.7 5.21,,0.070047,18.34
+1.0,,crag,Corrective RAG,sc-01,speaker_chapter,1.0,1.0,1.0,False,,,,,0.051935,10.02
+1.0,,crag,Corrective RAG,sc-02,speaker_chapter,1.0,1.0,1.0,False,,,,,0.058983,15.68
+1.0,,crag,Corrective RAG,sc-03,speaker_chapter,1.0,1.0,1.0,False,,,,,0.074163,18.68
+1.0,,crag,Corrective RAG,sc-04,speaker_chapter,1.0,1.0,1.0,False,,,,,0.045267,12.27
+1.0,,crag,Corrective RAG,sc-05,speaker_chapter,1.0,1.0,1.0,False,,,,,0.064691,12.8
+,,crag,Corrective RAG,na-01,not_addressed,,,,False,,,,True,0.057935,17.16
+,,crag,Corrective RAG,na-02,not_addressed,,,,False,,,,True,0.067707,16.75
+,,crag,Corrective RAG,na-03,not_addressed,,,,False,,,,True,0.073095,19.87
+,,crag,Corrective RAG,na-04,not_addressed,,,,False,,,,True,0.064491,21.73
+,,crag,Corrective RAG,na-05,not_addressed,,,,False,,,,True,0.072607,21.31
+1.0,,long_context,Long-context (no retrieval),dl-01,direct_lookup,1.0,0.6667,1.0,False,,,3.8,,0.028574,9.45
+1.0,,long_context,Long-context (no retrieval),dl-02,direct_lookup,1.0,0.5,1.0,False,,,18.62 18.73,,0.029018,9.59
+1.0,,long_context,Long-context (no retrieval),dl-03,direct_lookup,1.0,1.0,1.0,False,,,,,0.027522,8.29
+1.0,,long_context,Long-context (no retrieval),dl-04,direct_lookup,1.0,0.5,1.0,False,,,2.20 2.27,,0.031454,10.07
+1.0,,long_context,Long-context (no retrieval),dl-05,direct_lookup,1.0,1.0,1.0,False,,,,,0.025186,6.25
+1.0,,long_context,Long-context (no retrieval),dl-06,direct_lookup,1.0,1.0,1.0,False,,,,,0.028742,8.47
+1.0,,long_context,Long-context (no retrieval),dl-07,direct_lookup,1.0,1.0,1.0,False,,,,,0.027758,8.0
+1.0,,long_context,Long-context (no retrieval),dl-08,direct_lookup,1.0,1.0,1.0,False,,,,,0.030234,10.79
+1.0,,long_context,Long-context (no retrieval),dl-09,direct_lookup,1.0,1.0,1.0,False,,,,,0.027558,8.42
+1.0,,long_context,Long-context (no retrieval),dl-10,direct_lookup,1.0,0.2857,1.0,True,,,12.15 12.16 12.17 12.18 12.19,,0.029462,9.82
+1.0,,long_context,Long-context (no retrieval),tp-01,topic,1.0,0.8889,1.0,False,,,3.36,,0.03611,11.81
+1.0,,long_context,Long-context (no retrieval),tp-02,topic,1.0,0.8571,1.0,False,,,3.36 7.11,,0.083647,24.8
+1.0,,long_context,Long-context (no retrieval),tp-03,topic,1.0,0.8667,1.0,False,,,13.31 2.26,,0.082779,24.08
+1.0,,long_context,Long-context (no retrieval),tp-04,topic,1.0,0.7,1.0,False,,,6.33 6.16 6.17,,0.036574,13.23
+1.0,,long_context,Long-context (no retrieval),tp-05,topic,1.0,0.9231,1.0,False,,,6.35,,0.037454,12.99
+1.0,,long_context,Long-context (no retrieval),tp-06,topic,1.0,0.7143,1.0,False,,,18.35 14.8,,0.03553,11.57
+1.0,,long_context,Long-context (no retrieval),tp-07,topic,1.0,0.9,1.0,False,,,11.55,,0.038066,13.97
+1.0,,long_context,Long-context (no retrieval),tp-08,topic,1.0,0.6471,1.0,False,,,14.20 14.22 14.23 14.24 14.25 14.26,,0.042066,15.15
+1.0,,long_context,Long-context (no retrieval),tp-09,topic,1.0,0.8182,1.0,False,,,12.11 12.12,,0.041754,15.51
+1.0,,long_context,Long-context (no retrieval),tp-10,topic,1.0,0.8125,1.0,False,,,9.27 9.30 9.31,,0.088059,28.88
+1.0,,long_context,Long-context (no retrieval),tp-11,topic,1.0,0.9167,1.0,False,,,9.23,,0.039106,14.17
+1.0,,long_context,Long-context (no retrieval),tp-12,topic,1.0,1.0,1.0,False,,,,,0.03129,9.5
+1.0,,long_context,Long-context (no retrieval),tp-13,topic,1.0,1.0,1.0,False,,,,,0.04145,16.05
+1.0,,long_context,Long-context (no retrieval),tp-14,topic,1.0,0.8,1.0,False,,,16.13 16.15 16.22,,0.036626,12.98
+1.0,,long_context,Long-context (no retrieval),tp-15,topic,1.0,0.8333,1.0,False,,,18.6,,0.032818,10.3
+1.0,,long_context,Long-context (no retrieval),ls-01,life_situation,1.0,0.5,1.0,False,,,2.14 6.5 12.12 6.26,,0.033328,12.75
+0.5,2.11,long_context,Long-context (no retrieval),ls-02,life_situation,0.5,0.7143,0.5,True,2.11,2.11,1.47 6.5,,0.042638,17.01
+0.5,3.8,long_context,Long-context (no retrieval),ls-03,life_situation,0.5,0.5,0.5,True,3.8,3.8,2.47 6.16 6.17 6.5,,0.040922,16.68
+1.0,,long_context,Long-context (no retrieval),ls-04,life_situation,1.0,0.6667,1.0,False,,,2.47 2.14,,0.039234,14.97
+1.0,,long_context,Long-context (no retrieval),ls-05,life_situation,1.0,0.7778,1.0,False,,,5.23 18.25,,0.041466,15.92
+1.0,,long_context,Long-context (no retrieval),ls-06,life_situation,1.0,1.0,1.0,False,,,,,0.036058,12.56
+1.0,,long_context,Long-context (no retrieval),ls-07,life_situation,1.0,0.8182,1.0,False,,,18.37 2.47,,0.042114,16.6
+0.5,9.30,long_context,Long-context (no retrieval),ls-08,life_situation,0.5,0.5,0.5,True,9.30,9.30,2.60 6.35 2.62 2.63 6.38 6.39,,0.042178,16.0
+1.0,,long_context,Long-context (no retrieval),ls-09,life_situation,1.0,0.8333,1.0,False,,,2.47,,0.087011,27.89
+1.0,,long_context,Long-context (no retrieval),ls-10,life_situation,1.0,0.6,1.0,False,,,18.26 12.18 12.19 3.21,,0.042314,14.48
+0.5,2.38,long_context,Long-context (no retrieval),ls-11,life_situation,0.5,0.625,0.5,True,2.38,2.38,12.13 16.21 18.25,,0.043282,17.46
+1.0,,long_context,Long-context (no retrieval),ls-12,life_situation,1.0,0.6667,1.0,False,,,6.5 6.35,,0.035926,13.0
+1.0,,long_context,Long-context (no retrieval),ls-13,life_situation,0.5,0.8571,0.5,True,2.27,2.27,6.22,,0.039566,15.48
+1.0,,long_context,Long-context (no retrieval),ls-14,life_situation,1.0,1.0,1.0,False,,,,,0.036262,12.38
+1.0,,long_context,Long-context (no retrieval),ls-15,life_situation,1.0,0.7143,1.0,False,,,6.17 2.47,,0.04203,17.91
+1.0,,long_context,Long-context (no retrieval),sc-01,speaker_chapter,1.0,0.4286,1.0,True,,,3.3 3.4 3.37 3.43,,0.030694,9.14
+1.0,,long_context,Long-context (no retrieval),sc-02,speaker_chapter,1.0,0.5556,1.0,False,,,6.35 6.40 6.43 6.44,,0.030926,9.62
+1.0,,long_context,Long-context (no retrieval),sc-03,speaker_chapter,1.0,0.9091,1.0,False,,,1.12,,0.032386,10.21
+1.0,,long_context,Long-context (no retrieval),sc-04,speaker_chapter,1.0,0.3333,1.0,True,,,1.2 18.75,,0.02857,7.57
+1.0,,long_context,Long-context (no retrieval),sc-05,speaker_chapter,1.0,1.0,1.0,False,,,,,0.029802,8.5
+,,long_context,Long-context (no retrieval),na-01,not_addressed,,,,False,,,,True,0.036111,14.68
+,,long_context,Long-context (no retrieval),na-02,not_addressed,,,,False,,,,True,0.03531,11.71
+,,long_context,Long-context (no retrieval),na-03,not_addressed,,,,False,,,,True,0.03767,16.03
+,,long_context,Long-context (no retrieval),na-04,not_addressed,,,,False,,,,True,0.042906,15.63
+,,long_context,Long-context (no retrieval),na-05,not_addressed,,,,False,,,,True,0.037922,12.22
+1.0,,longctx_rag,Long-context select → RAG,dl-01,direct_lookup,1.0,0.6667,1.0,False,,,3.19,,0.054286,8.76
+1.0,,longctx_rag,Long-context select → RAG,dl-02,direct_lookup,1.0,0.5,1.0,False,,,9.34 18.63,,0.050858,9.59
+1.0,,longctx_rag,Long-context select → RAG,dl-03,direct_lookup,1.0,0.6667,1.0,False,,,4.6,,0.044862,8.18
+1.0,,longctx_rag,Long-context select → RAG,dl-04,direct_lookup,1.0,0.4,1.0,True,,,2.20 2.27 2.30,,0.05817,10.01
+1.0,,longctx_rag,Long-context select → RAG,dl-05,direct_lookup,1.0,1.0,1.0,False,,,,,0.052122,7.37
+1.0,,longctx_rag,Long-context select → RAG,dl-06,direct_lookup,1.0,0.5,1.0,False,,,6.26 3.43,,0.058562,8.78
+1.0,,longctx_rag,Long-context select → RAG,dl-07,direct_lookup,1.0,1.0,1.0,False,,,,,0.049342,7.61
+1.0,,longctx_rag,Long-context select → RAG,dl-08,direct_lookup,1.0,0.5,1.0,False,,,11.31 10.33 10.34,,0.065646,10.39
+1.0,,longctx_rag,Long-context select → RAG,dl-09,direct_lookup,1.0,1.0,1.0,False,,,,,0.05157,7.17
+1.0,,longctx_rag,Long-context select → RAG,dl-10,direct_lookup,1.0,1.0,1.0,False,,,,,0.045458,8.51
+1.0,,longctx_rag,Long-context select → RAG,tp-01,topic,1.0,1.0,1.0,False,,,,,0.063986,11.16
+1.0,,longctx_rag,Long-context select → RAG,tp-02,topic,1.0,1.0,1.0,False,,,,,0.056626,11.78
+1.0,,longctx_rag,Long-context select → RAG,tp-03,topic,1.0,1.0,1.0,False,,,,,0.095042,20.23
+1.0,,longctx_rag,Long-context select → RAG,tp-04,topic,1.0,1.0,1.0,False,,,,,0.10069,18.42
+1.0,,longctx_rag,Long-context select → RAG,tp-05,topic,1.0,1.0,1.0,False,,,,,0.064962,14.56
+1.0,,longctx_rag,Long-context select → RAG,tp-06,topic,1.0,1.0,1.0,False,,,,,0.063634,9.76
+1.0,,longctx_rag,Long-context select → RAG,tp-07,topic,1.0,1.0,1.0,False,,,,,0.045112,17.47
+1.0,,longctx_rag,Long-context select → RAG,tp-08,topic,1.0,1.0,1.0,False,,,,,0.06287,13.73
+1.0,,longctx_rag,Long-context select → RAG,tp-09,topic,1.0,0.8,1.0,False,,,3.8 18.7,,0.063934,11.87
+1.0,,longctx_rag,Long-context select → RAG,tp-10,topic,1.0,0.8,1.0,False,,,9.27 18.63,,0.068174,12.83
+1.0,,longctx_rag,Long-context select → RAG,tp-11,topic,1.0,1.0,1.0,False,,,,,0.06341,11.23
+1.0,,longctx_rag,Long-context select → RAG,tp-12,topic,1.0,1.0,1.0,False,,,,,0.057662,9.59
+1.0,,longctx_rag,Long-context select → RAG,tp-13,topic,1.0,1.0,1.0,False,,,,,0.062034,12.88
+1.0,,longctx_rag,Long-context select → RAG,tp-14,topic,1.0,1.0,1.0,False,,,,,0.052662,9.68
+1.0,,longctx_rag,Long-context select → RAG,tp-15,topic,1.0,0.8333,1.0,False,,,17.25,,0.05825,9.67
+1.0,,longctx_rag,Long-context select → RAG,ls-01,life_situation,1.0,0.6,1.0,False,,,2.14 5.20,,0.062991,11.6
+0.5,2.11,longctx_rag,Long-context select → RAG,ls-02,life_situation,0.5,1.0,0.5,True,2.11,2.11,,,0.071402,12.97
+1.0,,longctx_rag,Long-context select → RAG,ls-03,life_situation,0.5,1.0,0.5,True,3.8,3.8,,,0.070442,14.35
+1.0,,longctx_rag,Long-context select → RAG,ls-04,life_situation,1.0,0.6667,1.0,False,,,2.47 2.14,,0.07389,14.15
+1.0,,longctx_rag,Long-context select → RAG,ls-05,life_situation,1.0,1.0,1.0,False,,,,,0.064546,11.73
+1.0,,longctx_rag,Long-context select → RAG,ls-06,life_situation,1.0,0.8571,1.0,False,,,6.12,,0.065098,12.91
+1.0,,longctx_rag,Long-context select → RAG,ls-07,life_situation,1.0,0.875,1.0,False,,,3.9,,0.07629,11.97
+1.0,,longctx_rag,Long-context select → RAG,ls-08,life_situation,1.0,0.8571,1.0,False,,,6.35,,0.064374,12.06
+1.0,,longctx_rag,Long-context select → RAG,ls-09,life_situation,1.0,1.0,1.0,False,,,,,0.063958,10.8
+1.0,,longctx_rag,Long-context select → RAG,ls-10,life_situation,1.0,1.0,1.0,False,,,,,0.06793,13.87
+0.5,2.38,longctx_rag,Long-context select → RAG,ls-11,life_situation,0.0,0.7143,0.0,True,2.31 2.38,2.31 2.38,1.38 3.34,,0.06923,13.66
+1.0,,longctx_rag,Long-context select → RAG,ls-12,life_situation,1.0,0.8333,1.0,False,,,6.35,,0.075466,12.34
+1.0,,longctx_rag,Long-context select → RAG,ls-13,life_situation,0.5,1.0,0.5,True,2.27,2.27,,,0.067554,13.66
+1.0,,longctx_rag,Long-context select → RAG,ls-14,life_situation,1.0,0.7143,1.0,False,,,16.15 18.7,,0.06269,12.29
+1.0,,longctx_rag,Long-context select → RAG,ls-15,life_situation,1.0,0.8333,1.0,False,,,4.36,,0.078722,14.23
+1.0,,longctx_rag,Long-context select → RAG,sc-01,speaker_chapter,1.0,0.5,1.0,False,,,3.37 3.3 3.38,,0.05303,6.78
+1.0,,longctx_rag,Long-context select → RAG,sc-02,speaker_chapter,1.0,0.625,1.0,False,,,6.35 6.40 6.41,,0.055474,11.37
+0.7778,1.10 1.11,longctx_rag,Long-context select → RAG,sc-03,speaker_chapter,0.7778,1.0,0.7778,True,1.10 1.11,1.10 1.11,,,0.05445,9.44
+1.0,,longctx_rag,Long-context select → RAG,sc-04,speaker_chapter,1.0,0.5,1.0,False,,,1.2,,0.037475,7.89
+1.0,,longctx_rag,Long-context select → RAG,sc-05,speaker_chapter,1.0,0.8333,1.0,False,,,18.73,,0.049118,11.28
+,,longctx_rag,Long-context select → RAG,na-01,not_addressed,,,,False,,,,True,0.065266,10.13
+,,longctx_rag,Long-context select → RAG,na-02,not_addressed,,,,False,,,,True,0.064662,13.09
+,,longctx_rag,Long-context select → RAG,na-03,not_addressed,,,,False,,,,True,0.078486,15.26
+,,longctx_rag,Long-context select → RAG,na-04,not_addressed,,,,False,,,,True,0.073246,13.03
+,,longctx_rag,Long-context select → RAG,na-05,not_addressed,,,,False,,,,True,0.116178,16.66
+1.0,,agentic,Agentic RAG (current),dl-01,direct_lookup,1.0,1.0,1.0,False,,,,,0.045066,11.22
+1.0,,agentic,Agentic RAG (current),dl-02,direct_lookup,1.0,0.5,1.0,False,,,18.63,,0.049039,11.55
+1.0,,agentic,Agentic RAG (current),dl-03,direct_lookup,1.0,1.0,1.0,False,,,,,0.050523,11.57
+1.0,,agentic,Agentic RAG (current),dl-04,direct_lookup,1.0,0.25,1.0,True,,,2.23 2.24 2.25,,0.054033,11.69
+1.0,,agentic,Agentic RAG (current),dl-05,direct_lookup,1.0,1.0,1.0,False,,,,,0.043949,9.43
+1.0,,agentic,Agentic RAG (current),dl-06,direct_lookup,1.0,1.0,1.0,False,,,,,0.04459,10.07
+1.0,,agentic,Agentic RAG (current),dl-07,direct_lookup,1.0,0.3333,1.0,True,,,3.33 3.34,,0.04185,7.5
+1.0,,agentic,Agentic RAG (current),dl-08,direct_lookup,1.0,0.6,1.0,False,,,11.30 11.31,,0.051859,13.7
+1.0,,agentic,Agentic RAG (current),dl-09,direct_lookup,1.0,1.0,1.0,False,,,,,0.049783,10.19
+1.0,,agentic,Agentic RAG (current),dl-10,direct_lookup,1.0,1.0,1.0,False,,,,,0.045754,11.25
+1.0,,agentic,Agentic RAG (current),tp-01,topic,1.0,1.0,1.0,False,,,,,0.247034,25.47
+1.0,,agentic,Agentic RAG (current),tp-02,topic,1.0,0.8333,1.0,False,,,3.36 2.64,,0.259893,36.47
+1.0,,agentic,Agentic RAG (current),tp-03,topic,1.0,0.9167,1.0,False,,,2.29,,0.193908,26.85
+1.0,,agentic,Agentic RAG (current),tp-04,topic,1.0,1.0,1.0,False,,,,,0.08884,13.7
+1.0,,agentic,Agentic RAG (current),tp-05,topic,1.0,1.0,1.0,False,,,,,0.139084,16.75
+1.0,,agentic,Agentic RAG (current),tp-06,topic,1.0,0.8333,1.0,False,,,14.8,,0.129241,28.52
+1.0,,agentic,Agentic RAG (current),tp-07,topic,1.0,1.0,1.0,False,,,,,0.130128,18.11
+1.0,,agentic,Agentic RAG (current),tp-08,topic,1.0,0.9091,1.0,False,,,14.20,,0.105122,15.42
+1.0,,agentic,Agentic RAG (current),tp-09,topic,1.0,0.7143,1.0,False,,,3.20 4.22 18.7 18.8,,0.179308,20.68
+1.0,,agentic,Agentic RAG (current),tp-10,topic,1.0,0.6667,1.0,False,,,9.27 9.30 9.31 18.63,,0.206563,23.48
+1.0,,agentic,Agentic RAG (current),tp-11,topic,1.0,1.0,1.0,False,,,,,0.227778,25.44
+1.0,,agentic,Agentic RAG (current),tp-12,topic,1.0,0.8333,1.0,False,,,4.4,,0.059786,12.3
+1.0,,agentic,Agentic RAG (current),tp-13,topic,1.0,1.0,1.0,False,,,,,0.112833,18.71
+1.0,,agentic,Agentic RAG (current),tp-14,topic,1.0,0.9286,1.0,False,,,16.22,,0.124311,14.17
+1.0,,agentic,Agentic RAG (current),tp-15,topic,1.0,0.75,1.0,False,,,17.25,,0.062697,10.98
+1.0,,agentic,Agentic RAG (current),ls-01,life_situation,1.0,0.75,1.0,False,,,2.14,,0.095917,15.31
+0.5,2.11,agentic,Agentic RAG (current),ls-02,life_situation,0.5,0.6667,0.5,True,2.11,2.11,2.8 2.7,,0.142521,23.15
+0.5,3.8,agentic,Agentic RAG (current),ls-03,life_situation,0.5,0.8182,0.5,True,3.8,3.8,6.16 6.17,,0.18261,23.92
+1.0,,agentic,Agentic RAG (current),ls-04,life_situation,1.0,0.75,1.0,False,,,16.4,,0.162683,23.18
+1.0,,agentic,Agentic RAG (current),ls-05,life_situation,1.0,0.8889,1.0,False,,,16.1,,0.191625,25.63
+1.0,,agentic,Agentic RAG (current),ls-06,life_situation,1.0,1.0,1.0,False,,,,,0.110945,17.46
+1.0,,agentic,Agentic RAG (current),ls-07,life_situation,1.0,1.0,1.0,False,,,,,0.175306,20.43
+1.0,,agentic,Agentic RAG (current),ls-08,life_situation,1.0,0.6,1.0,False,,,6.38 6.39 6.42 6.44 6.34 6.35,,0.159505,21.87
+1.0,,agentic,Agentic RAG (current),ls-09,life_situation,1.0,0.6667,1.0,False,,,3.33 3.34,,0.129117,20.27
+1.0,,agentic,Agentic RAG (current),ls-10,life_situation,0.5,0.6,0.5,True,16.4,16.4,13.8 16.5 18.26 3.21,,0.19437,22.07
+1.0,,agentic,Agentic RAG (current),ls-11,life_situation,0.5,0.7778,0.5,True,2.38,2.38,1.38 3.34,,0.247494,22.02
+1.0,,agentic,Agentic RAG (current),ls-12,life_situation,1.0,0.6667,1.0,False,,,6.35 6.5,,0.15202,20.92
+1.0,,agentic,Agentic RAG (current),ls-13,life_situation,1.0,1.0,1.0,False,,,,,0.224102,23.2
+1.0,,agentic,Agentic RAG (current),ls-14,life_situation,1.0,1.0,1.0,False,,,,,0.141002,18.74
+1.0,,agentic,Agentic RAG (current),ls-15,life_situation,1.0,0.6667,1.0,False,,,1.47 2.47,,0.144675,22.77
+1.0,,agentic,Agentic RAG (current),sc-01,speaker_chapter,1.0,0.75,1.0,False,,,3.37,,0.091469,14.9
+1.0,,agentic,Agentic RAG (current),sc-02,speaker_chapter,1.0,0.4167,1.0,True,,,6.35 6.40 6.41 6.42 6.43 6.44 6.45,,0.113967,15.4
+1.0,,agentic,Agentic RAG (current),sc-03,speaker_chapter,1.0,0.9091,1.0,False,,,1.12,,0.089955,14.7
+1.0,,agentic,Agentic RAG (current),sc-04,speaker_chapter,1.0,1.0,1.0,False,,,,,0.045579,12.06
+1.0,,agentic,Agentic RAG (current),sc-05,speaker_chapter,1.0,1.0,1.0,False,,,,,0.056683,12.78
+,,agentic,Agentic RAG (current),na-01,not_addressed,,,,False,,,,True,0.17544,22.68
+,,agentic,Agentic RAG (current),na-02,not_addressed,,,,False,,,,True,0.172724,19.47
+,,agentic,Agentic RAG (current),na-03,not_addressed,,,,False,,,,True,0.122605,16.92
+,,agentic,Agentic RAG (current),na-04,not_addressed,,,,False,,,,True,0.147126,19.01
+,,agentic,Agentic RAG (current),na-05,not_addressed,,,,False,,,,True,0.349628,42.61

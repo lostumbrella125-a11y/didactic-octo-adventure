@@ -1,0 +1,7 @@
+id,label,how,runs,card_recall_mean,card_precision_mean,card_recall_r2,card_precision_r2,cost_mean_both,cost_mean_r2,recall_r2,precision_r2,grounding_flags_r2,recall,precision,not_addressed,card_recall,card_precision,grounding_failures,grounding_real,failed_questions,cost_mean,cost_median,seconds_mean,seconds_p90,validator_retries,errors
+naive_rag,Naive RAG,Hybrid top 5 → 1 generation call,1,0.2178,0.4509,,,0.0291,,,,,0.44,0.47,5/5,0.2178,0.4509,2,0,34,0.0291,0.0269,11.7076,17.17,4,0
+advanced_rag,Advanced RAG,Rewrite + rerank top 8 + neighbours → 1 call,1,0.8728,0.8555,,,0.0776,,,,,0.8728,0.7822,5/5,0.8728,0.8555,0,0,10,0.0776,0.0897,11.2674,14.71,2,0
+crag,Corrective RAG,Rewrite → grader drops/adds via follow-up search → 1 call,2,0.9426,0.8975,0.9667,0.891,0.0612,0.0538,0.9667,0.887,2,0.9296,0.9028,5/5,0.9185,0.904,0,0,6,0.0685,0.0696,17.6698,24.76,3,0
+long_context,Long-context (no retrieval),All 700 verses in a cached prompt → 1 call,2,0.95,0.8022,0.9556,0.7964,0.0354,0.0314,0.9667,0.762,2,0.9444,0.7696,5/5,0.9444,0.808,0,0,8,0.0395,0.0364,13.6108,17.91,4,0
+longctx_rag,Long-context select → RAG,"LLM reads all 700 verses, picks 8 → 1 answer call",2,0.9562,0.8799,0.9728,0.8778,0.0601,0.0565,0.9753,0.8362,0,0.9395,0.8461,5/5,0.9395,0.8819,0,0,6,0.0638,0.0638,11.775,15.26,3,0
+agentic,Agentic RAG (current),"Agent with search tools, up to 8 rounds",2,0.9667,0.9109,0.9778,0.9105,0.1327,0.1342,0.9778,0.8406,4,0.9556,0.8221,5/5,0.9556,0.9113,0,0,7,0.1312,0.1292,18.5338,25.63,2,0
